@@ -1425,3 +1425,334 @@ button, a {
     font-size: 11px;
   } */
 }
+
+/* ══════════════════════════════════════════════════════════
+   PAGE HERO — entrance animations
+   ══════════════════════════════════════════════════════════ */
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes heroSlideRight {
+  from { opacity: 0; transform: translateX(-18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes heroLineGrow {
+  from { width: 0; opacity: 0; }
+  to   { width: 64px; opacity: 1; }
+}
+
+.hero-breadcrumb {
+  animation: heroFadeIn 0.5s ease both;
+  animation-delay: 0.05s;
+}
+
+.hero-label {
+  animation: heroSlideRight 0.55s ease both;
+  animation-delay: 0.15s;
+}
+
+.hero-title {
+  animation: heroFadeUp 0.65s ease both;
+  animation-delay: 0.25s;
+}
+
+.hero-stat {
+  animation: heroFadeUp 0.65s ease both;
+  animation-delay: 0.35s;
+}
+
+.hero-desc {
+  animation: heroFadeUp 0.65s ease both;
+  animation-delay: 0.4s;
+}
+
+.hero-line {
+  animation: heroLineGrow 0.7s ease both;
+  animation-delay: 0.55s;
+}
+
+/* ══════════════════════════════════════════════════════════
+   ANIMATE-IN — scroll-triggered reveal
+   ══════════════════════════════════════════════════════════ */
+
+.animate-in-base {
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.animate-in-up    { opacity: 0; transform: translateY(32px); }
+.animate-in-left  { opacity: 0; transform: translateX(-32px); }
+.animate-in-right { opacity: 0; transform: translateX(32px); }
+.animate-in-fade  { opacity: 0; transform: none; }
+
+.animate-in-visible {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   MILESTONE TIMELINE — stagger animation
+   ══════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════
+   MILESTONE ROWS — alternating slide-in
+   ══════════════════════════════════════════════════════════ */
+
+.ms-row {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition-delay: var(--ms-delay, 0ms);
+}
+
+.ms-row-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Desktop: left cards slide from left, right cards from right */
+@media (min-width: 1280px) {
+  .ms-row .ms-card-left {
+    opacity: 0;
+    transform: translateX(-28px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+    transition-delay: var(--ms-delay, 0ms);
+  }
+  .ms-row .ms-card-right {
+    opacity: 0;
+    transform: translateX(28px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+    transition-delay: var(--ms-delay, 0ms);
+  }
+  .ms-row-visible .ms-card-left,
+  .ms-row-visible .ms-card-right {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Dot pulse when row becomes visible */
+.ms-row-visible .ms-dot {
+  animation: dotPulse 0.5s ease forwards;
+  animation-delay: var(--ms-delay, 0ms);
+}
+
+@keyframes dotPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(12, 84, 2, 0.4); }
+  60%  { box-shadow: 0 0 0 8px rgba(12, 84, 2, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(12, 84, 2, 0); }
+}
+
+/* ══════════════════════════════════════════════════════════
+   WHY CARD — bottom accent line transition
+   ══════════════════════════════════════════════════════════ */
+.why-card .absolute.bottom-0 {
+  transition: width 0.35s ease;
+}
+
+/* ══════════════════════════════════════════════════════════
+   PROCESS TIMELINE ROWS
+   ══════════════════════════════════════════════════════════ */
+.proc-row {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: var(--proc-delay, 0ms);
+}
+.proc-row-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.proc-row-visible .proc-card {
+  animation: procCardIn 0.4s ease both;
+  animation-delay: var(--proc-delay, 0ms);
+}
+@keyframes procCardIn {
+  from { box-shadow: 0 0 0 0 rgba(12,84,2,0); }
+  50%  { box-shadow: 0 0 0 4px rgba(207,239,84,0.3); }
+  to   { box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+}
+
+/* Shared refinements for inner pages; the home page keeps its existing styles. */
+.subpage {
+  overflow-x: clip;
+  color: #000;
+}
+
+.subpage .section-wid {
+  max-width: 1440px;
+}
+
+.subpage .section-pad {
+  padding-block: clamp(2.5rem, 4vw, 4rem);
+}
+
+.subpage .subpage-hero {
+  color: #111;
+  background-color: #f8fff7;
+}
+
+.subpage .subpage-hero__background-image {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.subpage .subpage-hero__background-overlay {
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(248, 255, 247, 0.84) 0%,
+    rgba(248, 255, 247, 0.73) 45%,
+    rgba(248, 255, 247, 0.55) 100%
+  );
+}
+
+.subpage .subpage-hero__glow {
+  z-index: 2;
+  background-image: radial-gradient(rgba(15, 77, 37, 0.09) 0.7px, transparent 0.7px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(90deg, transparent, black);
+  opacity: 0.38;
+}
+
+.subpage .subpage-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  min-height: clamp(560px, 48vw, 700px);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.subpage .subpage-hero__content {
+  max-width: 700px;
+}
+
+.subpage .subpage-hero__eyebrow {
+  color: #0f4d25;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+.subpage .subpage-hero__title {
+  margin: 0;
+}
+
+.subpage .subpage-hero__description {
+  max-width: 42rem;
+  color: #000;
+  font-size: 18px;
+}
+
+.subpage .subpage-hero__visual {
+  height: clamp(340px, 40vw, 520px);
+  border: 1px solid rgba(15, 77, 37, 0.16);
+  border-radius: 1.75rem;
+  background: #e6ede3;
+  box-shadow: 0 24px 64px rgba(15, 32, 19, 0.14);
+}
+
+.subpage .subpage-hero__image {
+  transition: transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.subpage .subpage-hero__visual:hover .subpage-hero__image {
+  transform: scale(1.035);
+}
+
+.subpage .subpage-hero__image-shade {
+  background: linear-gradient(180deg, rgba(7, 20, 12, 0.04) 38%, rgba(7, 20, 12, 0.58) 100%);
+}
+
+.subpage .subpage-hero__image-stat {
+  border-color: rgba(15, 77, 37, 0.14);
+  color: #0f4d25;
+}
+
+.subpage .subpage-hero__image-mark,
+.subpage .subpage-hero__image-stat {
+  box-shadow: 0 12px 32px rgba(15, 32, 19, 0.14);
+}
+
+.subpage .bg-llgreen {
+  background-color: #f5f8f3;
+}
+
+.subpage .bg-beige {
+  background-color: #f8f7f1;
+}
+
+.subpage .bg-white.rounded-xl,
+.subpage .bg-white.rounded-2xl {
+  border-color: #e4eae3;
+  box-shadow: 0 12px 32px rgba(15, 32, 19, 0.055);
+}
+
+.subpage :is(input, select, textarea) {
+  border-color: #d7e0d5;
+  border-radius: 0.75rem;
+  background-color: #fcfdfb;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.subpage :is(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: #659c05;
+  box-shadow: 0 0 0 3px rgba(101, 156, 5, 0.14);
+}
+
+@media (min-width: 1280px) {
+  .subpage .subpage-hero__eyebrow,
+  .subpage .subpage-hero__description {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .subpage .subpage-hero__background-image {
+    object-fit: contain;
+    object-position: center top;
+  }
+
+  .subpage .subpage-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    min-height: auto;
+    padding-block: 3.25rem;
+  }
+
+  .subpage .subpage-hero__visual {
+    height: clamp(240px, 58vw, 360px);
+    border-radius: 1.25rem;
+  }
+
+  .subpage .subpage-hero__background-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(248, 255, 247, 0.9) 0%,
+      rgba(248, 255, 247, 0.82) 52%,
+      rgba(248, 255, 247, 0.48) 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subpage *,
+  .subpage *::before,
+  .subpage *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
