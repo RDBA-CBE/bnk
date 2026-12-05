@@ -1430,6 +1430,11 @@ button, a {
    PAGE HERO — entrance animations
    ══════════════════════════════════════════════════════════ */
 
+@keyframes heroProgress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
 @keyframes heroFadeUp {
   from { opacity: 0; transform: translateY(22px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -1655,11 +1660,35 @@ button, a {
 }
 
 .subpage .subpage-hero__visual {
+  position: relative;
   height: clamp(340px, 40vw, 520px);
+  padding: 16px;
   border: 1px solid rgba(15, 77, 37, 0.16);
-  border-radius: 1.75rem;
-  background: #e6ede3;
+  border-radius: 1.5rem;
+  background-color: #eef4ea;
   box-shadow: 0 24px 64px rgba(15, 32, 19, 0.14);
+}
+
+/* Brand rice-grain pattern (from the logo) framing the image */
+.subpage .subpage-hero__visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("/bkn/rice.png");
+  background-repeat: repeat;
+  background-size: 30px auto;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.subpage .subpage-hero__frame {
+  position: relative;
+  z-index: 1;
+  border-radius: 0.85rem;
+  background: #e6ede3;
+  box-shadow: inset 0 0 0 1px rgba(15, 77, 37, 0.08);
 }
 
 .subpage .subpage-hero__image {
@@ -1733,7 +1762,12 @@ button, a {
 
   .subpage .subpage-hero__visual {
     height: clamp(240px, 58vw, 360px);
-    border-radius: 1.25rem;
+    padding: 12px;
+    border-radius: 1.15rem;
+  }
+
+  .subpage .subpage-hero__frame {
+    border-radius: 0.7rem;
   }
 
   .subpage .subpage-hero__background-overlay {

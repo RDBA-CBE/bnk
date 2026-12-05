@@ -1,30 +1,26 @@
 import React from "react";
 import Link from "next/link";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { MapPin, Mail, MessageCircle } from "lucide-react";
 
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "Our Story", href: "/our-story" },
   { label: "Our Products", href: "/our-products" },
-  { label: "Rice Processing", href: "/rice-processing" },
-  { label: "Quality Assurance", href: "/quality-assurance" },
+  { label: "Quality", href: "/quality" },
   { label: "Infrastructure", href: "/infrastructure" },
-  { label: "Global Markets", href: "/global-markets" },
-  { label: "Sustainability", href: "/sustainability" },
-  { label: "News & Insights", href: "/news" },
+  { label: "Global Reach", href: "/global-reach" },
+  { label: "Private Label", href: "/private-label" },
   { label: "Contact Us", href: "/contact" },
 ];
 
 const products = [
-  { label: "Basmati Rice", href: "/products/basmati-rice" },
-  { label: "Non-Basmati Rice", href: "/products/non-basmati-rice" },
-  { label: "Sona Masoori Rice", href: "/products/sona-masoori-rice" },
-  { label: "Jasmine Rice", href: "/products/jasmine-rice" },
-  { label: "Parboiled Rice", href: "/products/parboiled-rice" },
-  { label: "Broken Rice", href: "/products/broken-rice" },
-  { label: "Organic Rice", href: "/products/organic-rice" },
-  { label: "Private Label", href: "/products/private-label" },
-  { label: "Custom Packaging", href: "/products/custom-packaging" },
+  { label: "Thanjavur Ponni Raw Rice", href: "/our-products" },
+  { label: "Thanjavur White Ponni Boiled Rice", href: "/our-products" },
+  { label: "Sona Masoori Rice", href: "/our-products" },
+  { label: "Idly / Dosa Rice", href: "/our-products" },
+  { label: "Jeerakasala Rice", href: "/our-products" },
+  { label: "Palakkadan Matta Rice", href: "/our-products" },
+  { label: "Vadi Matta Rice", href: "/our-products" },
 ];
 
 const company = [
@@ -143,23 +139,23 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-white mt-0.5 shrink-0" />
-                <span className="text-[16px] text-white  leading-relaxed">
-                  BNK Exports Pvt. Ltd.<br />
-                  123 Rice Mill Road,<br />
-                  Thanjavur, Tamil Nadu,<br />
-                  India – 613001
+                <span className="text-[16px] text-white leading-relaxed">
+                  BNK Foods<br />
+                  No. 40, Amravati Vinayagar Koil Street,<br />
+                  Kamaraj Street, Villupuram,<br />
+                  Tamil Nadu – 605602, India
                 </span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-white shrink-0" />
-                <a href="tel:+919876543210" className="text-[16px] text-white  hover:text-white transition-colors">
-                  +91 98765 43210
+                <Mail className="w-4 h-4 text-white shrink-0" />
+                <a href="mailto:exports@bnkgroups.com" className="text-[16px] text-white hover:text-white/80 transition-colors">
+                  exports@bnkgroups.com
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="text-[16px] w-4 h-4 text-white shrink-0" />
-                <a href="mailto:info@bnkrice.com" className="text-[16px] text-white  hover:text-white transition-colors">
-                  info@bnkrice.com
+                <MessageCircle className="w-4 h-4 text-white shrink-0" />
+                <a href="https://wa.me/919047048500" target="_blank" rel="noopener noreferrer" className="text-[16px] text-white hover:text-white/80 transition-colors">
+                  +91 90470 48500
                 </a>
               </li>
               <li className="flex items-center gap-3 pt-1">

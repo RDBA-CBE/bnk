@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import PageHero from "@/components/PageHeroB";
 import AnimateIn from "@/components/AnimateIn";
 
 const products = [
@@ -30,7 +29,7 @@ const products = [
   {
     id: "white-ponni-boiled",
     code: "02",
-    name: "White Ponni Boiled Rice",
+    name: "Thanjavur White Ponni Boiled Rice",
     category: "Boiled Rice",
     origin: "Tamil Nadu",
     grain: "Medium Grain",
@@ -143,6 +142,96 @@ const products = [
     image: "/bkn/subpage/p2.webp",
   },
 ];
+
+const slides = [
+  { id: "thanjavur-ponni",    name: "Thanjavur Ponni Raw Rice",          category: "Raw Rice",       img: "/bkn/subpage/b3.webp" },
+  { id: "white-ponni-boiled", name: "Thanjavur White Ponni Boiled Rice", category: "Boiled Rice",    img: "/bkn/subpage/b4.webp" },
+  { id: "sona-masoori",       name: "Sona Masoori Rice",                 category: "Raw Rice",       img: "/bkn/subpage/b5.webp" },
+  { id: "idly-dosa",          name: "Idly / Dosa Rice",                  category: "Specialty Rice", img: "/bkn/subpage/b6.webp" },
+  { id: "jeerakasala",        name: "Jeerakasala Rice",                  category: "Aromatic Rice",  img: "/bkn/subpage/b7.webp" },
+  { id: "palakkadan-matta",   name: "Palakkadan Matta Rice",             category: "Red Rice",       img: "/bkn/subpage/b8.webp" },
+  { id: "vadi-matta",         name: "Vadi Matta Rice",                   category: "Parboiled Rice", img: "/bkn/subpage/b3.webp" },
+];
+
+function HeroSlider() {
+  const [active, setActive] = useState(0);
+  const [prev, setPrev] = useState<number | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const goTo = (idx: number) => {
+    if (idx === active) return;
+    setPrev(active);
+    setActive(idx);
+  };
+
+  useEffect(() => {
+    timerRef.current = setTimeout(() => goTo((active + 1) % slides.length), 3200);
+    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
+  }, [active]);
+
+  return (
+    <div className="relative xl:flex-1 w-full xl:w-auto">
+      {/* Outer decorative border */}
+      <div className="absolute -inset-3 rounded-2xl opacity-20 pointer-events-none"
+        style={{ border: "1px solid #CFEF54" }} />
+
+      {/* Slide frame */}
+      <div className="relative rounded-2xl overflow-hidden" style={{ height: "clamp(260px,36vw,480px)" }}>
+
+        {/* Slides — crossfade */}
+        {slides.map((s, i) => (
+          <div key={s.id} className="absolute inset-0 transition-opacity duration-700"
+            style={{ opacity: i === active ? 1 : 0, zIndex: i === active ? 2 : 1 }}>
+            <img src={s.img} alt={s.name} className="w-full h-full object-cover" />
+          </div>
+        ))}
+
+        {/* Overlays */}
+        <div className="absolute inset-0 z-10"
+          style={{ background: "linear-gradient(to top, rgba(15,32,19,0.82) 0%, rgba(15,32,19,0.15) 55%, transparent 100%)" }} />
+        <div className="absolute inset-y-0 left-0 w-20 z-10 hidden xl:block"
+          style={{ background: "linear-gradient(to right, #0F2013, transparent)" }} />
+
+        {/* Top badge */}
+        <div className="absolute top-4 right-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
+          style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#0C5402] inline-block" />
+          Non-Basmati EOU
+        </div>
+
+        {/* Bottom: slide info + dots */}
+        <div className="absolute bottom-0 left-0 right-0 z-20 px-5 pb-5 flex items-end justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            <span className="text-[12px] font-bold uppercase tracking-widest"
+              style={{ color: "#CFEF54" }}>{slides[active].category}</span>
+            <p className="text-white text-[18px] sm:text-[20px] font-semibold leading-snug">
+              {slides[active].name}
+            </p>
+          </div>
+          {/* Dot indicators */}
+          <div className="flex gap-2 shrink-0 pb-1">
+            {slides.map((_, i) => (
+              <button key={i} onClick={() => goTo(i)}
+                className="rounded-full transition-all duration-300"
+                style={{
+                  width: i === active ? "24px" : "8px",
+                  height: "8px",
+                  backgroundColor: i === active ? "#CFEF54" : "rgba(255,255,255,0.35)",
+                }}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Progress bar */}
+        <div className="absolute bottom-0 left-0 right-0 h-[3px] z-20 bg-white/10">
+          <div key={active} className="h-full bg-[#CFEF54] origin-left"
+            style={{ animation: "heroProgress 3.2s linear forwards" }} />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /* ─── Animated counter for the product index ─── */
 function ProductExplorer() {
@@ -405,13 +494,87 @@ function PackagingSection() {
 export default function OurProductsPage() {
   return (
     <main className="subpage">
-      <PageHero
-        label="Our Products"
-        title="The Finest Grains for"
-        titleAccent="Authentic Taste."
-        description="At BNK Foods, we bring together a diverse selection of authentic Indian rice varieties, each with its own distinctive character, flavour and culinary heritage — from everyday staples to cherished regional specialities."
-        bgImage="/bkn/subpage/b3.webp"
-      />
+
+      {/* ══════════════════════════════════════════
+          HERO
+      ══════════════════════════════════════════ */}
+      <section className="relative w-full overflow-hidden" style={{ backgroundColor: "#0F2013", minHeight: "clamp(480px,54vw,700px)" }}>
+
+        {/* Dot-grid texture */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.035]"
+          style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
+
+        {/* Radial glow top-right */}
+        <div aria-hidden className="pointer-events-none absolute -top-32 -right-32 w-[560px] h-[560px] rounded-full opacity-[0.10]"
+          style={{ background: "radial-gradient(circle, #CFEF54 0%, transparent 65%)" }} />
+
+        <div className="section-wid relative z-10 flex flex-col xl:flex-row items-center gap-10 xl:gap-0"
+          style={{ paddingTop: "clamp(3rem,6vw,5.5rem)", paddingBottom: "clamp(3rem,6vw,5.5rem)" }}>
+
+          {/* ── LEFT: text ── */}
+          <div className="flex flex-col gap-5 xl:w-[52%] xl:pr-16 shrink-0">
+
+            {/* Breadcrumb */}
+            <div className="hero-breadcrumb flex items-center gap-2 text-white/40 text-[14px] font-medium">
+              <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
+              <span>/</span>
+              <span style={{ color: "#CFEF54" }}>Our Products</span>
+            </div>
+
+            {/* Label pill */}
+            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+              style={{ backgroundColor: "rgba(207,239,84,0.12)", color: "#CFEF54", border: "1px solid rgba(207,239,84,0.25)" }}>
+              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#CFEF54" }} />
+              Our Rice
+            </span>
+
+            {/* Headline */}
+            <h1 className="hero-title banner-title !text-white leading-tight">
+              The Finest Grains for<br />
+              <span style={{ color: "#CFEF54" }}>Authentic Taste.</span>
+            </h1>
+
+            {/* Description */}
+            <p className="hero-desc text-white/65 text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
+              A diverse selection of authentic Indian rice varieties — each with its own distinctive character, flavor and culinary heritage. From everyday staples to cherished regional specialities.
+            </p>
+
+            {/* Stats row */}
+            <div className="hero-stat flex flex-wrap gap-6 sm:gap-10 mt-2 pt-6 border-t border-white/10">
+              {[
+                { num: "7", label: "Rice Varieties" },
+                { num: "100%", label: "Non-Basmati EOU" },
+                { num: "4", label: "Continents Served" },
+              ].map((s) => (
+                <div key={s.label} className="flex flex-col gap-1">
+                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#CFEF54" }}>{s.num}</span>
+                  <span className="text-[13px] font-semibold uppercase tracking-wider text-white/50">{s.label}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* CTAs */}
+            <div className="flex flex-wrap gap-4 mt-1">
+              <Link href="#rice-range" className="btn-primary inline-flex items-center gap-2">
+                Explore Varieties <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link href="/contact" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-[17px] font-semibold">
+                Request a Sample <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* ── RIGHT: auto-slider ── */}
+          <HeroSlider />
+        </div>
+
+        {/* Bottom wave */}
+        <div className="absolute bottom-0 left-0 right-0 h-[40px] overflow-hidden">
+          <svg viewBox="0 0 1440 40" preserveAspectRatio="none" className="w-full h-full" fill="white">
+            <path d="M0,40 C360,0 1080,0 1440,40 L1440,40 L0,40 Z" />
+          </svg>
+        </div>
+      </section>
 
       {/* ── Intro strip ── */}
       <section className="w-full bg-white border-b border-[#E8EFE0]">
@@ -439,7 +602,7 @@ export default function OurProductsPage() {
       </section>
 
       {/* ── Product Explorer ── */}
-      <section className="w-full bg-[#F7F9F4] section-pad overflow-x-hidden">
+      <section id="rice-range" className="w-full bg-[#F7F9F4] section-pad overflow-x-hidden">
         <div className="section-wid">
           <AnimateIn direction="up">
             <div className="flex flex-col gap-3 mb-10">
@@ -507,35 +670,106 @@ export default function OurProductsPage() {
       <PackagingSection />
 
       {/* ── Private label CTA ── */}
-      <section className="w-full bg-[#0C5402] section-pad overflow-hidden relative">
-        <div className="pointer-events-none absolute -bottom-20 -right-20 w-[400px] h-[400px] rounded-full opacity-10"
-          style={{ background: "radial-gradient(circle, #CFEF54 0%, transparent 70%)" }} />
+      <section className="relative w-full overflow-hidden section-pad" style={{ backgroundColor: "#F8FFF7" }}>
+
+        {/* Background image with dark overlay */}
+        <div className="absolute inset-0">
+          <img src="/bkn/subpage/b5.webp" alt="" aria-hidden className="w-full h-full object-cover opacity-[0.06]" />
+        </div>
+
+        {/* Dot grid */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.025]"
+          style={{ backgroundImage: "radial-gradient(circle, #0C5402 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
+
+        {/* Glow */}
+        <div aria-hidden className="pointer-events-none absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full opacity-[0.12]"
+          style={{ background: "radial-gradient(circle, #CFEF54 0%, transparent 65%)" }} />
+
         <div className="section-wid relative z-10">
-          <AnimateIn direction="up">
-            <div className="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-8">
-              <div className="flex flex-col gap-4">
-                <span className="inline-block text-[12px] font-bold uppercase tracking-widest px-3 py-1 rounded-full w-fit"
-                  style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
-                  Private Label
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 xl:gap-20 items-center">
+
+            {/* Left: text */}
+            <AnimateIn direction="left">
+              <div className="flex flex-col gap-6">
+                <span className="inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+                  style={{ backgroundColor: "#0C5402", color: "#CFEF54" }}>
+                  <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#CFEF54" }} />
+                  Private Label & Export
                 </span>
-                <h2 className="section-ti !text-white">
-                  Want These Varieties<br />Under Your Brand?
+
+                <h2 className="section-ti text-[#0F2013]">
+                  Want These Varieties<br />
+                  <span className="text-green">Under Your Brand?</span>
                 </h2>
-                <p className="text-white/80 text-[18px] max-w-xl leading-relaxed">
-                  All seven varieties are available for private label packing. Tell us your variety, pack size and target market — we&apos;ll handle the rest.
+
+                <p className="text-[#555] text-[17px] sm:text-[18px] leading-relaxed max-w-lg">
+                  All seven varieties are available for private label packing. Tell us your variety, pack size and target market — we’ll handle the rest.
                 </p>
+
+                {/* Trust points */}
+                <div className="flex flex-col gap-3">
+                  {[
+                    "Custom branding & label design support",
+                    "Pack sizes from 1 kg to 50 kg",
+                    "Export-ready documentation & compliance",
+                    "Flexible MOQ for new market entry",
+                  ].map((pt) => (
+                    <div key={pt} className="flex items-center gap-3">
+                      <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: "#0C5402" }} />
+                      <span className="text-[#444] text-[16px]">{pt}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap gap-4 mt-2">
+                  <Link href="/private-label" className="btn-primary inline-flex items-center gap-2">
+                    Explore Private Label <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link href="/contact" className="btn-sec inline-flex items-center gap-2">
+                    Get in Touch <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
-              <div className="flex flex-col sm:flex-row gap-4 shrink-0">
-                <Link href="/private-label" className="btn-primary !bg-white !text-[#0C5402] inline-flex items-center gap-2 !font-semibold">
-                  Explore Private Label
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link href="/contact" className="btn-sec !text-white !border-white self-center inline-flex items-center gap-2 !font-semibold">
-                  Get in Touch
-                </Link>
+            </AnimateIn>
+
+            {/* Right: two action cards */}
+            <AnimateIn direction="right">
+              <div className="flex flex-col gap-4">
+
+                {/* Card 1 — Private Label */}
+                <div className="relative rounded-2xl overflow-hidden bg-white"
+                  style={{ border: "1px solid #E4EDE0", boxShadow: "0 4px 24px rgba(15,32,19,0.07)" }}>
+                  <div className="p-7 flex flex-col gap-3">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: "#CFEF54" }}>
+                      <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" stroke="#0C5402" strokeWidth="2" strokeLinecap="round"/><path d="M16 3H8L6 7h12l-2-4z" stroke="#0C5402" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                    </div>
+                    <h4 className="text-[20px] font-semibold text-[#0F2013]">Private Label Packing</h4>
+                    <p className="text-[#666] text-[15px] leading-relaxed">Your brand, our quality. We pack all seven varieties under your label with full export compliance.</p>
+                    <Link href="/private-label" className="inline-flex items-center gap-1.5 text-[14px] font-bold mt-1 text-green">
+                      Learn more <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                  <div className="absolute bottom-0 left-0 right-0 h-[3px]" style={{ background: "linear-gradient(to right, #CFEF54, transparent)" }} />
+                </div>
+
+                {/* Card 2 — Request Sample */}
+                <div className="relative rounded-2xl overflow-hidden bg-white"
+                  style={{ border: "1px solid #E4EDE0", boxShadow: "0 4px 24px rgba(15,32,19,0.07)" }}>
+                  <div className="p-7 flex flex-col gap-3">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: "#F0F7E8", border: "1px solid #C8DFC0" }}>
+                      <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z" stroke="#0C5402" strokeWidth="2"/><path d="M12 8v4l3 3" stroke="#0C5402" strokeWidth="2" strokeLinecap="round"/></svg>
+                    </div>
+                    <h4 className="text-[20px] font-semibold text-[#0F2013]">Request a Sample</h4>
+                    <p className="text-[#666] text-[15px] leading-relaxed">Evaluate quality before you commit. We ship samples of any variety to qualified buyers worldwide.</p>
+                    <Link href="/contact" className="inline-flex items-center gap-1.5 text-[14px] font-bold mt-1 text-[#888] hover:text-green transition-colors">
+                      Contact us <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+
               </div>
-            </div>
-          </AnimateIn>
+            </AnimateIn>
+          </div>
         </div>
       </section>
 

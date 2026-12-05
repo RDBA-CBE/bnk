@@ -10,6 +10,7 @@ interface PageHeroProps {
   titleAccent: string;
   description: string;
   bgImage?: string;
+  sectionBg?: string;
   stat?: { value: string; label: string };
   accentColor?: string;
   cta?: { label: string; href: string };
@@ -22,6 +23,7 @@ export default function PageHero({
   titleAccent,
   description,
   bgImage,
+  sectionBg,
   stat,
   accentColor = "#CFEF54",
   cta,
@@ -30,7 +32,7 @@ export default function PageHero({
   return (
     <section className="subpage-hero relative isolate w-full overflow-hidden">
       <Image
-        src="/bkn/subpage/sub-banner01.webp"
+        src={sectionBg || "/bkn/subpage/sub-banner01.webp"}
         alt=""
         aria-hidden
         fill
@@ -104,37 +106,55 @@ export default function PageHero({
           )}
         </div>
 
-        <div className="subpage-hero__visual relative overflow-hidden">
-          {bgImage ? (
-            <Image
-              src={bgImage}
-              alt=""
-              aria-hidden
-              fill
-              priority
-              sizes="(max-width: 1023px) 100vw, 48vw"
-              className="subpage-hero__image object-cover"
-            />
-          ) : (
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-green-800 to-[#0b1a11]" />
-          )}
-          <div aria-hidden="true" className="subpage-hero__image-shade absolute inset-0" />
-          <div
-            className="subpage-hero__image-mark absolute right-5 top-5 flex items-center gap-2 rounded-full border px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] backdrop-blur-md sm:right-6 sm:top-6"
-            style={{ borderColor: `${accentColor}55`, backgroundColor: "rgba(8, 24, 14, 0.42)", color: accentColor }}
-          >
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: accentColor }} />
-            BNK Foods
-          </div>
+        <div className="subpage-hero__visual relative">
+          {/* Brand motif from the logo — accent at the top-right of the frame */}
+          <img
+            src="/bkn/our-story-vector-2.png"
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute -right-9 -top-7 z-0 w-36 -scale-x-100 sm:-right-12 sm:-top-9 sm:w-52"
+          />
 
-          {stat && (
-            <div className="subpage-hero__image-stat absolute bottom-5 left-5 flex items-center gap-4 rounded-2xl border border-white/15 bg-[#0b1a11]/65 px-5 py-4 backdrop-blur-lg sm:bottom-7 sm:left-7">
-              <span className="text-3xl font-semibold tracking-tight text-white">{stat.value}</span>
-              <span className="max-w-28 text-[10px] font-semibold uppercase leading-snug tracking-[0.14em] text-white/65">
-                {stat.label}
-              </span>
+          {/* Secondary vector — bottom-left, outside the frame so the photo stays untouched */}
+          <img
+            src="/bkn/our-story-vector-3.png"
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute -bottom-8 -left-10 z-0 w-40 opacity-90 sm:-bottom-10 sm:-left-14 sm:w-60"
+          />
+
+          <div className="subpage-hero__frame relative z-10 h-full w-full overflow-hidden">
+            {bgImage ? (
+              <Image
+                src={bgImage}
+                alt=""
+                aria-hidden
+                fill
+                priority
+                sizes="(max-width: 1023px) 100vw, 48vw"
+                className="subpage-hero__image object-cover"
+              />
+            ) : (
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-green-800 to-[#0b1a11]" />
+            )}
+            <div aria-hidden="true" className="subpage-hero__image-shade absolute inset-0" />
+            <div
+              className="subpage-hero__image-mark absolute right-5 top-5 flex items-center gap-2 rounded-full border px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] backdrop-blur-md sm:right-6 sm:top-6"
+              style={{ borderColor: `${accentColor}55`, backgroundColor: "rgba(8, 24, 14, 0.42)", color: accentColor }}
+            >
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: accentColor }} />
+              BNK Foods
             </div>
-          )}
+
+            {stat && (
+              <div className="subpage-hero__image-stat absolute bottom-5 left-5 flex items-center gap-4 rounded-2xl border border-white/15 bg-[#0b1a11]/65 px-5 py-4 backdrop-blur-lg sm:bottom-7 sm:left-7">
+                <span className="text-3xl font-semibold tracking-tight text-white">{stat.value}</span>
+                <span className="max-w-28 text-[10px] font-semibold uppercase leading-snug tracking-[0.14em] text-white/65">
+                  {stat.label}
+                </span>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

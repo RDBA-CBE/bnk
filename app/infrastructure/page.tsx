@@ -3,8 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import PageHero from "@/components/PageHeroB";
+import { useEffect, useRef, useState, useCallback } from "react";
 import AnimateIn from "@/components/AnimateIn";
 
 const processSteps = [
@@ -13,7 +12,7 @@ const processSteps = [
   { num: "03", title: "Cleaning & Drying", desc: "Paddy is cleaned and dried to prepare it for processing. Proper moisture control and storage practices help maintain grain quality.", img: "/bkn/subpage/Cleaning%20%26%20Drying.webp" },
   { num: "04", title: "Milling & Processing", desc: "Modern milling equipment removes the husk and separates the grains as part of the rice-processing process.", img: "/bkn/subpage/Milling%20%26%20Processing.webp" },
   { num: "05", title: "Polishing", desc: "Advanced polishing equipment helps give the rice a clean, uniform finish valued by our customers.", img: "/bkn/subpage/polish.webp" },
-  { num: "06", title: "Sortex Colour Sorting", desc: "Buhler Z+ Series Sortex machines identify and remove discoloured grains and unwanted impurities, supporting uniform appearance and batch consistency.", img: "/bkn/subpage/sortex.webp" },
+  { num: "06", title: "Grading & Colour Sorting", desc: "Buhler Z+ Series Sortex machines help identify and remove discoloured grains and unwanted impurities, supporting uniform appearance and batch consistency.", img: "/bkn/subpage/sortex.webp" },
   { num: "07", title: "Quality Inspection", desc: "Quality checks are carried out by experienced personnel to assess product quality and consistency before the rice moves to the next stage.", img: "/bkn/subpage/qty.webp" },
   { num: "08", title: "Packaging", desc: "Rice is packed using modern packing systems, with packaging options customized to product specifications and customer requirements.", img: "/bkn/subpage/p1.webp" },
 ];
@@ -27,7 +26,7 @@ const units = [
   },
   {
     num: "02", name: "Unit 2", badge: "Fully Integrated", location: "Puducherry", type: "Fully Automated",
-    desc: "Located in Puducherry, Unit 2 is a fully integrated manufacturing facility with automated systems for rice milling, parboiling, processing and packing operations. Supported by paddy storage, rice-feeder storage and drying infrastructure.",
+    desc: "Located in Tamil Nadu, Unit 2 is a fully integrated manufacturing facility with automated systems for rice milling, parboiling, processing and packing operations. Supported by paddy storage, rice-feeder storage and drying infrastructure, the facility allows us to meet different customer requirements.",
     features: ["Automated milling & parboiling", "Processing & packing", "Paddy storage", "Rice-feeder storage", "Drying infrastructure"],
     img: "/bkn/subpage/u2.webp",
   },
@@ -46,6 +45,55 @@ const certs = [
   "Phytosanitary Certified",
   "ISO-Aligned Processes",
 ];
+
+const infraSlides = [
+  { img: "/bkn/subpage/u1.webp", label: "Unit 1 — Puducherry", badge: "100% EOU" },
+  { img: "/bkn/subpage/u2.webp", label: "Unit 2 — Tamil Nadu", badge: "Fully Integrated" },
+  { img: "/bkn/subpage/u3.webp", label: "Units 3 & 4", badge: "Semi-Automated" },
+];
+
+function InfraHeroSlider() {
+  const [current, setCurrent] = useState(0);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const next = useCallback(() => setCurrent((c) => (c + 1) % infraSlides.length), []);
+
+  useEffect(() => {
+    timerRef.current = setTimeout(next, 3400);
+    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
+  }, [current, next]);
+
+  return (
+    <div className="relative rounded-2xl overflow-hidden" style={{ height: "clamp(260px,38vw,520px)" }}>
+      {infraSlides.map((s, i) => (
+        <div key={s.img} className="absolute inset-0 transition-opacity duration-700"
+          style={{ opacity: current === i ? 1 : 0 }}>
+          <img src={s.img} alt={s.label} className="w-full h-full object-cover" />
+        </div>
+      ))}
+      <div className="absolute inset-0"
+        style={{ background: "linear-gradient(to top, rgba(15,32,19,0.7) 0%, rgba(15,32,19,0.1) 50%, transparent 100%)" }} />
+      <div className="absolute inset-y-0 left-0 w-20 hidden xl:block"
+        style={{ background: "linear-gradient(to right, #0F2013, transparent)" }} />
+      <div className="absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
+        style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
+        <span className="w-1.5 h-1.5 rounded-full bg-[#0C5402] inline-block" />
+        {infraSlides[current].badge}
+      </div>
+      <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+        <p className="text-white/80 text-[13px] font-medium uppercase tracking-widest">{infraSlides[current].label}</p>
+        <div className="flex gap-1.5">
+          {infraSlides.map((_, i) => (
+            <button key={i} onClick={() => setCurrent(i)}
+              className="transition-all duration-300 rounded-full bg-white/40 hover:bg-white/70"
+              style={{ width: current === i ? "20px" : "6px", height: "6px" }}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function ProcessSteps() {
   const [active, setActive] = useState(0);
@@ -148,21 +196,88 @@ function ProcessSteps() {
 export default function InfrastructurePage() {
   return (
     <main className="subpage">
-      <PageHero
-        label="Infrastructure"
-        title="Built for Scale."
-        titleAccent="Built for Supply."
-        description="Since 1984, BNK Group has continued to strengthen its manufacturing capabilities through experience, integrated operations and modern rice-processing technology."
-        bgImage="/bkn/subpage/u1.webp"
-      />
+
+      {/* ══════════════════════════════════════════
+          HERO
+      ══════════════════════════════════════════ */}
+      <section className="relative w-full overflow-hidden" style={{ backgroundColor: "#0F2013", minHeight: "clamp(480px,54vw,700px)" }}>
+
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.035]"
+          style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
+        <div aria-hidden className="pointer-events-none absolute -top-32 -left-32 w-[560px] h-[560px] rounded-full opacity-[0.10]"
+          style={{ background: "radial-gradient(circle, #CFEF54 0%, transparent 65%)" }} />
+
+        <div className="section-wid relative z-10 flex flex-col xl:flex-row items-center gap-10 xl:gap-0"
+          style={{ paddingTop: "clamp(3rem,6vw,5.5rem)", paddingBottom: "clamp(3rem,6vw,5.5rem)" }}>
+
+          {/* LEFT */}
+          <div className="flex flex-col gap-5 xl:w-[52%] xl:pr-16 shrink-0">
+            <div className="hero-breadcrumb flex items-center gap-2 text-white/40 text-[14px] font-medium">
+              <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
+              <span>/</span>
+              <span style={{ color: "#CFEF54" }}>Infrastructure</span>
+            </div>
+
+            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+              style={{ backgroundColor: "rgba(207,239,84,0.12)", color: "#CFEF54", border: "1px solid rgba(207,239,84,0.25)" }}>
+              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#CFEF54" }} />
+              Infrastructure
+            </span>
+
+            <h1 className="hero-title banner-title !text-white leading-tight">
+              Built for Scale.<br />
+              <span style={{ color: "#CFEF54" }}>Built for Supply.</span>
+            </h1>
+
+            <p className="hero-desc text-white/65 text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
+              Since 1984, BNK Group has continued to strengthen its manufacturing capabilities through experience, integrated operations and modern rice-processing technology.
+            </p>
+
+            <div className="hero-stat flex flex-wrap gap-6 sm:gap-10 mt-2 pt-6 border-t border-white/10">
+              {[
+                { num: "2", label: "Integrated Units" },
+                { num: "16 MT/Hr", label: "Combined Capacity" },
+                { num: "42+", label: "Years of Expertise" },
+              ].map((s) => (
+                <div key={s.label} className="flex flex-col gap-1">
+                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#CFEF54" }}>{s.num}</span>
+                  <span className="text-[13px] font-semibold uppercase tracking-wider text-white/50">{s.label}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-4 mt-1">
+              <Link href="#units" className="btn-primary inline-flex items-center gap-2">
+                View Our Units <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link href="/contact" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-[17px] font-semibold">
+                Enquire About Supply <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* RIGHT — hero slider */}
+          <div className="relative xl:flex-1 w-full xl:w-auto">
+            <div className="absolute -inset-3 rounded-2xl opacity-20 pointer-events-none"
+              style={{ border: "1px solid #CFEF54" }} />
+            <InfraHeroSlider />
+          </div>
+        </div>
+
+        <div className="absolute bottom-0 left-0 right-0 h-[40px] overflow-hidden">
+          <svg viewBox="0 0 1440 40" preserveAspectRatio="none" className="w-full h-full" fill="white">
+            <path d="M0,40 C360,0 1080,0 1440,40 L1440,40 L0,40 Z" />
+          </svg>
+        </div>
+      </section>
 
       {/* Stats strip */}
       <section className="w-full bg-white border-b border-[#D0D3C0]">
         <div className="section-wid">
           <div className="grid grid-cols-2 md:grid-cols-4">
             {[
-              { value: "4", label: "Processing Units" },
-              { value: "20 MT/Hr", label: "Combined Capacity" },
+              { value: "2", label: "Integrated Units" },
+              { value: "16 MT/Hr", label: "Combined Capacity" },
               { value: "42+", label: "Years of Expertise" },
               { value: "100%", label: "Export Oriented Unit" },
             ].map((s, i) => (
@@ -182,24 +297,24 @@ export default function InfrastructurePage() {
       </section>
 
       {/* Overview */}
-      <section className="w-full bg-beige section-pad">
+      <section className="w-full bg-[#F8FFF7] section-pad">
         <div className="section-wid">
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 xl:gap-20 items-center">
             <AnimateIn direction="left">
               <div className="flex flex-col gap-6">
                 <h3 className="section-label">Our Infrastructure</h3>
                 <h2 className="section-ti">
-                  Four Units.<br />
-                  <span className="text-green">One Integrated Network.</span>
+                  Integrated Facilities.<br />
+                  <span className="text-green">Consistent Output.</span>
                 </h2>
                 <p className="leading-relaxed">
-                  With four manufacturing units across Puducherry and Tamil Nadu, our infrastructure supports the journey from carefully selected paddy to finished rice.
+                  With manufacturing units across Puducherry and Tamil Nadu, our infrastructure supports the journey from carefully selected paddy to finished rice.
                 </p>
                 <p className="leading-relaxed">
                   Our facilities use modern machinery and automated or semi-automated systems for rice processing, inspection and quality control. We also manage paddy sourcing, storage, and transportation from key procurement centres, including areas near the Cauvery Delta.
                 </p>
                 <div className="flex flex-col gap-3 mt-2">
-                  {["4 integrated processing units", "20 MT/hr combined capacity", "42 years of industry expertise"].map((item) => (
+                  {["2 integrated processing units", "16 MT/hr combined capacity", "42 years of industry expertise"].map((item) => (
                     <div key={item} className="flex items-center gap-3">
                       <div className="w-5 h-5 rounded-full bg-[#CFEF54] flex items-center justify-center shrink-0">
                         <svg viewBox="0 0 24 24" fill="none" className="w-3 h-3">
@@ -221,8 +336,8 @@ export default function InfrastructurePage() {
         </div>
       </section>
 
-      {/* ── Processing Units — full-bleed dark panels ── */}
-      <section className="w-full bg-[#0F2013] overflow-hidden relative">
+      {/* ── Processing Units ── */}
+      <section id="units" className="w-full bg-[#0F2013] overflow-hidden relative">
         {/* dot grid */}
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.035]"
           style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "28px 28px" }} />

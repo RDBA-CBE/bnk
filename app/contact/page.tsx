@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { MapPin, Mail, ArrowRight, MessageCircle } from "lucide-react";
-import PageHero from "@/components/PageHeroB";
 import AnimateIn from "@/components/AnimateIn";
 
 export default function ContactPage() {
@@ -23,16 +22,13 @@ export default function ContactPage() {
     e.preventDefault();
     setServerError(null);
     setLoading(true);
-
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-
       const data = await res.json();
-
       if (!res.ok) {
         setServerError(data.error ?? "Something went wrong. Please try again.");
       } else {
@@ -47,22 +43,113 @@ export default function ContactPage() {
 
   return (
     <main className="subpage">
-      <PageHero
-        label="Contact"
-        title="Let's Start a"
-        titleAccent="Conversation."
-        description="Looking to source quality Indian rice or explore a business partnership with BNK Foods? Our team is ready to understand your requirements and help you find the right solutions for your market."
-        bgImage="/bkn/subpage/b1.webp"
-      />
 
-      {/* ── Form + Info ── */}
-      <section className="w-full bg-llgreen section-pad">
+      {/* ── HERO ── */}
+      <section className="relative w-full overflow-hidden" style={{ backgroundColor: "#0F2013", minHeight: "clamp(380px,44vw,560px)" }}>
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.035]"
+          style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
+        <div aria-hidden className="pointer-events-none absolute -top-32 -left-32 w-[560px] h-[560px] rounded-full opacity-[0.10]"
+          style={{ background: "radial-gradient(circle, #CFEF54 0%, transparent 65%)" }} />
+
+        <div className="section-wid relative z-10 flex flex-col xl:flex-row items-center gap-10 xl:gap-0"
+          style={{ paddingTop: "clamp(3rem,6vw,5rem)", paddingBottom: "clamp(3rem,6vw,5rem)" }}>
+
+          {/* LEFT */}
+          <div className="flex flex-col gap-5 xl:w-[55%] xl:pr-16 shrink-0">
+            <div className="hero-breadcrumb flex items-center gap-2 text-white/40 text-[14px] font-medium">
+              <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
+              <span>/</span>
+              <span style={{ color: "#CFEF54" }}>Contact</span>
+            </div>
+
+            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+              style={{ backgroundColor: "rgba(207,239,84,0.12)", color: "#CFEF54", border: "1px solid rgba(207,239,84,0.25)" }}>
+              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#CFEF54" }} />
+              Contact Us
+            </span>
+
+            <h1 className="hero-title banner-title !text-white leading-tight">
+              Let&apos;s Start a<br />
+              <span style={{ color: "#CFEF54" }}>Conversation.</span>
+            </h1>
+
+            <p className="hero-desc text-white/65 text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
+              Looking to source quality Indian rice or explore a business partnership with BNK Foods? Our team is ready to understand your requirements and help you find the right solutions for your market.
+            </p>
+
+            <div className="flex flex-wrap gap-4 mt-1">
+              <a href="#enquiry" className="btn-primary inline-flex items-center gap-2">
+                Send an Enquiry <ArrowRight className="w-4 h-4" />
+              </a>
+              <a href="https://wa.me/919047048500" target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-[17px] font-semibold">
+                WhatsApp Us <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* RIGHT — contact info cards */}
+          <div className="xl:flex-1 w-full xl:w-auto flex flex-col gap-4">
+            {/* Address */}
+            <div className="rounded-2xl p-6 flex items-start gap-4"
+              style={{ backgroundColor: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
+              <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#CFEF54" }}>
+                <MapPin className="w-5 h-5" style={{ color: "#0C5402" }} />
+              </div>
+              <div>
+                <span className="block text-[13px] font-bold uppercase tracking-widest mb-2" style={{ color: "#CFEF54" }}>Registered Office</span>
+                <span className="text-white/80 text-[15px] leading-relaxed">
+                  BNK Foods<br />
+                  No. 40, Amravati Vinayagar Koil Street,<br />
+                  Kamaraj Street, Villupuram,<br />
+                  Tamil Nadu – 605602, India
+                </span>
+              </div>
+            </div>
+
+            {/* Email + WhatsApp row */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <a href="mailto:exports@bnkgroups.com"
+                className="rounded-2xl p-5 flex items-center gap-4 group transition-colors"
+                style={{ backgroundColor: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#CFEF54" }}>
+                  <Mail className="w-5 h-5" style={{ color: "#0C5402" }} />
+                </div>
+                <div>
+                  <span className="block text-[12px] font-bold uppercase tracking-widest mb-1" style={{ color: "#CFEF54" }}>E-Mail</span>
+                  <span className="text-white/80 text-[14px] group-hover:text-white transition-colors">exports@bnkgroups.com</span>
+                </div>
+              </a>
+              <a href="https://wa.me/919047048500" target="_blank" rel="noopener noreferrer"
+                className="rounded-2xl p-5 flex items-center gap-4 group transition-colors"
+                style={{ backgroundColor: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#CFEF54" }}>
+                  <MessageCircle className="w-5 h-5" style={{ color: "#0C5402" }} />
+                </div>
+                <div>
+                  <span className="block text-[12px] font-bold uppercase tracking-widest mb-1" style={{ color: "#CFEF54" }}>WhatsApp</span>
+                  <span className="text-white/80 text-[14px] group-hover:text-white transition-colors">+91 90470 48500</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="absolute bottom-0 left-0 right-0 h-[40px] overflow-hidden">
+          <svg viewBox="0 0 1440 40" preserveAspectRatio="none" className="w-full h-full" fill="white">
+            <path d="M0,40 C360,0 1080,0 1440,40 L1440,40 L0,40 Z" />
+          </svg>
+        </div>
+      </section>
+
+      {/* ── Form + Sidebar ── */}
+      <section id="enquiry" className="w-full bg-white section-pad">
         <div className="section-wid">
-          <div className="grid grid-cols-1 xl:grid-cols-[1fr_400px] gap-8 xl:gap-12">
+          <div className="grid grid-cols-1 xl:grid-cols-[1fr_380px] gap-8 xl:gap-12">
 
             {/* Form */}
             <AnimateIn direction="left">
-              <div className="bg-white rounded-2xl p-8 md:p-12 border border-[#E0E8D8] shadow-sm">
+              <div className="bg-[#F8FFF7] rounded-2xl p-8 md:p-10 border border-[#E0E8D8]">
                 {submitted ? (
                   <div className="flex flex-col items-center justify-center gap-6 py-16 text-center">
                     <div className="w-20 h-20 rounded-full bg-green flex items-center justify-center">
@@ -74,52 +161,54 @@ export default function ContactPage() {
                     <p className="text-[18px] text-[#555] max-w-md leading-relaxed">
                       Thank you for reaching out to BNK Foods. Our team will review your enquiry and get back to you shortly.
                     </p>
-                    <button onClick={() => setSubmitted(false)} className="btn-primary mt-2">
-                      Send Another Enquiry
-                      <ArrowRight className="w-4 h-4" />
+                    <button onClick={() => setSubmitted(false)} className="btn-primary mt-2 inline-flex items-center gap-2">
+                      Send Another Enquiry <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
                 ) : (
                   <>
-                    <h2 className="section-ti !mb-2">Send Us an Enquiry</h2>
-                    <p className="text-[17px] text-[#555] !mb-8">
-                      Fill in the form below and our team will get back to you.
-                    </p>
+                    <h2 className="section-ti mb-2">Send Us an Enquiry</h2>
+                    <p className="text-[17px] text-[#555] mb-8">Fill in the form below and our team will get back to you.</p>
+
+                    {serverError && (
+                      <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-[15px]">{serverError}</div>
+                    )}
+
                     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div className="flex flex-col gap-2">
-                          <label className="text-[15px] sm:text-[16px] font-semibold text-[#333]">Full Name *</label>
+                          <label className="text-[15px] font-semibold text-[#333]">Full Name *</label>
                           <input type="text" name="name" required value={form.name} onChange={handleChange} placeholder="Your full name"
-                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] focus:outline-none focus:border-green transition-colors" />
+                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] bg-white focus:outline-none focus:border-[#0C5402] transition-colors" />
                         </div>
                         <div className="flex flex-col gap-2">
-                          <label className="text-[15px] sm:text-[16px] font-semibold text-[#333]">Company Name</label>
+                          <label className="text-[15px] font-semibold text-[#333]">Company Name</label>
                           <input type="text" name="company" value={form.company} onChange={handleChange} placeholder="Your company name"
-                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] focus:outline-none focus:border-green transition-colors" />
+                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] bg-white focus:outline-none focus:border-[#0C5402] transition-colors" />
                         </div>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div className="flex flex-col gap-2">
-                          <label className="text-[15px] sm:text-[16px] font-semibold text-[#333]">Email Address *</label>
+                          <label className="text-[15px] font-semibold text-[#333]">Email Address *</label>
                           <input type="email" name="email" required value={form.email} onChange={handleChange} placeholder="your@email.com"
-                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] focus:outline-none focus:border-green transition-colors" />
+                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] bg-white focus:outline-none focus:border-[#0C5402] transition-colors" />
                         </div>
                         <div className="flex flex-col gap-2">
-                          <label className="text-[15px] sm:text-[16px] font-semibold text-[#333]">Phone Number</label>
+                          <label className="text-[15px] font-semibold text-[#333]">Phone Number</label>
                           <input type="tel" name="phone" value={form.phone} onChange={handleChange} placeholder="+1 234 567 8900"
-                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] focus:outline-none focus:border-green transition-colors" />
+                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] bg-white focus:outline-none focus:border-[#0C5402] transition-colors" />
                         </div>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div className="flex flex-col gap-2">
-                          <label className="text-[15px] sm:text-[16px] font-semibold text-[#333]">Country</label>
+                          <label className="text-[15px] font-semibold text-[#333]">Country</label>
                           <input type="text" name="country" value={form.country} onChange={handleChange} placeholder="Your country"
-                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] focus:outline-none focus:border-green transition-colors" />
+                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] bg-white focus:outline-none focus:border-[#0C5402] transition-colors" />
                         </div>
                         <div className="flex flex-col gap-2">
-                          <label className="text-[15px] sm:text-[16px] font-semibold text-[#333]">Enquiry Type</label>
+                          <label className="text-[15px] font-semibold text-[#333]">Enquiry Type</label>
                           <select name="enquiryType" value={form.enquiryType} onChange={handleChange}
-                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] focus:outline-none focus:border-green transition-colors bg-white">
+                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] bg-white focus:outline-none focus:border-[#0C5402] transition-colors">
                             <option value="">Select enquiry type</option>
                             <option value="bulk-supply">Bulk Supply</option>
                             <option value="private-label">Private Label</option>
@@ -131,12 +220,12 @@ export default function ContactPage() {
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div className="flex flex-col gap-2">
-                          <label className="text-[15px] sm:text-[16px] font-semibold text-[#333]">Rice Variety</label>
+                          <label className="text-[15px] font-semibold text-[#333]">Rice Variety</label>
                           <select name="variety" value={form.variety} onChange={handleChange}
-                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] focus:outline-none focus:border-green transition-colors bg-white">
+                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] bg-white focus:outline-none focus:border-[#0C5402] transition-colors">
                             <option value="">Select variety</option>
-                            <option value="thanjavur-ponni">Thanjavur Ponni Raw Rice</option>
-                            <option value="white-ponni-boiled">White Ponni Boiled Rice</option>
+                            <option value="thanjavur-ponni-raw">Thanjavur Ponni Raw Rice</option>
+                            <option value="thanjavur-white-ponni-boiled">Thanjavur White Ponni Boiled Rice</option>
                             <option value="sona-masoori">Sona Masoori Rice</option>
                             <option value="idly-dosa">Idly / Dosa Rice</option>
                             <option value="jeerakasala">Jeerakasala Rice</option>
@@ -146,19 +235,19 @@ export default function ContactPage() {
                           </select>
                         </div>
                         <div className="flex flex-col gap-2">
-                          <label className="text-[15px] sm:text-[16px] font-semibold text-[#333]">Quantity Required</label>
+                          <label className="text-[15px] font-semibold text-[#333]">Quantity Required</label>
                           <input type="text" name="quantity" value={form.quantity} onChange={handleChange} placeholder="e.g. 20 MT per month"
-                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] focus:outline-none focus:border-green transition-colors" />
+                            className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] bg-white focus:outline-none focus:border-[#0C5402] transition-colors" />
                         </div>
                       </div>
                       <div className="flex flex-col gap-2">
-                        <label className="text-[15px] sm:text-[16px] font-semibold text-[#333]">Message</label>
+                        <label className="text-[15px] font-semibold text-[#333]">Message</label>
                         <textarea name="message" value={form.message} onChange={handleChange} rows={4}
                           placeholder="Tell us more about your requirements..."
-                          className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] focus:outline-none focus:border-green transition-colors resize-none" />
+                          className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] bg-white focus:outline-none focus:border-[#0C5402] transition-colors resize-none" />
                       </div>
-                      <button type="submit" className="btn-primary self-start mt-2">
-                        Send Enquiry
+                      <button type="submit" disabled={loading} className="btn-primary self-start mt-2 inline-flex items-center gap-2">
+                        {loading ? "Sending…" : "Send Enquiry"}
                         <ArrowRight className="w-4 h-4" />
                       </button>
                     </form>
@@ -167,54 +256,69 @@ export default function ContactPage() {
               </div>
             </AnimateIn>
 
-            {/* Info sidebar */}
-            <div className="flex flex-col gap-6">
-              <AnimateIn direction="right" delay={100}>
-                <div className="bg-white rounded-2xl p-8 border border-[#E0E8D8] shadow-sm flex flex-col gap-6">
-                  <h3 className="text-[20px] font-semibold text-[#0F2013]">Get in Touch</h3>
-                  <div className="flex flex-col gap-5">
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-full bg-[#F0F7E8] flex items-center justify-center shrink-0">
-                        <MapPin className="w-5 h-5 text-green" />
+            {/* Sidebar */}
+            <div className="flex flex-col gap-5">
+
+              {/* Get in Touch card */}
+              <AnimateIn direction="right" delay={80}>
+                <div className="rounded-2xl border border-[#E0E8D8] overflow-hidden">
+                  <div className="px-7 py-5 border-b border-[#E0E8D8]" style={{ backgroundColor: "#0F2013" }}>
+                    <h3 className="text-[18px] font-semibold text-white">Get in Touch</h3>
+                  </div>
+                  <div className="flex flex-col gap-0 bg-white">
+                    {/* Address */}
+                    <div className="flex items-start gap-4 px-7 py-6 border-b border-[#E0E8D8]">
+                      <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 mt-0.5" style={{ backgroundColor: "#F0F7E8" }}>
+                        <MapPin className="w-4 h-4" style={{ color: "#0C5402" }} />
                       </div>
                       <div>
-                        <span className="block text-[15px] font-semibold text-[#0F2013] mb-1">Registered Office</span>
-                        <span className="text-[15px] text-[#555] leading-relaxed">
+                        <span className="block text-[13px] font-bold uppercase tracking-widest text-[#0C5402] mb-2">Registered Office</span>
+                        <address className="not-italic text-[15px] text-[#444] leading-relaxed">
                           BNK Foods<br />
                           No. 40, Amravati Vinayagar Koil Street,<br />
                           Kamaraj Street, Villupuram,<br />
-                          Tamilnadu – 605602, India
-                        </span>
+                          Tamil Nadu – 605602<br />
+                          India
+                        </address>
                       </div>
                     </div>
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-full bg-[#F0F7E8] flex items-center justify-center shrink-0">
-                        <Mail className="w-5 h-5 text-green" />
+                    {/* Email */}
+                    <a href="mailto:exports@bnkgroups.com"
+                      className="flex items-center gap-4 px-7 py-5 border-b border-[#E0E8D8] hover:bg-[#F8FFF7] transition-colors group">
+                      <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#F0F7E8" }}>
+                        <Mail className="w-4 h-4" style={{ color: "#0C5402" }} />
                       </div>
                       <div>
-                        <span className="block text-[15px] font-semibold text-[#0F2013] mb-1">E-Mail</span>
-                        <a href="mailto:exports@bnkgroups.com" className="text-[15px] text-green hover:underline">
-                          exports@bnkgroups.com
-                        </a>
+                        <span className="block text-[13px] font-bold uppercase tracking-widest text-[#0C5402] mb-1">E-Mail</span>
+                        <span className="text-[15px] text-[#0C5402] group-hover:underline">exports@bnkgroups.com</span>
                       </div>
-                    </div>
+                    </a>
+                    {/* WhatsApp */}
+                    <a href="https://wa.me/919047048500" target="_blank" rel="noopener noreferrer"
+                      className="flex items-center gap-4 px-7 py-5 hover:bg-[#F8FFF7] transition-colors group">
+                      <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#F0F7E8" }}>
+                        <MessageCircle className="w-4 h-4" style={{ color: "#0C5402" }} />
+                      </div>
+                      <div>
+                        <span className="block text-[13px] font-bold uppercase tracking-widest text-[#0C5402] mb-1">WhatsApp</span>
+                        <span className="text-[15px] text-[#0C5402] group-hover:underline">+91 90470 48500</span>
+                      </div>
+                    </a>
                   </div>
                 </div>
               </AnimateIn>
 
-              <AnimateIn direction="right" delay={180}>
-                <a
-                  href="https://wa.me/919047048530"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-5 bg-[#0F2013] rounded-2xl p-5 sm:p-8 group"
-                >
+              {/* WhatsApp CTA */}
+              <AnimateIn direction="right" delay={160}>
+                <a href="https://wa.me/919047048500" target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-4 rounded-2xl p-6 group transition-colors"
+                  style={{ backgroundColor: "#0F2013" }}>
                   <div className="w-12 h-12 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#CFEF54" }}>
                     <MessageCircle className="w-6 h-6" style={{ color: "#0C5402" }} />
                   </div>
                   <div className="flex-1">
-                    <span className="block text-[17px] font-semibold text-white mb-1">WhatsApp</span>
-                    <span className="text-[15px]" style={{ color: "rgba(255,255,255,0.6)" }}>+91 90470 48530</span>
+                    <span className="block text-[16px] font-semibold text-white mb-0.5">Chat on WhatsApp</span>
+                    <span className="text-[14px]" style={{ color: "rgba(255,255,255,0.55)" }}>+91 90470 48500</span>
                   </div>
                   <ArrowRight className="w-5 h-5 text-white/40 group-hover:text-white transition-colors" />
                 </a>
@@ -223,6 +327,29 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      {/* ── Map ── */}
+      <section className="w-full" style={{ backgroundColor: "#F8FFF7" }}>
+        <div className="section-wid py-0">
+          <AnimateIn direction="up">
+            <div className="rounded-2xl overflow-hidden border border-[#D0E8C0]" style={{ height: "clamp(280px,40vw,480px)" }}>
+              <iframe
+                title="BNK Foods Registered Office"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3910.5!2d79.4936!3d11.9401!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5361b3b3b3b3b3%3A0x0!2sAmravati+Vinayagar+Koil+Street%2C+Villupuram%2C+Tamil+Nadu+605602!5e0!3m2!1sen!2sin!4v1700000000000"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </AnimateIn>
+        </div>
+        {/* bottom padding */}
+        <div className="section-wid pb-12" />
+      </section>
+
     </main>
   );
 }
