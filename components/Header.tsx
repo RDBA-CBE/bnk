@@ -54,7 +54,7 @@ const Header = () => {
               <Link
                 key={link.label}
                 href={link.href}
-                className={`flex items-center gap-2 text-[16px] transition-colors !font-medium 2xl:text-[18px] ${
+                className={`flex items-center gap-2 text-[16px] transition-colors !font-normal 2xl:text-[18px] ${
                   isActive(link.href) ? "text-green" : "text-[#000]"
                 }`}
               >
@@ -199,7 +199,7 @@ const Header = () => {
               key={link.label}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className={`flex items-center gap-3 text-[17px] font-medium transition-colors ${
+              className={`flex items-center gap-3 text-[17px] font-normal transition-colors ${
                 isActive(link.href) ? "text-green" : "text-gray-700 hover:text-gray-900"
               }`}
             >
