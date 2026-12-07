@@ -134,7 +134,7 @@ export default function HomeBanner() {
           sizes="100vw"
           loading="eager"
           fetchPriority="high"
-          className="object-cover object-[center_65%] min-[769px]:object-left min-[1280px]:object-center"
+          className="object-cover object-bottom min-[769px]:object-left min-[1280px]:object-center"
         />
       </picture>
 
