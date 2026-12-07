@@ -108,7 +108,7 @@ export default function PaddyToPack() {
 
           {/* ── CTA ── */}
           <div className="flex justify-center mt-2">
-            <Link href="/process" className="btn-primary">
+            <Link href="/quality#process" className="btn-primary">
               Explore the process
               <ArrowRight className="w-4 h-4" />
             </Link>

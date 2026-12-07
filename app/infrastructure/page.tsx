@@ -96,12 +96,19 @@ function InfraHeroSlider() {
 function ProcessSteps() {
   const [active, setActive] = useState(0);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const hoveredStepRef = useRef<number | null>(null);
+  const focusedStepRef = useRef<number | null>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) {
+          if (
+            window.matchMedia("(min-width: 1280px)").matches &&
+            e.isIntersecting &&
+            hoveredStepRef.current === null &&
+            focusedStepRef.current === null
+          ) {
             const idx = Number((e.target as HTMLElement).dataset.idx);
             setActive(idx);
           }
@@ -151,7 +158,7 @@ function ProcessSteps() {
       </div>
 
       {/* Steps list */}
-      <div className="flex flex-col">
+      <div className="flex flex-col" onMouseLeave={() => { hoveredStepRef.current = null; }}>
         {processSteps.map((step, i) => (
           <div
             key={step.num}
@@ -159,7 +166,10 @@ function ProcessSteps() {
             data-idx={i}
             className="group border-b border-[#E0E8D8] last:border-b-0 cursor-default"
             style={{ borderTop: i === 0 ? "1px solid #E0E8D8" : undefined }}
-            onMouseEnter={() => setActive(i)}
+            onMouseEnter={() => {
+              hoveredStepRef.current = i;
+              setActive(i);
+            }}
           >
             <div className="flex gap-6 items-start py-7 px-2 transition-all duration-300"
               style={{ backgroundColor: active === i ? "#F0F7E8" : "transparent" }}>
@@ -173,16 +183,42 @@ function ProcessSteps() {
                 {step.num}
               </span>
               <div className="flex-1">
-                <h4 className="text-[18px] sm:text-[20px] font-semibold text-[#0F2013] mb-1 leading-tight">{step.title}</h4>
+                <h4 className="mb-1 leading-tight">
+                  <button
+                    type="button"
+                    aria-expanded={active === i}
+                    aria-controls={`infrastructure-process-${step.num}`}
+                    onClick={() => setActive(i)}
+                    onFocus={() => {
+                      focusedStepRef.current = i;
+                      setActive(i);
+                    }}
+                    onBlur={() => {
+                      if (focusedStepRef.current === i) focusedStepRef.current = null;
+                    }}
+                    className="flex w-full cursor-pointer items-start justify-between gap-3 text-left"
+                  >
+                    <span className="flex-1 text-[18px] font-semibold text-[#0F2013] sm:text-[20px]">
+                      {step.title}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 shrink-0 text-[22px] font-light text-[#C0CDB8] transition-transform duration-300"
+                      style={{ transform: active === i ? "rotate(45deg)" : "rotate(0deg)" }}
+                    >
+                      +
+                    </span>
+                  </button>
+                </h4>
                 <p
+                  id={`infrastructure-process-${step.num}`}
+                  aria-hidden={active !== i}
                   className="text-[15px] leading-relaxed text-[#666] overflow-hidden transition-all duration-300"
-                  style={{ maxHeight: active === i ? "120px" : "0px", opacity: active === i ? 1 : 0 }}
+                  style={{ maxHeight: active === i ? "240px" : "0px", opacity: active === i ? 1 : 0 }}
                 >
                   {step.desc}
                 </p>
               </div>
-              <span className="text-[22px] font-light text-[#C0CDB8] shrink-0 mt-0.5 transition-transform duration-300"
-                style={{ transform: active === i ? "rotate(45deg)" : "rotate(0deg)" }}>+</span>
             </div>
           </div>
         ))}

@@ -123,19 +123,11 @@ export default function GlobalReachPage() {
                     </div>
                   ))}
                 </div>
-                <div className="flex gap-4 mt-2 flex-wrap">
-                  <Link href="/contact" className="btn-primary inline-flex items-center gap-2">
-                    Partner with BNK Foods <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <Link href="/contact" className="btn-sec self-center">
-                    Make a business enquiry
-                  </Link>
-                </div>
               </div>
             </AnimateIn>
             <AnimateIn direction="right">
               <div className="flex flex-col gap-6">
-                <div className="relative w-full aspect-[16/9]">
+                <div className="relative w-full aspect-square xl:aspect-[16/9]">
                   <Image src="/bkn/subpage/s1.webp" alt="BNK global export map" fill className="object-contain" sizes="(max-width: 1024px) 100vw, 50vw" />
                 </div>
                 <div className="flex items-center gap-6 p-6 rounded-2xl bg-[#0F2013]">

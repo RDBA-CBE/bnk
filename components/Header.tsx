@@ -169,13 +169,29 @@ const Header = () => {
           menuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <button
-          className="self-end p-1"
-          aria-label="Close menu"
-          onClick={() => setMenuOpen(false)}
-        >
-          <X className="w-6 h-6 text-gray-700" />
-        </button>
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <Link
+            href="/"
+            className="shrink-0"
+            aria-label="BNK home"
+            onClick={() => setMenuOpen(false)}
+          >
+            <Image
+              src="/bkn/logo.png"
+              alt=""
+              width={220}
+              height={80}
+              className="h-10 w-auto object-contain"
+            />
+          </Link>
+          <button
+            className="shrink-0 p-1"
+            aria-label="Close menu"
+            onClick={() => setMenuOpen(false)}
+          >
+            <X className="w-6 h-6 text-gray-700" />
+          </button>
+        </div>
 
         <nav className="flex flex-col gap-5">
           {navLinks.map((link) => (

@@ -74,7 +74,7 @@ export default function OurStory() {
 
               <div className="flex flex-col gap-1 pl-5 2xl:pl-8 ">
                 <h4 className="our-story-stat-num !font-[500] leading-none text-green">
-                  10+
+                  10<span style={{ color: "#CFEF54" }}>+</span>
                 </h4>
                 <span className="text-[20px] mt-1  whitespace-nowrap !font-medium">
                   International Markets

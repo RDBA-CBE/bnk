@@ -62,16 +62,16 @@ function TestingTabs() {
   return (
     <div className="flex flex-col gap-0">
       {/* Tab bar */}
-      <div className="flex border-b border-[#E0E8D8] overflow-x-auto no-scrollbar">
+      <div className="grid grid-cols-3 border-b border-[#E0E8D8] sm:flex sm:overflow-x-auto sm:no-scrollbar">
         {testingCategories.map((c, i) => (
           <button
             key={c.id}
             onClick={() => setActive(i)}
-            className="flex-1 min-w-[120px] py-4 px-3 sm:px-5 text-[15px] sm:text-[17px] font-semibold transition-all duration-200 relative whitespace-nowrap flex items-center justify-center gap-2"
+            className="relative flex min-w-0 flex-col items-center justify-center gap-1 px-1 py-3 text-center text-[11px] font-semibold leading-tight transition-all duration-200 sm:flex-1 sm:flex-row sm:gap-2 sm:whitespace-nowrap sm:px-3 sm:py-4 sm:text-[15px] sm:min-w-[180px] xl:text-[17px]"
             style={{ color: active === i ? "#0C5402" : "#888", backgroundColor: active === i ? "#F8FFF7" : "transparent" }}
           >
-            <span style={{ color: active === i ? "#0C5402" : "#aaa" }}>{c.icon}</span>
-            {c.title}
+            <span className="shrink-0" style={{ color: active === i ? "#0C5402" : "#aaa" }}>{c.icon}</span>
+            <span className="min-w-0 break-words">{c.title}</span>
             {active === i && <span className="absolute bottom-0 left-0 right-0 h-[3px] rounded-t-full" style={{ backgroundColor: "#CFEF54" }} />}
           </button>
         ))}
