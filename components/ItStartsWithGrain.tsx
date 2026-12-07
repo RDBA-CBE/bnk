@@ -24,7 +24,7 @@ export default function ItStartsWithGrain() {
 
         {/* Background photo */}
         <Image
-          src="/bkn/it-starts.png"
+          src="/bkn/it-starts.webp"
           alt="Hands holding fresh rice stalks in a paddy field"
           fill
           className="object-cover object-center"
