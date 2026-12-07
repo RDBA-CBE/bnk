@@ -131,7 +131,7 @@ button, a {
 
 .darkbg-g {
   background-image:
-    linear-gradient(rgba(15, 32, 19, 0.75), rgba(15, 32, 19, 0.75)),
+    linear-gradient(rgba(15, 32, 19), rgba(15, 32, 19)),
     url("/bkn/milestone.png");
   background-position: left top;
   background-size: cover;
@@ -141,6 +141,28 @@ button, a {
 .darkbg-g-cta {
   background-image: url("/bkn/darkbg-g.webp");
   background-position: 100% 50%;
+}
+
+.our-story-milestones {
+  position: relative;
+  isolation: isolate;
+}
+
+.our-story-milestones::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  bottom: 0;
+  aspect-ratio: 1672 / 944;
+  background-image:
+    linear-gradient(to bottom, #fff 0%, rgba(255, 255, 255, 0) 56%),
+    url("/bkn/milestone.png");
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transform: scaleX(-1);
+  pointer-events: none;
 }
 
 .bg-beige{

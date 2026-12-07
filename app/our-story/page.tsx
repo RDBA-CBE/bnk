@@ -592,7 +592,7 @@ export default function OurStoryPage() {
       {/* ══════════════════════════════════════════
           MILESTONES — animated vertical timeline
       ══════════════════════════════════════════ */}
-      <section className="w-full bg-white section-pad">
+      <section className="w-full bg-white section-pad our-story-milestones">
         <div className="section-wid">
           <AnimateIn direction="up">
             <div className="relative mb-10 flex flex-col gap-3">
