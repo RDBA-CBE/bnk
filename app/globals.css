@@ -1498,10 +1498,6 @@ button, a {
   color: #000;
 }
 
-.subpage .section-wid {
-  max-width: 1440px;
-}
-
 .subpage .section-pad {
   padding-block: clamp(2.5rem, 4vw, 4rem);
 }

@@ -134,7 +134,7 @@ export default function HomeBanner() {
         {/* ══════════════════════════════════════
             LEFT — text + CTAs + bags  (original structure)
         ══════════════════════════════════════ */}
-        <div className="flex flex-col items-start md:items-center xl:items-start gap-4 sm:gap-5 w-full xl:w-1/2 pt-8 pb-16 sm:pt-12 sm:pb-16 xl:py-14 shrink-0">
+        <div className="flex flex-col items-start md:items-center xl:items-start gap-4 sm:gap-5 w-full xl:w-1/2 pt-8 pb-16 sm:pt-12 sm:pb-16 xl:py-14 shrink-0 xl:self-center">
 
           {/* Slide text — fades on change */}
           <div
