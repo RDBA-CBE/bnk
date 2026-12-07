@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight, ChevronDown, X } from "lucide-react";
+import { markets, useMarket } from "@/components/MarketContext";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -18,7 +20,11 @@ const navLinks = [
 const Header = () => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [marketOpen, setMarketOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { market, setMarket } = useMarket();
+  const selectedMarket =
+    markets.find((option) => option.id === market) ?? markets[0];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -36,19 +42,19 @@ const Header = () => {
           scrolled ? "shadow-md bg-white/95 backdrop-blur-sm py-4" : " bg-white"
         }`}
       >
-        <div className="section-wid flex items-center justify-between gap-4">
+        <div className="section-wid flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo */}
           <Link href="/" className="shrink-0">
             <img src="/bkn/logo.png" alt="Logo" className="h-10 lg:h-15 w-auto" />
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden [@media(min-width:1400px)]:flex items-center gap-10">
+          <nav className="hidden [@media(min-width:1400px)]:flex items-center gap-5 2xl:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className={`flex items-center gap-3 text-[18px] transition-colors !font-medium ${
+                className={`flex items-center gap-2 text-[16px] transition-colors !font-medium 2xl:text-[18px] ${
                   isActive(link.href) ? "text-green" : "text-[#000]"
                 }`}
               >
@@ -60,27 +66,92 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* CTA Button */}
-          <div className="hidden [@media(min-width:1400px)]:flex shrink-0">
-            <a
-              href="/contact"
-              className="btn-header inline-flex items-center gap-2 transition-colors !font-medium"
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <div
+              className="relative"
+              onKeyDown={(event) => {
+                if (event.key === "Escape") setMarketOpen(false);
+              }}
             >
-              Connect With Us
-              <span aria-hidden="true"><ArrowRight className="w-6 h-6" /></span>
-            </a>
-          </div>
+              <button
+                type="button"
+                aria-label={`Select market. Current market: ${selectedMarket.label}`}
+                aria-haspopup="menu"
+                aria-expanded={marketOpen}
+                aria-controls="header-market-menu"
+                onClick={() => setMarketOpen((open) => !open)}
+                className="inline-flex min-h-10 items-center gap-2 rounded border border-[#D8DED3] bg-white px-3 text-sm font-semibold text-[#0F2013] transition-colors hover:bg-[#F6F9F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4D25]"
+              >
+                <Image
+                  src={selectedMarket.icon}
+                  alt=""
+                  width={24}
+                  height={24}
+                  unoptimized
+                  className="h-5 w-5 shrink-0 object-contain"
+                />
+                <span>{selectedMarket.label}</span>
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              </button>
 
-          {/* Hamburger — visible below 1300px */}
-          <button
-            className="[@media(min-width:1400px)]:hidden flex flex-col gap-1.5 p-1"
-            aria-label="Toggle menu"
-            onClick={() => setMenuOpen(true)}
-          >
-            <span className="block w-6 h-0.5 bg-gray-700" />
-            <span className="block w-6 h-0.5 bg-gray-700" />
-            <span className="block w-6 h-0.5 bg-gray-700" />
-          </button>
+              {marketOpen && (
+                <div
+                  id="header-market-menu"
+                  role="menu"
+                  aria-label="Choose a market"
+                  className="absolute right-0 top-full z-50 mt-2 min-w-36 overflow-hidden rounded border border-[#E0E8D8] bg-white p-1 shadow-lg"
+                >
+                  {markets.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={market === option.id}
+                      onClick={() => {
+                        setMarket(option.id);
+                        setMarketOpen(false);
+                      }}
+                      className={`flex w-full items-center gap-2 rounded px-3 py-2 text-left text-sm transition-colors ${
+                        market === option.id
+                          ? "bg-[#F1F7E8] font-semibold text-[#0C5402]"
+                          : "text-[#222] hover:bg-[#F6F9F3]"
+                      }`}
+                    >
+                      <Image
+                        src={option.icon}
+                        alt=""
+                        width={24}
+                        height={24}
+                        unoptimized
+                        className="h-5 w-5 shrink-0 object-contain"
+                      />
+                      <span>{option.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="hidden shrink-0 [@media(min-width:1400px)]:flex">
+              <a
+                href="/contact"
+                className="btn-header inline-flex items-center gap-2 transition-colors !font-medium"
+              >
+                Connect With Us
+                <span aria-hidden="true"><ArrowRight className="h-5 w-5" /></span>
+              </a>
+            </div>
+
+            <button
+              className="[@media(min-width:1400px)]:hidden flex flex-col gap-1.5 p-1"
+              aria-label="Toggle menu"
+              onClick={() => setMenuOpen(true)}
+            >
+              <span className="block h-0.5 w-6 bg-gray-700" />
+              <span className="block h-0.5 w-6 bg-gray-700" />
+              <span className="block h-0.5 w-6 bg-gray-700" />
+            </button>
+          </div>
         </div>
       </header>
 

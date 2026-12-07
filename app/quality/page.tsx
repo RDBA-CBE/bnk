@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, FlaskConical, Microscope, Sparkles } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
@@ -123,6 +124,7 @@ function ProcessJourney() {
   const [paused, setPaused] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const INTERVAL = 3500;
+  const stage = processStages[active];
 
   useEffect(() => {
     if (paused) return;
@@ -137,87 +139,110 @@ function ProcessJourney() {
   };
 
   return (
-    <div className="flex flex-col gap-6" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="flex flex-col rounded-2xl overflow-hidden" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
+    <div className="flex flex-col gap-5" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div role="group" aria-label="Rice processing stages" className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
         {processStages.map((stage, i) => {
           const isOpen = active === i;
-          const isDone = i < active;
           return (
-            <div key={stage.num} className="border-b last:border-b-0" style={{ borderColor: "rgba(255,255,255,0.07)" }}>
-              <button onClick={() => goTo(i)} className="w-full text-left transition-colors duration-300"
-                style={{ backgroundColor: isOpen ? "#0C5402" : isDone ? "#0a1f0e" : "#0F2013" }}>
-                <div className="flex items-center gap-5 xl:gap-8 px-6 xl:px-10 py-4 xl:py-5">
-                  <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 font-bold text-[13px] transition-all duration-300"
-                    style={{
-                      backgroundColor: isOpen ? "#CFEF54" : isDone ? "#0C5402" : "rgba(255,255,255,0.07)",
-                      border: !isOpen && !isDone ? "1px solid rgba(255,255,255,0.12)" : "none",
-                    }}>
-                    {isDone
-                      ? <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4"><path d="M5 12l4 4 8-8" stroke="#CFEF54" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                      : <span style={{ color: isOpen ? "#0C5402" : "rgba(255,255,255,0.35)" }}>{stage.num}</span>
-                    }
-                  </div>
-                  <div className="flex-1">
-                    <span className="text-[11px] font-bold uppercase tracking-widest block mb-0.5"
-                      style={{ color: isOpen ? "#CFEF54" : "rgba(255,255,255,0.25)" }}>Step {stage.num}</span>
-                    <h3 className="text-[17px] xl:text-[20px] font-semibold text-white leading-tight">{stage.title}</h3>
-                  </div>
-                  <span className="hidden xl:block font-black select-none shrink-0"
-                    style={{ fontSize: "clamp(28px,3.5vw,48px)", color: isOpen ? "rgba(207,239,84,0.18)" : "rgba(255,255,255,0.03)", lineHeight: 1 }}>
-                    {stage.num}
-                  </span>
-                  {!isOpen && (
-                    <div className="hidden xl:block w-12 h-12 rounded-lg overflow-hidden shrink-0">
-                      <img src={stage.img} alt={stage.title} className="w-full h-full object-cover" style={{ opacity: isDone ? 0.5 : 0.25 }} />
-                    </div>
-                  )}
-                </div>
-                {isOpen && !paused && (
-                  <div className="h-[2px] w-full" style={{ backgroundColor: "rgba(207,239,84,0.15)" }}>
-                    <div className="h-full rounded-full" style={{ backgroundColor: "#CFEF54", animation: `heroProgress ${INTERVAL}ms linear forwards` }} />
-                  </div>
-                )}
-              </button>
-              <div className="overflow-hidden transition-all duration-500" style={{ maxHeight: isOpen ? "none" : 0 }}>
-                <div className="grid grid-cols-1 xl:grid-cols-[1fr_340px]" style={{ backgroundColor: "#071209" }}>
-                  <div className="flex flex-col gap-5 px-6 xl:px-10 py-7">
-                    <div className="w-8 h-[2px] rounded-full" style={{ backgroundColor: "#CFEF54" }} />
-                    <p className="text-[16px] xl:text-[17px] leading-relaxed" style={{ color: "rgba(255,255,255,0.72)" }}>{stage.desc}</p>
-                    <div className="flex items-center gap-4 mt-1">
-                      {i < processStages.length - 1 ? (
-                        <button onClick={() => goTo(i + 1)}
-                          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-[13px]"
-                          style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
-                          Next: {processStages[i + 1].title} <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
-                      ) : (
-                        <Link href="/contact"
-                          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-[13px]"
-                          style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
-                          Request Quality Specs <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      )}
-                      <span className="text-[12px]" style={{ color: "rgba(255,255,255,0.25)" }}>{i + 1} / {processStages.length}</span>
-                    </div>
-                  </div>
-                  <div className="relative hidden xl:block" style={{ minHeight: 200 }}>
-                    <img src={stage.img} alt={stage.title} className="w-full h-full object-cover" style={{ minHeight: 200 }} />
-                    <div className="absolute inset-0" style={{ background: "linear-gradient(to right, #071209 0%, transparent 40%)" }} />
-                  </div>
-                </div>
-              </div>
-            </div>
+            <button
+              key={stage.num}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-pressed={isOpen}
+              className="flex min-h-[88px] flex-col items-start gap-2 rounded-xl border p-3 text-left transition-colors duration-200 sm:p-4"
+              style={{
+                backgroundColor: isOpen ? "#CFEF54" : "rgba(255,255,255,0.04)",
+                borderColor: isOpen ? "#CFEF54" : "rgba(255,255,255,0.12)",
+                color: isOpen ? "#0C5402" : "#fff",
+              }}
+            >
+              <span
+                className="text-[11px] font-bold uppercase tracking-widest"
+                style={{ color: isOpen ? "#0C5402" : "rgba(207,239,84,0.8)" }}
+              >
+                Step {stage.num}
+              </span>
+              <span className="text-[13px] font-semibold leading-snug sm:text-[14px]">
+                {stage.title}
+              </span>
+            </button>
           );
         })}
       </div>
-      <div>
-        <div className="h-[3px] rounded-full overflow-hidden" style={{ backgroundColor: "rgba(255,255,255,0.07)" }}>
-          <div className="h-full rounded-full transition-all duration-500"
-            style={{ width: `${((active + 1) / processStages.length) * 100}%`, backgroundColor: "#CFEF54" }} />
+
+      <div className="h-[3px] overflow-hidden rounded-full" style={{ backgroundColor: "rgba(255,255,255,0.12)" }}>
+        {!paused && (
+          <div
+            key={active}
+            className="h-full rounded-full"
+            style={{ backgroundColor: "#CFEF54", animation: `heroProgress ${INTERVAL}ms linear forwards` }}
+          />
+        )}
+      </div>
+
+      <div className="grid overflow-hidden rounded-2xl border border-[#E0E8D8] bg-white shadow-[0_20px_60px_rgba(0,0,0,0.12)] xl:grid-cols-[1.05fr_0.95fr]">
+        <div className="order-2 flex flex-col items-start p-6 sm:p-8 xl:order-1 xl:p-10">
+          <span className="rounded-full bg-[#F0F7E8] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#0C5402]">
+            Process stage {stage.num} of {processStages.length}
+          </span>
+          <h3 className="mt-5 text-[26px] font-semibold leading-tight text-[#0F2013] sm:text-[32px]">
+            {stage.title}
+          </h3>
+          <div className="mt-4 h-[3px] w-12 rounded-full bg-[#659C05]" />
+          <p className="mt-5 text-[16px] leading-relaxed text-[#555] sm:text-[17px]">
+            {stage.desc}
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-4">
+            {active < processStages.length - 1 ? (
+              <button
+                type="button"
+                onClick={() => goTo(active + 1)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#659C05] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#568D00]"
+              >
+                Next: {processStages[active + 1].title}
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </button>
+            ) : (
+              <Link
+                href="/contact"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#659C05] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#568D00]"
+              >
+                Request Quality Specs
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            )}
+            <span className="text-[13px] font-semibold uppercase tracking-wider text-[#777]">
+              {active + 1} / {processStages.length}
+            </span>
+          </div>
         </div>
-        <div className="flex justify-between mt-2">
-          <span className="text-[12px]" style={{ color: "rgba(255,255,255,0.3)" }}>Paddy Procurement</span>
-          <span className="text-[12px]" style={{ color: "rgba(255,255,255,0.3)" }}>Packing & Dispatch</span>
+
+        <div className="relative order-1 min-h-[220px] overflow-hidden bg-[#E8EFE0] sm:min-h-[300px] xl:order-2 xl:min-h-[400px]">
+          <Image
+            src={stage.img}
+            alt={stage.title}
+            fill
+            sizes="(max-width: 1279px) 100vw, 45vw"
+            className="object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{ background: "linear-gradient(180deg, transparent 48%, rgba(15,32,19,0.72) 100%)" }}
+          />
+          <span className="absolute bottom-5 left-5 rounded-full border border-white/25 bg-[#0F2013]/65 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+            Step {stage.num} · BNK Quality Process
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <div className="flex justify-between">
+          <span className="text-[12px]" style={{ color: "rgba(255,255,255,0.55)" }}>Paddy Procurement</span>
+          <span className="text-[12px]" style={{ color: "rgba(255,255,255,0.55)" }}>Packing & Dispatch</span>
+        </div>
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full" style={{ backgroundColor: "rgba(255,255,255,0.1)" }}>
+          <div className="h-full rounded-full transition-all duration-500" style={{ width: `${((active + 1) / processStages.length) * 100}%`, backgroundColor: "#CFEF54" }} />
         </div>
       </div>
     </div>
@@ -229,35 +254,35 @@ export default function QualityPage() {
     <main className="subpage">
 
       {/* ── HERO ── */}
-      <section className="relative w-full overflow-hidden" style={{ backgroundColor: "#0F2013", minHeight: "clamp(480px,54vw,700px)" }}>
+      <section className="subpage-hero relative w-full overflow-hidden" style={{ backgroundColor: "#F1FFF1", minHeight: "clamp(480px,54vw,700px)" }}>
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.035]"
-          style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
+          style={{ backgroundImage: "radial-gradient(circle, #0F4D25 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
         <div aria-hidden className="pointer-events-none absolute -top-32 -left-32 w-[560px] h-[560px] rounded-full opacity-[0.10]"
-          style={{ background: "radial-gradient(circle, #CFEF54 0%, transparent 65%)" }} />
+          style={{ background: "radial-gradient(circle, #0F4D25 0%, transparent 65%)" }} />
 
         <div className="section-wid relative z-10 flex flex-col xl:flex-row items-center gap-10 xl:gap-0"
           style={{ paddingTop: "clamp(3rem,6vw,5.5rem)", paddingBottom: "clamp(3rem,6vw,5.5rem)" }}>
 
           {/* LEFT */}
           <div className="flex flex-col gap-5 xl:w-[52%] xl:pr-16 shrink-0">
-            <div className="hero-breadcrumb flex items-center gap-2 text-white/40 text-[14px] font-medium">
-              <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
+            <div className="hero-breadcrumb flex items-center gap-2 text-[#4A544A] text-[14px] font-medium">
+              <Link href="/" className="hover:text-[#0F4D25] transition-colors">Home</Link>
               <span>/</span>
-              <span style={{ color: "#CFEF54" }}>Quality</span>
+              <span style={{ color: "#0F4D25" }}>Quality</span>
             </div>
 
             <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
-              style={{ backgroundColor: "rgba(207,239,84,0.12)", color: "#CFEF54", border: "1px solid rgba(207,239,84,0.25)" }}>
-              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#CFEF54" }} />
+              style={{ backgroundColor: "rgba(15,77,37,0.08)", color: "#0F4D25", border: "1px solid rgba(15,77,37,0.2)" }}>
+              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#0F4D25" }} />
               Quality
             </span>
 
-            <h1 className="hero-title banner-title !text-white leading-tight">
-              Quality in<br />
-              <span style={{ color: "#CFEF54" }}>Every Grain.</span>
+            <h1 className="hero-title banner-title text-[#111] leading-tight">
+              Quality in{" "}
+              <span style={{ color: "#0F4D25" }}>Every Grain.</span>
             </h1>
 
-            <p className="hero-desc text-white/65 text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
+            <p className="hero-desc text-[#111] text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
               At BNK Foods, quality is built into every stage of rice processing, from paddy selection to final packaging. Our quality control processes focus on grain quality, appearance, moisture and consistency.
             </p>
 
@@ -268,8 +293,8 @@ export default function QualityPage() {
                 { num: "100%", label: "Export Oriented" },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col gap-1">
-                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#CFEF54" }}>{s.num}</span>
-                  <span className="text-[13px] font-semibold uppercase tracking-wider text-white/50">{s.label}</span>
+                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#0F4D25" }}>{s.num}</span>
+                  <span className="text-[13px] font-semibold uppercase tracking-wider text-[#4A544A]">{s.label}</span>
                 </div>
               ))}
             </div>
@@ -278,7 +303,7 @@ export default function QualityPage() {
               <Link href="#testing" className="btn-primary inline-flex items-center gap-2">
                 Explore Testing <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="#process" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-[17px] font-semibold">
+              <Link href="#process" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors text-[17px] font-semibold">
                 Our Process <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -291,8 +316,6 @@ export default function QualityPage() {
               <img src="/bkn/subpage/qty.webp" alt="BNK quality inspection" className="w-full h-full object-cover" />
               <div className="absolute inset-0"
                 style={{ background: "linear-gradient(to top, rgba(15,32,19,0.7) 0%, rgba(15,32,19,0.1) 50%, transparent 100%)" }} />
-              <div className="absolute inset-y-0 left-0 w-20 hidden xl:block"
-                style={{ background: "linear-gradient(to right, #0F2013, transparent)" }} />
               <div className="absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
                 style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0C5402] inline-block" />
@@ -341,8 +364,13 @@ export default function QualityPage() {
       </section>
 
       {/* ── Testing & Inspection ── */}
-      <section id="testing" className="w-full bg-[#F8FFF7] section-pad">
-        <div className="section-wid">
+      <section id="testing" className="relative w-full overflow-hidden bg-[#F8FFF7] section-pad">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.12]"
+          style={{ backgroundImage: "url('/bkn/quality-bg.png')" }}
+        />
+        <div className="section-wid relative z-10">
           <AnimateIn direction="up">
             <div className="flex flex-col gap-3 mb-10">
               <h3 className="section-label">Testing & Inspection</h3>
@@ -362,7 +390,7 @@ export default function QualityPage() {
       </section>
 
       {/* ── Process Journey ── */}
-      <section id="process" className="w-full bg-[#0F2013] section-pad">
+      <section id="process" className="w-full bg-[#0F2013] section-pad darkbg-g">
         <div className="section-wid">
           <AnimateIn direction="up">
             <div className="flex flex-col gap-3 mb-10">

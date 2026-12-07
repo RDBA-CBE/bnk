@@ -8,7 +8,7 @@ export default function GlobalReach() {
 
       {/* ── Dark leaf texture background ── */}
       <Image
-        src="/bkn/global-bg.png"
+        src="/bkn/global-bg.webp"
         alt=""
         aria-hidden="true"
         fill

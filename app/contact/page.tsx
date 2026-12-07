@@ -45,35 +45,35 @@ export default function ContactPage() {
     <main className="subpage">
 
       {/* ── HERO ── */}
-      <section className="relative w-full overflow-hidden" style={{ backgroundColor: "#0F2013", minHeight: "clamp(380px,44vw,560px)" }}>
+      <section className="subpage-hero relative w-full overflow-hidden" style={{ backgroundColor: "#F1FFF1", minHeight: "clamp(380px,44vw,560px)" }}>
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.035]"
-          style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
+          style={{ backgroundImage: "radial-gradient(circle, #0F4D25 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
         <div aria-hidden className="pointer-events-none absolute -top-32 -left-32 w-[560px] h-[560px] rounded-full opacity-[0.10]"
-          style={{ background: "radial-gradient(circle, #CFEF54 0%, transparent 65%)" }} />
+          style={{ background: "radial-gradient(circle, #0F4D25 0%, transparent 65%)" }} />
 
         <div className="section-wid relative z-10 flex flex-col xl:flex-row items-center gap-10 xl:gap-0"
           style={{ paddingTop: "clamp(3rem,6vw,5rem)", paddingBottom: "clamp(3rem,6vw,5rem)" }}>
 
           {/* LEFT */}
           <div className="flex flex-col gap-5 xl:w-[55%] xl:pr-16 shrink-0">
-            <div className="hero-breadcrumb flex items-center gap-2 text-white/40 text-[14px] font-medium">
-              <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
+            <div className="hero-breadcrumb flex items-center gap-2 text-[#4A544A] text-[14px] font-medium">
+              <Link href="/" className="hover:text-[#0F4D25] transition-colors">Home</Link>
               <span>/</span>
-              <span style={{ color: "#CFEF54" }}>Contact</span>
+              <span style={{ color: "#0F4D25" }}>Contact</span>
             </div>
 
             <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
-              style={{ backgroundColor: "rgba(207,239,84,0.12)", color: "#CFEF54", border: "1px solid rgba(207,239,84,0.25)" }}>
-              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#CFEF54" }} />
+              style={{ backgroundColor: "rgba(15,77,37,0.08)", color: "#0F4D25", border: "1px solid rgba(15,77,37,0.2)" }}>
+              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#0F4D25" }} />
               Contact Us
             </span>
 
-            <h1 className="hero-title banner-title !text-white leading-tight">
-              Let&apos;s Start a<br />
-              <span style={{ color: "#CFEF54" }}>Conversation.</span>
+            <h1 className="hero-title banner-title text-[#111] leading-tight">
+              Let&apos;s Start a{" "}
+              <span style={{ color: "#0F4D25" }}>Conversation.</span>
             </h1>
 
-            <p className="hero-desc text-white/65 text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
+            <p className="hero-desc text-[#111] text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
               Looking to source quality Indian rice or explore a business partnership with BNK Foods? Our team is ready to understand your requirements and help you find the right solutions for your market.
             </p>
 
@@ -82,7 +82,7 @@ export default function ContactPage() {
                 Send an Enquiry <ArrowRight className="w-4 h-4" />
               </a>
               <a href="https://wa.me/919047048500" target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-[17px] font-semibold">
+                className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors text-[17px] font-semibold">
                 WhatsApp Us <ArrowRight className="w-4 h-4" />
               </a>
             </div>
@@ -91,14 +91,14 @@ export default function ContactPage() {
           {/* RIGHT — contact info cards */}
           <div className="xl:flex-1 w-full xl:w-auto flex flex-col gap-4">
             {/* Address */}
-            <div className="rounded-2xl p-6 flex items-start gap-4"
-              style={{ backgroundColor: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
-              <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#CFEF54" }}>
-                <MapPin className="w-5 h-5" style={{ color: "#0C5402" }} />
+            <div className="hero-contact-card rounded-2xl p-6 flex items-start gap-4"
+              style={{ backgroundColor: "rgba(255,255,255,0.78)", border: "1px solid rgba(15,77,37,0.16)" }}>
+              <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#0F4D25" }}>
+                <MapPin className="w-5 h-5" style={{ color: "#fff" }} />
               </div>
               <div>
-                <span className="block text-[13px] font-bold uppercase tracking-widest mb-2" style={{ color: "#CFEF54" }}>Registered Office</span>
-                <span className="text-white/80 text-[15px] leading-relaxed">
+                <span className="hero-contact-label block text-[13px] font-bold uppercase tracking-widest mb-2" style={{ color: "#0F4D25" }}>Registered Office</span>
+                <span className="hero-contact-value text-[#111] text-[15px] leading-relaxed">
                   BNK Foods<br />
                   No. 40, Amravati Vinayagar Koil Street,<br />
                   Kamaraj Street, Villupuram,<br />
@@ -110,25 +110,25 @@ export default function ContactPage() {
             {/* Email + WhatsApp row */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <a href="mailto:exports@bnkgroups.com"
-                className="rounded-2xl p-5 flex items-center gap-4 group transition-colors"
-                style={{ backgroundColor: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
-                <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#CFEF54" }}>
-                  <Mail className="w-5 h-5" style={{ color: "#0C5402" }} />
+                className="hero-contact-card rounded-2xl p-5 flex items-center gap-4 group transition-colors"
+                style={{ backgroundColor: "rgba(255,255,255,0.78)", border: "1px solid rgba(15,77,37,0.16)" }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#0F4D25" }}>
+                  <Mail className="w-5 h-5" style={{ color: "#fff" }} />
                 </div>
                 <div>
-                  <span className="block text-[12px] font-bold uppercase tracking-widest mb-1" style={{ color: "#CFEF54" }}>E-Mail</span>
-                  <span className="text-white/80 text-[14px] group-hover:text-white transition-colors">exports@bnkgroups.com</span>
+                  <span className="hero-contact-label block text-[12px] font-bold uppercase tracking-widest mb-1" style={{ color: "#0F4D25" }}>E-Mail</span>
+                  <span className="hero-contact-value text-[#111] text-[14px] group-hover:text-[#0F4D25] transition-colors">exports@bnkgroups.com</span>
                 </div>
               </a>
               <a href="https://wa.me/919047048500" target="_blank" rel="noopener noreferrer"
-                className="rounded-2xl p-5 flex items-center gap-4 group transition-colors"
-                style={{ backgroundColor: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
-                <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#CFEF54" }}>
-                  <MessageCircle className="w-5 h-5" style={{ color: "#0C5402" }} />
+                className="hero-contact-card rounded-2xl p-5 flex items-center gap-4 group transition-colors"
+                style={{ backgroundColor: "rgba(255,255,255,0.78)", border: "1px solid rgba(15,77,37,0.16)" }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#0F4D25" }}>
+                  <MessageCircle className="w-5 h-5" style={{ color: "#fff" }} />
                 </div>
                 <div>
-                  <span className="block text-[12px] font-bold uppercase tracking-widest mb-1" style={{ color: "#CFEF54" }}>WhatsApp</span>
-                  <span className="text-white/80 text-[14px] group-hover:text-white transition-colors">+91 90470 48500</span>
+                  <span className="hero-contact-label block text-[12px] font-bold uppercase tracking-widest mb-1" style={{ color: "#0F4D25" }}>WhatsApp</span>
+                  <span className="hero-contact-value text-[#111] text-[14px] group-hover:text-[#0F4D25] transition-colors">+91 90470 48500</span>
                 </div>
               </a>
             </div>

@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
+import { useMarket } from "@/components/MarketContext";
 
 const bags = [
   { src: "/bkn/pack-1.png", alt: "BNK Basmati Rice", accent: "#D4230A" },
@@ -21,37 +23,31 @@ function BagCard({ src, alt }: { src: string; alt: string; accent?: string }) {
 
 const slides = [
   {
-    bg: "/bkn/slider/banner-01.webp",
     eyebrow: "A legacy of quality since 1984",
     headline: "Bringing the best of Indian\nrice to the world.",
     body: "From everyday favourites to regional specialities, discover rice varieties for diverse cooking traditions, customer preferences, and market needs.",
   },
   {
-    bg: "/bkn/slider/banner-02.webp",
     eyebrow: "Thanjavur Ponni Raw Rice",
     headline: "Everyday Softness.\nTrusted Comfort.",
     body: "Naturally soft, non-sticky rice with a reliable texture for familiar everyday meals and cherished family recipes.",
   },
   {
-    bg: "/bkn/slider/banner-03.webp",
     eyebrow: "Palakkadan Matta Rice",
     headline: "Wholesome Grain.\nAuthentic Character.",
     body: "Full-bodied traditional rice with a distinctive texture and satisfying everyday taste.",
   },
   {
-    bg: "/bkn/slider/banner-04.webp",
     eyebrow: "Sona Masoori Rice",
     headline: "Light Texture.\nEffortless Meals.",
     body: "Soft, light, and versatile, Sona Masoori rice is ideal for everyday meals, steamed rice, flavourful pulao, and more.",
   },
   {
-    bg: "/bkn/slider/banner-05.webp",
     eyebrow: "Parboiled Rice",
     headline: "Steady Grain.\nEveryday Confidence.",
     body: "Firm, well-defined grains with dependable cooking performance for satisfying everyday meals.",
   },
   {
-    bg: "/bkn/slider/banner-06.webp",
     eyebrow: "Jeerakasala Rice",
     headline: "Aromatic Character.\nDistinctive Taste.",
     body: "With its delicate grains and distinctive aroma, Jeerakasala rice brings the character of traditional Malabar biryani to festive gatherings, special occasions, and memorable meals.",
@@ -73,14 +69,17 @@ const slides = [
 const INTERVAL = 5000;
 
 export default function HomeBanner() {
+  const { market } = useMarket();
   const [current, setCurrent] = useState(0);
   const [visible, setVisible] = useState(true);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lockRef = useRef(false);
   const pauseRef = useRef(false);
+  const slideCount = market === "gcc" ? slides.length : 5;
+  const slideIndex = current % slideCount;
 
   const goTo = useCallback((idx: number) => {
-    if (lockRef.current || idx === current) return;
+    if (lockRef.current || idx === slideIndex) return;
     lockRef.current = true;
     setVisible(false);
     setTimeout(() => {
@@ -88,10 +87,16 @@ export default function HomeBanner() {
       setVisible(true);
       lockRef.current = false;
     }, 350);
-  }, [current]);
+  }, [slideIndex]);
 
-  const next = useCallback(() => goTo((current + 1) % slides.length), [current, goTo]);
-  const prev = useCallback(() => goTo((current - 1 + slides.length) % slides.length), [current, goTo]);
+  const next = useCallback(
+    () => goTo((slideIndex + 1) % slideCount),
+    [goTo, slideCount, slideIndex],
+  );
+  const prev = useCallback(
+    () => goTo((slideIndex - 1 + slideCount) % slideCount),
+    [goTo, slideCount, slideIndex],
+  );
 
   const handleManual = useCallback((fn: () => void) => {
     pauseRef.current = true;
@@ -104,15 +109,16 @@ export default function HomeBanner() {
     if (pauseRef.current) return;
     timerRef.current = setTimeout(next, INTERVAL);
     return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [current, next]);
+  }, [next]);
 
-  const slide = slides[current];
+  const slide = slides[slideIndex];
+  const slideBackground = `/bkn/slider/${market}/banner-${slideIndex + 1}.webp`;
 
   return (
     <section
       className="relative w-full overflow-hidden bg-llgreen bg-cover bg-left xl:bg-center"
       style={{
-        backgroundImage: `url('${slide.bg}')`,
+        backgroundImage: `url('${slideBackground}')`,
         transition: "background-image 0.5s ease",
       }}
     >
@@ -128,7 +134,7 @@ export default function HomeBanner() {
         {/* ══════════════════════════════════════
             LEFT — text + CTAs + bags  (original structure)
         ══════════════════════════════════════ */}
-        <div className="flex flex-col items-start md:items-center xl:items-start gap-4 sm:gap-5 w-full xl:w-5/12 pt-8 pb-16 sm:pt-12 sm:pb-16 xl:py-14 shrink-0">
+        <div className="flex flex-col items-start md:items-center xl:items-start gap-4 sm:gap-5 w-full xl:w-1/2 pt-8 pb-16 sm:pt-12 sm:pb-16 xl:py-14 shrink-0">
 
           {/* Slide text — fades on change */}
           <div
@@ -142,7 +148,7 @@ export default function HomeBanner() {
             {/* Eyebrow */}
             <p
               className={`mt-2 text-[20px] font-medium tracking-wide text-[#0F4D25] sm:mt-4 xl:text-[22px] ${
-                current === 0
+                slideIndex === 0
                   ? ""
                   : "inline-flex items-center rounded-full border border-[#0F4D25]/50 px-4 py-2"
               }`}
@@ -151,8 +157,35 @@ export default function HomeBanner() {
             </p>
 
             {/* Headline */}
-            <h1 className="banner-title -mt-1 whitespace-pre-line text-[#111] sm:-mt-2">
-              {slide.headline}
+            <h1
+              aria-label={
+                slideIndex === 0
+                  ? "Bringing the best of Indian rice to the world."
+                  : undefined
+              }
+              className="banner-title -mt-1 whitespace-pre-line text-[#111] sm:-mt-2"
+              style={{ wordSpacing: "-0.1em" }}
+            >
+              {slideIndex === 0 ? (
+                <>
+                  <span>Bringing the best of Indian</span>
+                  <br />
+                  <span>r</span>
+                  <Image
+                    src="/bkn/banner-rice.png"
+                    alt=""
+                    aria-hidden="true"
+                    width={135}
+                    height={218}
+                    loading="eager"
+                    sizes="(max-width: 360px) 13px, (max-width: 480px) 15px, (max-width: 768px) 17px, (max-width: 1024px) 20px, (max-width: 1280px) 24px, (max-width: 1440px) 26px, 28px"
+                    className="banner-rice-icon"
+                  />
+                  <span>ce to the world.</span>
+                </>
+              ) : (
+                slide.headline
+              )}
             </h1>
 
             {/* Body copy */}
@@ -162,7 +195,7 @@ export default function HomeBanner() {
 
             {/* CTA buttons */}
             <div className="mt-1 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
-              {current === 0 ? (
+              {slideIndex === 0 ? (
                 <>
                   <Link
                     href="/our-products"
@@ -190,7 +223,7 @@ export default function HomeBanner() {
             </div>
 
             {/* Product bag row — only on the first slide */}
-            {current === 0 && (
+            {slideIndex === 0 && (
               <div className="flex justify-center xl:justify-start items-end gap-1.5 min-[380px]:gap-2 sm:gap-3 xl:gap-[10px] mt-4 sm:mt-6 overflow-x-auto sm:overflow-visible pb-1 no-scrollbar max-w-full">
                 {bags.map((bag, i) => (
                   <BagCard key={i} {...bag} />
@@ -227,17 +260,17 @@ export default function HomeBanner() {
           <ChevronLeft className="w-4 h-4" />
         </button>
 
-        {slides.map((_, i) => (
+        {slides.slice(0, slideCount).map((_, i) => (
           <button
             key={i}
             onClick={() => handleManual(() => goTo(i))}
             aria-label={`Go to slide ${i + 1}`}
-            aria-current={current === i ? "true" : undefined}
+            aria-current={slideIndex === i ? "true" : undefined}
             className="rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C5402]"
             style={{
-              width: current === i ? "24px" : "8px",
+              width: slideIndex === i ? "24px" : "8px",
               height: "8px",
-              backgroundColor: current === i ? "#0C5402" : "#B0C8A8",
+              backgroundColor: slideIndex === i ? "#0C5402" : "#B0C8A8",
             }}
           />
         ))}

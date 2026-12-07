@@ -6,21 +6,23 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 
 const steps = [
-  { id: 1, label: "Paddy Selection", image: "/bkn/process-1.png" },
-  { id: 2, label: "Cleaning & Drying", image: "/bkn/process-2.png" },
-  { id: 3, label: "Milling & Processing", image: "/bkn/process-3.png" },
-  { id: 4, label: "Polishing", image: "/bkn/process-4.png" },
-  { id: 5, label: "Sortex Colour Sorting", image: "/bkn/process-5.png" },
-  { id: 6, label: "Quality Inspection", image: "/bkn/process-6.png" },
-  { id: 7, label: "Packing", image: "/bkn/process-7.png" },
+  { id: 1, label: "Paddy Selection", image: "/bkn/process-1.png", desc: "Sourcing the finest paddy from trusted farms." },
+  { id: 2, label: "Cleaning & Drying", image: "/bkn/process-2.png", desc: "Removing impurities and reducing moisture levels." },
+  { id: 3, label: "Milling & Processing", image: "/bkn/process-3.png", desc: "Hulling and milling to reveal the grain." },
+  { id: 4, label: "Polishing", image: "/bkn/process-4.png", desc: "Enhancing grain appearance and texture." },
+  { id: 5, label: "Sortex Colour Sorting", image: "/bkn/process-5.png", desc: "Optical sorting for uniform colour and size." },
+  { id: 6, label: "Quality Inspection", image: "/bkn/process-6.png", desc: "Rigorous checks against export standards." },
+  { id: 7, label: "Packaging", image: "/bkn/process-7.png", desc: "Sealed and labelled for safe global delivery." },
 ];
+
 
 export default function PaddyToPack() {
   const [active, setActive] = useState(steps[0].id);
   const current = steps.find((s) => s.id === active) ?? steps[0];
 
   return (
-    <section className="w-full lg:!pt-45 lg:!pb-15 section-pad bg-[url('/bkn/paddy-top-pack-bg.png')] "> 
+    // <section className="w-full lg:!pt-45 lg:!pb-15 section-pad bg-[url('/bkn/paddy-top-pack-bg.png')] "> 
+    <section className="w-full lg:!pt-15 lg:!pb-15 section-pad "> 
       <div className=" flex flex-col gap-10">
         <div className="section-wid flex flex-col gap-10">
           <h3 className="section-label">From Paddy To Pack</h3>
@@ -59,13 +61,13 @@ export default function PaddyToPack() {
           </div>
 
           {/* ── Step thumbnails ── */}
-          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7 gap-3">
             {steps.map((step) => (
               <button
                 key={step.id}
                 onClick={() => setActive(step.id)}
                 className={[
-                  "flex flex-col gap-2 cursor-pointer group",
+                  "flex min-w-0 flex-col gap-2 cursor-pointer group",
                   "focus:outline-none",
                 ].join(" ")}
               >
@@ -89,7 +91,7 @@ export default function PaddyToPack() {
                 {/* Label */}
                 <span
                   className={[
-                    "mt-2 lg:mt-4 text-center text-[14px] md:text-[18px]  2xl:text-[22px] !font-[600]",
+                    "mt-2 lg:mt-4 whitespace-nowrap text-center text-[13px] min-[360px]:text-[14px] min-[390px]:text-[15px] sm:text-[16px] md:text-[15px] lg:text-[16px] xl:text-[16px] xl:tracking-tight 2xl:text-[18px] !font-[600]",
                     active === step.id
                       ? "text-green font-semibold"
                       : "text-[#000]",
@@ -97,6 +99,9 @@ export default function PaddyToPack() {
                 >
                   {step.label}
                 </span>
+                {/* <span className="text-center text-[11px] md:text-[13px] text-[#666] leading-snug">
+                  {step.desc}
+                </span> */}
               </button>
             ))}
           </div>

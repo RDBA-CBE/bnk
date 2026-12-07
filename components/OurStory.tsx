@@ -19,7 +19,7 @@ export default function OurStory() {
 
             <h2 className="section-ti">
               Four Decades of Rice.
-              <br />
+              {" "}
               <span className="text-green">One Global Journey.</span>
             </h2>
 

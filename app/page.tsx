@@ -7,6 +7,7 @@ import Infrastructure from "@/components/Infrastructure";
 import Quality from "@/components/Quality";
 import GlobalReach from "@/components/GlobalReach";
 import WhoWeServe from "@/components/WhoWeServe";
+import WhoWeServeReference from "@/components/WhoWeServeReference";
 import BusinessCTA from "@/components/BusinessCTA";
 
 export const metadata = {
@@ -26,11 +27,12 @@ const page = () => {
       
       <ItStartsWithGrain />
       <ProductRange />
+      <GlobalReach />
       <PaddyToPack />
       <Infrastructure />
-      <Quality />
-      <GlobalReach />
-      <WhoWeServe />
+      <Quality />     
+      {/* <WhoWeServe /> */}
+      <WhoWeServeReference />
       <BusinessCTA />
     </main>
   );

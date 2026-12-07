@@ -73,8 +73,6 @@ function InfraHeroSlider() {
       ))}
       <div className="absolute inset-0"
         style={{ background: "linear-gradient(to top, rgba(15,32,19,0.7) 0%, rgba(15,32,19,0.1) 50%, transparent 100%)" }} />
-      <div className="absolute inset-y-0 left-0 w-20 hidden xl:block"
-        style={{ background: "linear-gradient(to right, #0F2013, transparent)" }} />
       <div className="absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
         style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
         <span className="w-1.5 h-1.5 rounded-full bg-[#0C5402] inline-block" />
@@ -200,36 +198,36 @@ export default function InfrastructurePage() {
       {/* ══════════════════════════════════════════
           HERO
       ══════════════════════════════════════════ */}
-      <section className="relative w-full overflow-hidden" style={{ backgroundColor: "#0F2013", minHeight: "clamp(480px,54vw,700px)" }}>
+      <section className="subpage-hero relative w-full overflow-hidden" style={{ backgroundColor: "#F1FFF1", minHeight: "clamp(480px,54vw,700px)" }}>
 
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.035]"
-          style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
+          style={{ backgroundImage: "radial-gradient(circle, #0F4D25 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
         <div aria-hidden className="pointer-events-none absolute -top-32 -left-32 w-[560px] h-[560px] rounded-full opacity-[0.10]"
-          style={{ background: "radial-gradient(circle, #CFEF54 0%, transparent 65%)" }} />
+          style={{ background: "radial-gradient(circle, #0F4D25 0%, transparent 65%)" }} />
 
         <div className="section-wid relative z-10 flex flex-col xl:flex-row items-center gap-10 xl:gap-0"
           style={{ paddingTop: "clamp(3rem,6vw,5.5rem)", paddingBottom: "clamp(3rem,6vw,5.5rem)" }}>
 
           {/* LEFT */}
           <div className="flex flex-col gap-5 xl:w-[52%] xl:pr-16 shrink-0">
-            <div className="hero-breadcrumb flex items-center gap-2 text-white/40 text-[14px] font-medium">
-              <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
+            <div className="hero-breadcrumb flex items-center gap-2 text-[#4A544A] text-[14px] font-medium">
+              <Link href="/" className="hover:text-[#0F4D25] transition-colors">Home</Link>
               <span>/</span>
-              <span style={{ color: "#CFEF54" }}>Infrastructure</span>
+              <span style={{ color: "#0F4D25" }}>Infrastructure</span>
             </div>
 
             <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
-              style={{ backgroundColor: "rgba(207,239,84,0.12)", color: "#CFEF54", border: "1px solid rgba(207,239,84,0.25)" }}>
-              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#CFEF54" }} />
+              style={{ backgroundColor: "rgba(15,77,37,0.08)", color: "#0F4D25", border: "1px solid rgba(15,77,37,0.2)" }}>
+              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#0F4D25" }} />
               Infrastructure
             </span>
 
-            <h1 className="hero-title banner-title !text-white leading-tight">
-              Built for Scale.<br />
-              <span style={{ color: "#CFEF54" }}>Built for Supply.</span>
+            <h1 className="hero-title banner-title text-[#111] leading-tight">
+              Built for Scale.{" "}
+              <span style={{ color: "#0F4D25" }}>Built for Supply.</span>
             </h1>
 
-            <p className="hero-desc text-white/65 text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
+            <p className="hero-desc text-[#111] text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
               Since 1984, BNK Group has continued to strengthen its manufacturing capabilities through experience, integrated operations and modern rice-processing technology.
             </p>
 
@@ -240,8 +238,8 @@ export default function InfrastructurePage() {
                 { num: "42+", label: "Years of Expertise" },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col gap-1">
-                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#CFEF54" }}>{s.num}</span>
-                  <span className="text-[13px] font-semibold uppercase tracking-wider text-white/50">{s.label}</span>
+                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#0F4D25" }}>{s.num}</span>
+                  <span className="text-[13px] font-semibold uppercase tracking-wider text-[#4A544A]">{s.label}</span>
                 </div>
               ))}
             </div>
@@ -250,7 +248,7 @@ export default function InfrastructurePage() {
               <Link href="#units" className="btn-primary inline-flex items-center gap-2">
                 View Our Units <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-[17px] font-semibold">
+              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors text-[17px] font-semibold">
                 Enquire About Supply <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -337,7 +335,7 @@ export default function InfrastructurePage() {
       </section>
 
       {/* ── Processing Units ── */}
-      <section id="units" className="w-full bg-[#0F2013] overflow-hidden relative">
+      <section id="units" className="w-full bg-[#0F2013] overflow-hidden relative darkbg-g">
         {/* dot grid */}
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.035]"
           style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
@@ -449,7 +447,7 @@ export default function InfrastructurePage() {
       </section>
 
       {/* ── Certifications — dark horizontal strip ── */}
-      <section className="w-full section-pad" style={{ backgroundColor: "#0F2013" }}>
+      <section className="w-full section-pad darkbg-g darkbg-g-cta" style={{ backgroundColor: "#0F2013" }}>
         <div className="section-wid">
           <div className="grid grid-cols-1 xl:grid-cols-[1fr_2fr] gap-8 xl:gap-20 items-center">
             <AnimateIn direction="left">

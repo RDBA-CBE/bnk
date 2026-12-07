@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowRight, Wheat, Star, Package, Truck, Users, BadgeDollarSign, ShieldCheck, TrendingUp, Lightbulb, HeartHandshake, Handshake, Leaf } from "lucide-react";
+import { ArrowRight, Wheat, Star, Package, Truck, Users, BadgeDollarSign, ShieldCheck, TrendingUp, Lightbulb, HeartHandshake, Handshake, Leaf, Building2, Factory, MapPin, Warehouse, Cog, Zap, Award, Globe } from "lucide-react";
 import AnimateIn from "@/components/AnimateIn";
 
 const whyChoose = [
@@ -54,20 +54,43 @@ const values = [
 ];
 
 const milestones = [
-  { year: "1984", heading: "The Beginning", desc: "Our journey began as a small rice trading business in Puducherry, with a vision to bring quality rice to Indian consumers and offer varieties distinguished by their quality." },
-  { year: "1985–1986", heading: "First Leased Mill", desc: "Rice processing was initially outsourced. To gain greater control over quality and consistency, we took a rice mill on lease in Cuddalore — an important step towards building our own processing expertise." },
-  { year: "1987", heading: "Expanding Operations", desc: "We took two rice mills on lease in Puducherry, strengthening our understanding of rice processing and laying the groundwork for future growth." },
-  { year: "1991–1996", heading: "Our Own Plant", desc: "We moved from trading and leased operations to establishing our own rice-processing plant in Puducherry — a defining chapter that helped build recognition for the BNK name." },
-  { year: "1997", heading: "Unit 2 Established", desc: "We established BNK Modern Rice Mill (P) Ltd. (Unit 2) at Abishegapakkam near Puducherry, expanding production capabilities to serve local markets and Kerala." },
-  { year: "1998", heading: "Tamil Nadu Expansion", desc: "We acquired another rice-processing plant at Pudukkadai village in Cuddalore district, Tamil Nadu, helping us serve the diverse rice preferences of customers across Tamil Nadu." },
-  { year: "1999", heading: "EOU Certification", desc: "Unit 1 received government certification as a 100% Export Oriented Unit (EOU) for non-Basmati rice — a significant step in BNK Group's development as an export-focused business." },
-  { year: "2005", heading: "Unit 3 Launched", desc: "We established Unit 3 at Abishegapakkam near Puducherry, strengthening our manufacturing capabilities and supporting our growing presence in domestic and Gulf markets." },
-  { year: "2007", heading: "Automation Upgrade", desc: "Unit 2 was upgraded with imported technology and fully automated manufacturing systems for processing Sona Masoori rice, strengthening our ability to serve domestic and international markets." },
-  { year: "2009", heading: "Capacity & Energy", desc: "Unit 1's capacity expanded from 3 MT/hr to 8 MT/hr with a Buhler (Germany) 8 TPH fully automated integrated milling system. A 0.5 MW power-generation plant was established, and Unit 1 received state-level recognition for energy conservation (2008)." },
-  { year: "2010", heading: "People & Recognition", desc: "We developed three multi-storey residential buildings (14,000 sq. ft.) for employee welfare. Unit 1 received state-level energy conservation recognition for 2009, and we registered a new brand for domestic and export markets." },
-  { year: "2011", heading: "Resilience Tested", desc: "Our Founder and Chairman, Mr. B. Navakumar, was awarded a doctorate by an Italian university. In December 2011, Cyclone Thane severely affected operations — through team dedication, normal operations were restored over six months." },
-  { year: "2012", heading: "Export House Status", desc: "Unit 1 received 'Export House' recognition from the Government of India. BNK Group also began extending its business interests into agricultural commodities." },
+  { year: "1984", heading: "The Beginning", desc: "Our journey began as a small rice trading business in Puducherry, with a vision to bring quality rice to Indian consumers and offer varieties distinguished by their quality.", icon: Wheat },
+  { year: "1985–1986", heading: "First Leased Mill", desc: "Rice processing was initially outsourced. To gain greater control over quality and consistency, we took a rice mill on lease in Cuddalore — an important step towards building our own processing expertise.", icon: Handshake },
+  { year: "1987", heading: "Expanding Operations", desc: "We took two rice mills on lease in Puducherry, strengthening our understanding of rice processing and laying the groundwork for future growth.", icon: TrendingUp },
+  { year: "1991–1996", heading: "Our Own Plant", desc: "We moved from trading and leased operations to establishing our own rice-processing plant in Puducherry — a defining chapter that helped build recognition for the BNK name.", icon: Factory },
+  { year: "1997", heading: "Unit 2 Established", desc: "We established BNK Modern Rice Mill (P) Ltd. (Unit 2) at Abishegapakkam near Puducherry, expanding production capabilities to serve local markets and Kerala.", icon: Building2 },
+  { year: "1998", heading: "Tamil Nadu Expansion", desc: "We acquired another rice-processing plant at Pudukkadai village in Cuddalore district, Tamil Nadu, helping us serve the diverse rice preferences of customers across Tamil Nadu.", icon: MapPin },
+  { year: "1999", heading: "EOU Certification", desc: "Unit 1 received government certification as a 100% Export Oriented Unit (EOU) for non-Basmati rice — a significant step in BNK Group's development as an export-focused business.", icon: ShieldCheck },
+  { year: "2005", heading: "Unit 3 Launched", desc: "We established Unit 3 at Abishegapakkam near Puducherry, strengthening our manufacturing capabilities and supporting our growing presence in domestic and Gulf markets.", icon: Warehouse },
+  { year: "2007", heading: "Automation Upgrade", desc: "Unit 2 was upgraded with imported technology and fully automated manufacturing systems for processing Sona Masoori rice, strengthening our ability to serve domestic and international markets.", icon: Cog },
+  { year: "2009", heading: "Capacity & Energy", desc: "Unit 1's capacity expanded from 3 MT/hr to 8 MT/hr with a Buhler (Germany) 8 TPH fully automated integrated milling system. A 0.5 MW power-generation plant was established, and Unit 1 received state-level recognition for energy conservation (2008).", icon: Zap },
+  { year: "2010", heading: "People & Recognition", desc: "We developed three multi-storey residential buildings (14,000 sq. ft.) for employee welfare. Unit 1 received state-level energy conservation recognition for 2009, and we registered a new brand for domestic and export markets.", icon: Award },
+  { year: "2011", heading: "Resilience Tested", desc: "Our Founder and Chairman, Mr. B. Navakumar, was awarded a doctorate by an Italian university. In December 2011, Cyclone Thane severely affected operations — through team dedication, normal operations were restored over six months.", icon: HeartHandshake },
+  { year: "2012", heading: "Export House Status", desc: "Unit 1 received 'Export House' recognition from the Government of India. BNK Group also began extending its business interests into agricultural commodities.", icon: Globe },
 ];
+
+function MilestoneCard({
+  milestone,
+  className,
+}: {
+  milestone: (typeof milestones)[number];
+  className: string;
+}) {
+  const Icon = milestone.icon;
+
+  return (
+    <div className={className}>
+      <div className="flex items-center justify-between gap-3">
+        <YearBadge year={milestone.year} />
+        <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#CFEF54]/40">
+          <Icon className="h-5 w-5 text-[#0C5402]" strokeWidth={1.8} />
+        </span>
+      </div>
+      <p className="text-[15px] font-semibold text-[#0F2013] mt-2 mb-1">{milestone.heading}</p>
+      <p className="text-[16px] leading-relaxed text-[#444]">{milestone.desc}</p>
+    </div>
+  );
+}
 
 /* ─────────────────────────────────────────────
    MILESTONE TIMELINE
@@ -140,11 +163,10 @@ function MilestonesTimeline() {
               {/* LEFT slot — desktop only */}
               <div className={`hidden xl:flex justify-end ${isLeft ? "" : "invisible"}`}>
                 {isLeft && (
-                  <div className="ms-card-left bg-white rounded-xl p-6 border border-[#E0E8D8] shadow-sm max-w-[420px] w-full">
-                    <YearBadge year={m.year} />
-                    <p className="text-[15px] font-semibold text-[#0F2013] mt-2 mb-1">{m.heading}</p>
-                    <p className="text-[16px] leading-relaxed text-[#444]">{m.desc}</p>
-                  </div>
+                  <MilestoneCard
+                    milestone={m}
+                    className="ms-card-left bg-white rounded-xl p-6 border border-[#E0E8D8] shadow-sm max-w-[420px] w-full"
+                  />
                 )}
               </div>
 
@@ -159,21 +181,19 @@ function MilestonesTimeline() {
               {/* RIGHT slot — desktop only */}
               <div className={`hidden xl:flex justify-start ${!isLeft ? "" : "invisible"}`}>
                 {!isLeft && (
-                  <div className="ms-card-right bg-white rounded-xl p-6 border border-[#E0E8D8] shadow-sm max-w-[420px] w-full">
-                    <YearBadge year={m.year} />
-                    <p className="text-[15px] font-semibold text-[#0F2013] mt-2 mb-1">{m.heading}</p>
-                    <p className="text-[16px] leading-relaxed text-[#444]">{m.desc}</p>
-                  </div>
+                  <MilestoneCard
+                    milestone={m}
+                    className="ms-card-right bg-white rounded-xl p-6 border border-[#E0E8D8] shadow-sm max-w-[420px] w-full"
+                  />
                 )}
               </div>
 
               {/* Mobile card */}
               <div className="xl:hidden flex-1 min-w-0">
-                <div className="bg-white rounded-xl p-5 border border-[#E0E8D8] shadow-sm">
-                  <YearBadge year={m.year} />
-                  <p className="text-[15px] font-semibold text-[#0F2013] mt-2 mb-1">{m.heading}</p>
-                  <p className="text-[16px] leading-relaxed text-[#444]">{m.desc}</p>
-                </div>
+                <MilestoneCard
+                  milestone={m}
+                  className="bg-white rounded-xl p-5 border border-[#E0E8D8] shadow-sm"
+                />
               </div>
             </div>
           );
@@ -205,15 +225,15 @@ export default function OurStoryPage() {
       {/* ══════════════════════════════════════════
           HERO
       ══════════════════════════════════════════ */}
-      <section className="relative w-full overflow-hidden" style={{ backgroundColor: "#0F2013", minHeight: "clamp(480px,54vw,700px)" }}>
+      <section className="subpage-hero relative w-full overflow-hidden" style={{ backgroundColor: "#F1FFF1", minHeight: "clamp(480px,54vw,700px)" }}>
 
         {/* Dot-grid texture */}
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.035]"
-          style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
+          style={{ backgroundImage: "radial-gradient(circle, #0F4D25 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
 
         {/* Radial glow top-left */}
         <div aria-hidden className="pointer-events-none absolute -top-32 -left-32 w-[560px] h-[560px] rounded-full opacity-[0.12]"
-          style={{ background: "radial-gradient(circle, #CFEF54 0%, transparent 65%)" }} />
+          style={{ background: "radial-gradient(circle, #0F4D25 0%, transparent 65%)" }} />
 
         <div className="section-wid relative z-10 flex flex-col xl:flex-row items-center gap-10 xl:gap-0"
           style={{ paddingTop: "clamp(3rem,6vw,5.5rem)", paddingBottom: "clamp(3rem,6vw,5.5rem)" }}>
@@ -222,27 +242,27 @@ export default function OurStoryPage() {
           <div className="flex flex-col gap-5 xl:w-[52%] xl:pr-16 shrink-0">
 
             {/* Breadcrumb */}
-            <div className="hero-breadcrumb flex items-center gap-2 text-white/40 text-[14px] font-medium">
-              <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
+            <div className="hero-breadcrumb flex items-center gap-2 text-[#4A544A] text-[14px] font-medium">
+              <Link href="/" className="hover:text-[#0F4D25] transition-colors">Home</Link>
               <span>/</span>
-              <span style={{ color: "#CFEF54" }}>Our Story</span>
+              <span style={{ color: "#0F4D25" }}>Our Story</span>
             </div>
 
             {/* Label pill */}
             <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
-              style={{ backgroundColor: "rgba(207,239,84,0.12)", color: "#CFEF54", border: "1px solid rgba(207,239,84,0.25)" }}>
-              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#CFEF54" }} />
+              style={{ backgroundColor: "rgba(15,77,37,0.08)", color: "#0F4D25", border: "1px solid rgba(15,77,37,0.2)" }}>
+              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#0F4D25" }} />
               Our Story
             </span>
 
             {/* Headline */}
-            <h1 className="hero-title banner-title !text-white leading-tight">
-              Four Decades of Rice.<br />
-              <span style={{ color: "#CFEF54" }}>One Global Journey.</span>
+            <h1 className="hero-title banner-title text-[#111] leading-tight">
+              Four Decades of Rice.{" "}
+              <span style={{ color: "#0F4D25" }}>One Global Journey.</span>
             </h1>
 
             {/* Description */}
-            <p className="hero-desc text-white/65 text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
+            <p className="hero-desc text-[#111] text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
               Established in 1984, BNK Group is a fully integrated rice processing company specialising in non-Basmati rice — combining decades of expertise with modern manufacturing technology to serve global markets.
             </p>
 
@@ -254,8 +274,8 @@ export default function OurStoryPage() {
                 { num: "8 MT/Hr", label: "Processing Capacity" },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col gap-1">
-                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#CFEF54" }}>{s.num}</span>
-                  <span className="text-[13px] font-semibold uppercase tracking-wider text-white/50">{s.label}</span>
+                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#0F4D25" }}>{s.num}</span>
+                  <span className="text-[13px] font-semibold uppercase tracking-wider text-[#4A544A]">{s.label}</span>
                 </div>
               ))}
             </div>
@@ -265,7 +285,7 @@ export default function OurStoryPage() {
               <Link href="/our-products" className="btn-primary inline-flex items-center gap-2">
                 Explore Products <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-[17px] font-semibold">
+              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors text-[17px] font-semibold">
                 Get in Touch <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -287,10 +307,6 @@ export default function OurStoryPage() {
               {/* Dark gradient bottom */}
               <div className="absolute inset-0"
                 style={{ background: "linear-gradient(to top, rgba(15,32,19,0.7) 0%, rgba(15,32,19,0.1) 50%, transparent 100%)" }} />
-              {/* Left fade into dark bg on desktop */}
-              <div className="absolute inset-y-0 left-0 w-20 hidden xl:block"
-                style={{ background: "linear-gradient(to right, #0F2013, transparent)" }} />
-
               {/* Corner badge */}
               <div className="absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
                 style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
@@ -308,7 +324,7 @@ export default function OurStoryPage() {
 
         {/* Bottom wave */}
         <div className="absolute bottom-0 left-0 right-0 h-[40px] overflow-hidden">
-          <svg viewBox="0 0 1440 40" preserveAspectRatio="none" className="w-full h-full" fill="#F8FFF7">
+          <svg viewBox="0 0 1440 40" preserveAspectRatio="none" className="w-full h-full" fill="white">
             <path d="M0,40 C360,0 1080,0 1440,40 L1440,40 L0,40 Z" />
           </svg>
         </div>
@@ -579,8 +595,13 @@ export default function OurStoryPage() {
       <section className="w-full bg-white section-pad">
         <div className="section-wid">
           <AnimateIn direction="up">
-            <div className="flex flex-col gap-3 mb-10">
-              <h3 className="section-label">Major Milestones</h3>
+            <div className="relative mb-10 flex flex-col gap-3">
+              <h3 className="section-label flex items-center gap-2">
+                <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#CFEF54]/40">
+                  <Wheat className="h-5 w-5 text-green" strokeWidth={2} />
+                </span>
+                <span>Major Milestones</span>
+              </h3>
               <h2 className="section-ti max-w-2xl">
                 A Journey Built<br />
                 <span className="text-green">Milestone by Milestone.</span>

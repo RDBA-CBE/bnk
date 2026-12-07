@@ -3,8 +3,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import AnimateIn from "@/components/AnimateIn";
+import {
+  filterProductsByMarket,
+  useMarket,
+} from "@/components/MarketContext";
 
 const products = [
   {
@@ -24,7 +28,7 @@ const products = [
       "Perfect for everyday meals",
       "Ideal for traditional South Indian cuisine",
     ],
-    image: "/bkn/subpage/p1.webp",
+    image: "/bkn/products/Thanjavur-Ponni-Raw-Rice.webp",
   },
   {
     id: "white-ponni-boiled",
@@ -44,7 +48,7 @@ const products = [
       "Versatile for everyday cooking",
       "Perfect for lemon rice, tamarind rice, sambar & curd rice",
     ],
-    image: "/bkn/subpage/p1.webp",
+    image: "/bkn/products/Thanjavur-Ponni-Boiled-Rice.webp",
   },
   {
     id: "sona-masoori",
@@ -63,7 +67,7 @@ const products = [
       "Easy to pair with everyday dishes",
       "Ideal for South Indian & multi-cuisine cooking",
     ],
-    image: "/bkn/subpage/p2.webp",
+    image: "/bkn/products/Sona-Masoori-Rice.webp",
   },
   {
     id: "idly-dosa",
@@ -82,7 +86,7 @@ const products = [
       "Versatile for regional rice-based preparations",
       "Hygienically processed and packed",
     ],
-    image: "/bkn/subpage/p2.webp",
+    image: "/bkn/products/Idly-Dosa-Rice.webp",
   },
   {
     id: "jeerakasala",
@@ -101,7 +105,7 @@ const products = [
       "Ideal for Malabar Biryani",
       "Perfect for regional specialities & festive feasts",
     ],
-    image: "/bkn/subpage/p2.webp",
+    image: "/bkn/products/Jeerakasala-Rice.webp",
   },
   {
     id: "palakkadan-matta",
@@ -120,7 +124,7 @@ const products = [
       "Rich, earthy taste",
       "Traditional favourite in Kerala cuisine",
     ],
-    image: "/bkn/subpage/p2.webp",
+    image: "/bkn/products/Palakkadan-Matta%20-Rice.webp",
   },
   {
     id: "vadi-matta",
@@ -139,7 +143,7 @@ const products = [
       "Suitable for regional cuisines",
       "Complements curries and traditional meals",
     ],
-    image: "/bkn/subpage/p2.webp",
+    image: "/bkn/products/Vadi-Matta-Rice.webp",
   },
 ];
 
@@ -154,20 +158,27 @@ const slides = [
 ];
 
 function HeroSlider() {
+  const { market } = useMarket();
+  const marketSlides = useMemo(
+    () => filterProductsByMarket(market, slides),
+    [market],
+  );
   const [active, setActive] = useState(0);
-  const [prev, setPrev] = useState<number | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const activeIndex = active % marketSlides.length;
 
-  const goTo = (idx: number) => {
-    if (idx === active) return;
-    setPrev(active);
+  const goTo = useCallback((idx: number) => {
+    if (idx === activeIndex) return;
     setActive(idx);
-  };
+  }, [activeIndex]);
 
   useEffect(() => {
-    timerRef.current = setTimeout(() => goTo((active + 1) % slides.length), 3200);
+    timerRef.current = setTimeout(
+      () => goTo((activeIndex + 1) % marketSlides.length),
+      3200,
+    );
     return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [active]);
+  }, [activeIndex, goTo, marketSlides.length]);
 
   return (
     <div className="relative xl:flex-1 w-full xl:w-auto">
@@ -179,9 +190,9 @@ function HeroSlider() {
       <div className="relative rounded-2xl overflow-hidden" style={{ height: "clamp(260px,36vw,480px)" }}>
 
         {/* Slides — crossfade */}
-        {slides.map((s, i) => (
+        {marketSlides.map((s, i) => (
           <div key={s.id} className="absolute inset-0 transition-opacity duration-700"
-            style={{ opacity: i === active ? 1 : 0, zIndex: i === active ? 2 : 1 }}>
+            style={{ opacity: i === activeIndex ? 1 : 0, zIndex: i === activeIndex ? 2 : 1 }}>
             <img src={s.img} alt={s.name} className="w-full h-full object-cover" />
           </div>
         ))}
@@ -189,9 +200,6 @@ function HeroSlider() {
         {/* Overlays */}
         <div className="absolute inset-0 z-10"
           style={{ background: "linear-gradient(to top, rgba(15,32,19,0.82) 0%, rgba(15,32,19,0.15) 55%, transparent 100%)" }} />
-        <div className="absolute inset-y-0 left-0 w-20 z-10 hidden xl:block"
-          style={{ background: "linear-gradient(to right, #0F2013, transparent)" }} />
-
         {/* Top badge */}
         <div className="absolute top-4 right-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
           style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
@@ -203,20 +211,22 @@ function HeroSlider() {
         <div className="absolute bottom-0 left-0 right-0 z-20 px-5 pb-5 flex items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
             <span className="text-[12px] font-bold uppercase tracking-widest"
-              style={{ color: "#CFEF54" }}>{slides[active].category}</span>
+              style={{ color: "#CFEF54" }}>
+              {marketSlides[activeIndex].category}
+            </span>
             <p className="text-white text-[18px] sm:text-[20px] font-semibold leading-snug">
-              {slides[active].name}
+              {marketSlides[activeIndex].name}
             </p>
           </div>
           {/* Dot indicators */}
           <div className="flex gap-2 shrink-0 pb-1">
-            {slides.map((_, i) => (
+            {marketSlides.map((_, i) => (
               <button key={i} onClick={() => goTo(i)}
                 className="rounded-full transition-all duration-300"
                 style={{
-                  width: i === active ? "24px" : "8px",
+                  width: i === activeIndex ? "24px" : "8px",
                   height: "8px",
-                  backgroundColor: i === active ? "#CFEF54" : "rgba(255,255,255,0.35)",
+                  backgroundColor: i === activeIndex ? "#CFEF54" : "rgba(255,255,255,0.35)",
                 }}
               />
             ))}
@@ -235,17 +245,29 @@ function HeroSlider() {
 
 /* ─── Animated counter for the product index ─── */
 function ProductExplorer() {
+  const { market } = useMarket();
+  const marketProducts = useMemo(
+    () => filterProductsByMarket(market, products),
+    [market],
+  );
   const [activeId, setActiveId] = useState(products[0].id);
   const [animating, setAnimating] = useState(false);
   const detailRef = useRef<HTMLDivElement>(null);
+  const selectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const current = products.find((p) => p.id === activeId) ?? products[0];
-  const currentIdx = products.findIndex((p) => p.id === activeId);
+  const current = marketProducts.find((p) => p.id === activeId) ?? marketProducts[0];
+
+  useEffect(() => {
+    return () => {
+      if (selectTimeoutRef.current) clearTimeout(selectTimeoutRef.current);
+    };
+  }, [marketProducts]);
 
   const select = (id: string) => {
-    if (id === activeId) return;
+    if (id === current.id) return;
+    if (selectTimeoutRef.current) clearTimeout(selectTimeoutRef.current);
     setAnimating(true);
-    setTimeout(() => {
+    selectTimeoutRef.current = setTimeout(() => {
       setActiveId(id);
       setAnimating(false);
     }, 220);
@@ -259,23 +281,23 @@ function ProductExplorer() {
         <div className="px-6 py-5 border-b border-white/10">
           <p className="text-[12px] font-bold uppercase tracking-widest text-white/50">Select Variety</p>
         </div>
-        {products.map((p, i) => (
+        {marketProducts.map((p) => (
           <button
             key={p.id}
             onClick={() => select(p.id)}
             className={`group flex items-center gap-4 px-6 py-4 text-left transition-all duration-200 border-b border-white/[0.07] last:border-0 ${
-              activeId === p.id
+              current.id === p.id
                 ? "bg-[#CFEF54]"
                 : "hover:bg-white/10"
             }`}
           >
-            <span className={`text-[12px] font-bold tabular-nums shrink-0 ${activeId === p.id ? "text-[#0C5402]" : "text-white/30"}`}>
+            <span className={`text-[12px] font-bold tabular-nums shrink-0 ${current.id === p.id ? "text-[#0C5402]" : "text-white/30"}`}>
               {p.code}
             </span>
-            <span className={`text-[16px] font-medium leading-snug ${activeId === p.id ? "text-[#0C5402] font-semibold" : "text-white/80 group-hover:text-white"}`}>
+            <span className={`text-[16px] font-medium leading-snug ${current.id === p.id ? "text-[#0C5402] font-semibold" : "text-white/80 group-hover:text-white"}`}>
               {p.name}
             </span>
-            {activeId === p.id && (
+            {current.id === p.id && (
               <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-[#0C5402]" />
             )}
           </button>
@@ -303,7 +325,9 @@ function ProductExplorer() {
           <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1.5 flex items-center gap-2">
             <span className="text-[13px] font-bold text-[#0C5402]">{current.code}</span>
             <span className="text-[#ccc]">/</span>
-            <span className="text-[13px] text-[#999]">07</span>
+            <span className="text-[13px] text-[#999]">
+              {String(marketProducts.length).padStart(2, "0")}
+            </span>
           </div>
           {/* Category tag */}
           <div
@@ -387,7 +411,7 @@ function PackagingSection() {
   ];
 
   return (
-    <section className="w-full bg-[#0F2013] section-pad overflow-hidden relative">
+    <section className="w-full bg-[#0F2013] section-pad overflow-hidden relative darkbg-g">
       {/* Dot grid */}
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.04]"
         style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
@@ -492,21 +516,31 @@ function PackagingSection() {
 
 /* ─── Page ─── */
 export default function OurProductsPage() {
+  const { market } = useMarket();
+  const marketProducts = useMemo(
+    () => filterProductsByMarket(market, products),
+    [market],
+  );
+  const marketProductCount = marketProducts.length;
+  const marketCategoryCount = new Set(
+    marketProducts.map((product) => product.category),
+  ).size;
+
   return (
     <main className="subpage">
 
       {/* ══════════════════════════════════════════
           HERO
       ══════════════════════════════════════════ */}
-      <section className="relative w-full overflow-hidden" style={{ backgroundColor: "#0F2013", minHeight: "clamp(480px,54vw,700px)" }}>
+      <section className="subpage-hero relative w-full overflow-hidden" style={{ backgroundColor: "#F1FFF1", minHeight: "clamp(480px,54vw,700px)" }}>
 
         {/* Dot-grid texture */}
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.035]"
-          style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
+          style={{ backgroundImage: "radial-gradient(circle, #0F4D25 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
 
         {/* Radial glow top-right */}
         <div aria-hidden className="pointer-events-none absolute -top-32 -right-32 w-[560px] h-[560px] rounded-full opacity-[0.10]"
-          style={{ background: "radial-gradient(circle, #CFEF54 0%, transparent 65%)" }} />
+          style={{ background: "radial-gradient(circle, #0F4D25 0%, transparent 65%)" }} />
 
         <div className="section-wid relative z-10 flex flex-col xl:flex-row items-center gap-10 xl:gap-0"
           style={{ paddingTop: "clamp(3rem,6vw,5.5rem)", paddingBottom: "clamp(3rem,6vw,5.5rem)" }}>
@@ -515,40 +549,40 @@ export default function OurProductsPage() {
           <div className="flex flex-col gap-5 xl:w-[52%] xl:pr-16 shrink-0">
 
             {/* Breadcrumb */}
-            <div className="hero-breadcrumb flex items-center gap-2 text-white/40 text-[14px] font-medium">
-              <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
+            <div className="hero-breadcrumb flex items-center gap-2 text-[#4A544A] text-[14px] font-medium">
+              <Link href="/" className="hover:text-[#0F4D25] transition-colors">Home</Link>
               <span>/</span>
-              <span style={{ color: "#CFEF54" }}>Our Products</span>
+              <span style={{ color: "#0F4D25" }}>Our Products</span>
             </div>
 
             {/* Label pill */}
             <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
-              style={{ backgroundColor: "rgba(207,239,84,0.12)", color: "#CFEF54", border: "1px solid rgba(207,239,84,0.25)" }}>
-              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#CFEF54" }} />
+              style={{ backgroundColor: "rgba(15,77,37,0.08)", color: "#0F4D25", border: "1px solid rgba(15,77,37,0.2)" }}>
+              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#0F4D25" }} />
               Our Rice
             </span>
 
             {/* Headline */}
-            <h1 className="hero-title banner-title !text-white leading-tight">
-              The Finest Grains for<br />
-              <span style={{ color: "#CFEF54" }}>Authentic Taste.</span>
+            <h1 className="hero-title banner-title text-[#111] leading-tight">
+              The Finest Grains for{" "}
+              <span style={{ color: "#0F4D25" }}>Authentic Taste.</span>
             </h1>
 
             {/* Description */}
-            <p className="hero-desc text-white/65 text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
+            <p className="hero-desc text-[#111] text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
               A diverse selection of authentic Indian rice varieties — each with its own distinctive character, flavor and culinary heritage. From everyday staples to cherished regional specialities.
             </p>
 
             {/* Stats row */}
             <div className="hero-stat flex flex-wrap gap-6 sm:gap-10 mt-2 pt-6 border-t border-white/10">
               {[
-                { num: "7", label: "Rice Varieties" },
+                { num: String(marketProductCount), label: "Rice Varieties" },
                 { num: "100%", label: "Non-Basmati EOU" },
                 { num: "4", label: "Continents Served" },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col gap-1">
-                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#CFEF54" }}>{s.num}</span>
-                  <span className="text-[13px] font-semibold uppercase tracking-wider text-white/50">{s.label}</span>
+                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#0F4D25" }}>{s.num}</span>
+                  <span className="text-[13px] font-semibold uppercase tracking-wider text-[#4A544A]">{s.label}</span>
                 </div>
               ))}
             </div>
@@ -558,7 +592,7 @@ export default function OurProductsPage() {
               <Link href="#rice-range" className="btn-primary inline-flex items-center gap-2">
                 Explore Varieties <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-[17px] font-semibold">
+              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors text-[17px] font-semibold">
                 Request a Sample <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -586,8 +620,8 @@ export default function OurProductsPage() {
               </p>
               <div className="flex gap-6 shrink-0">
                 {[
-                  { num: "7", label: "Rice Varieties" },
-                  { num: "4", label: "Categories" },
+                  { num: String(marketProductCount), label: "Rice Varieties" },
+                  { num: String(marketCategoryCount), label: "Categories" },
                   { num: "100%", label: "Non-Basmati EOU" },
                 ].map((s, i) => (
                   <div key={s.label} className={`flex flex-col gap-1 text-center ${i > 0 ? "pl-6 border-l border-[#E0E8D8]" : ""}`}>
@@ -608,7 +642,7 @@ export default function OurProductsPage() {
             <div className="flex flex-col gap-3 mb-10">
               <h3 className="section-label">Our Rice Range</h3>
               <h2 className="section-ti">
-                Seven Varieties.<br />
+                {marketProductCount} Varieties.<br />
                 <span className="text-green">One Trusted Source.</span>
               </h2>
             </div>

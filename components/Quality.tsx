@@ -34,7 +34,8 @@ function ChevronRight() {
 
 export default function Quality() {
   return (
-    <section className="quality-section w-full bg-llgreen bg-[url('/bkn/quality-bg.png')]">
+    // <section className="quality-section w-full bg-llgreen bg-[url('/bkn/quality-bg.png')]">
+    <section className="quality-section w-full bg-[url('/bkn/quality-bg.png')]">
       <div className="section-wid section-pad">
         <div className="quality-section__grid grid grid-cols-1 lg:grid-cols-2 gap-0 ">
 
