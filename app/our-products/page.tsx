@@ -490,19 +490,19 @@ function PackagingSection() {
           </AnimateIn>
 
           <AnimateIn direction="right">
-            <div className="rounded-2xl p-7 flex flex-col gap-5 h-full"
+            <div className="rounded-2xl p-3 flex flex-col gap-1 h-full"
               style={{ background: "rgba(207,239,84,0.08)", border: "1px solid rgba(207,239,84,0.2)" }}
             >
               <h4 className="text-[18px] font-semibold text-white">Packaging Materials</h4>
-              <div className="flex flex-col gap-3">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1">
                 {["PP Woven Bags", "BOPP Laminated Bags", "Non-Woven Bags", "Jute Bags", "Custom Material on Request"].map((mat) => (
                   <div key={mat} className="flex items-center gap-3">
                     <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: "#CFEF54" }} />
-                    <span className="text-[16px] text-white/75">{mat}</span>
+                    <span className="text-[13px] text-white/75">{mat}</span>
                   </div>
                 ))}
               </div>
-              <Link href="/contact" className="btn-primary mt-auto !bg-[#CFEF54] !text-[#0C5402] !font-bold hover:opacity-90">
+              <Link href="/contact" className="btn-primary mt-auto !bg-[#CFEF54] !text-[#0C5402] !text-[15px] !font-bold !px-3 !py-1.5 hover:opacity-90">
                 Enquire About Packaging
                 <ArrowRight className="w-4 h-4" />
               </Link>
