@@ -113,15 +113,10 @@ export default function HomeBanner() {
 
   const slide = slides[slideIndex];
   const slideBackground = `/bkn/slider/${market}/banner-${slideIndex + 1}.webp`;
+  const mobileSlideBackground = `/bkn/slider/${market}/mob/banner-${slideIndex + 1}.webp`;
 
   return (
-    <section
-      className="relative w-full overflow-hidden bg-llgreen bg-cover bg-left xl:bg-center"
-      style={{
-        backgroundImage: `url('${slideBackground}')`,
-        transition: "background-image 0.5s ease",
-      }}
-    >
+    <section className="relative w-full overflow-hidden bg-llgreen">
       {/* Original subtle warm texture overlay — unchanged */}
       <div
         aria-hidden="true"
@@ -129,16 +124,30 @@ export default function HomeBanner() {
       
       />
 
+      <picture className="pointer-events-none relative z-0 block aspect-[4/3] w-full min-[769px]:absolute min-[769px]:inset-0 min-[769px]:aspect-auto min-[769px]:h-full">
+        <source media="(max-width: 768px)" srcSet={mobileSlideBackground} />
+        <Image
+          src={slideBackground}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
+          className="object-cover object-[center_65%] min-[769px]:object-left min-[1280px]:object-center"
+        />
+      </picture>
+
       <div className="section-wid relative z-10 flex flex-col xl:flex-row min-h-0 xl:min-h-[calc(100vh-64px)]">
 
         {/* ══════════════════════════════════════
             LEFT — text + CTAs + bags  (original structure)
         ══════════════════════════════════════ */}
-        <div className="flex flex-col items-start md:items-center xl:items-start gap-4 sm:gap-5 w-full xl:w-1/2 pt-8 pb-16 sm:pt-12 sm:pb-16 xl:py-14 shrink-0 xl:self-center">
+        <div className="flex flex-col items-start md:items-center xl:items-start gap-3 sm:gap-5 w-full xl:w-1/2 pt-6 pb-8 sm:pt-12 sm:pb-16 xl:py-14 shrink-0 xl:self-center">
 
           {/* Slide text — fades on change */}
           <div
-            className="flex flex-col items-start md:items-center xl:items-start gap-4 sm:gap-5 w-full"
+            className="flex flex-col items-start md:items-center xl:items-start gap-3 sm:gap-5 w-full"
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? "translateY(0)" : "translateY(12px)",
@@ -163,7 +172,7 @@ export default function HomeBanner() {
                   ? "Bringing the best of Indian rice to the world."
                   : undefined
               }
-              className="banner-title -mt-1 whitespace-pre-line text-[#111] sm:-mt-2"
+              className="banner-title -mt-1 whitespace-pre-line text-[#111] max-[480px]:!text-[26px] max-[360px]:!text-[24px] sm:-mt-2"
               style={{ wordSpacing: "-0.1em" }}
             >
               {slideIndex === 0 ? (
@@ -189,7 +198,7 @@ export default function HomeBanner() {
             </h1>
 
             {/* Body copy */}
-            <p className="max-w-[660px] text-start text-[18px] leading-[1.6] text-[#111] sm:leading-[1.5] xl:text-[22px] md:text-center xl:text-start">
+            <p className="max-w-[660px] text-start text-[18px] leading-[1.5] text-[#111] xl:text-[22px] md:text-center xl:text-start">
               {slide.body}
             </p>
 
@@ -251,7 +260,7 @@ export default function HomeBanner() {
       </div>
 
       {/* Single bottom-center slide navigation */}
-      <div className="absolute bottom-3 sm:bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3">
+      <div className="relative z-20 mx-auto flex w-fit items-center gap-3 py-4 min-[769px]:absolute min-[769px]:bottom-5 min-[769px]:left-1/2 min-[769px]:-translate-x-1/2 min-[769px]:py-0">
         <button
           onClick={() => handleManual(prev)}
           aria-label="Previous slide"
@@ -283,6 +292,7 @@ export default function HomeBanner() {
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
+
     </section>
   );
 }
