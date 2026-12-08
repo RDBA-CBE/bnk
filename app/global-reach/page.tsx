@@ -45,7 +45,7 @@ export default function GlobalReachPage() {
               <span style={{ color: "#0F4D25" }}>Global Tables.</span>
             </h1>
 
-            <p className="hero-desc text-[#111] text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
+            <p className="hero-desc text-[#111] leading-relaxed max-w-xl">
               From southern India to international markets, BNK Foods brings the diversity of Indian rice to customers across North America, Europe, the Gulf region and Asia.
             </p>
 
@@ -56,8 +56,8 @@ export default function GlobalReachPage() {
                 { num: "42+", label: "Years of Expertise" },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col gap-1">
-                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#0F4D25" }}>{s.num}</span>
-                  <span className="text-[13px] font-semibold uppercase tracking-wider text-[#4A544A]">{s.label}</span>
+                  <span className="stat-num !text-[#0F4D25] !text-[28px] sm:!text-[32px] leading-none">{s.num}</span>
+                  <span className="subpage-caption text-[#4A544A]">{s.label}</span>
                 </div>
               ))}
             </div>
@@ -66,7 +66,7 @@ export default function GlobalReachPage() {
               <Link href="/contact" className="btn-primary inline-flex items-center gap-2">
                 Partner with BNK Foods <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors text-[17px] font-semibold">
+              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors font-semibold">
                 Make a business enquiry <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -85,7 +85,7 @@ export default function GlobalReachPage() {
                 100% EOU
               </div>
               <div className="absolute bottom-4 left-4">
-                <p className="text-white/80 text-[13px] font-medium uppercase tracking-widest">Puducherry, India</p>
+                <p className="subpage-caption text-white/80 font-medium">Puducherry, India</p>
               </div>
             </div>
           </div>
@@ -118,8 +118,8 @@ export default function GlobalReachPage() {
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-2">
                   {regions.map((r) => (
                     <div key={r.name} className="flex flex-col gap-1 p-4 sm:p-5 rounded-xl border border-[#D0E8C0] bg-[#F8FFF7]">
-                      <span className="text-[15px] sm:text-[17px] font-semibold text-[#0F2013]">{r.name}</span>
-                      <span className="text-[13px] sm:text-[14px] text-[#666]">{r.detail}</span>
+                      <span className="subpage-h5 font-semibold text-[#0F2013]">{r.name}</span>
+                      <span className="text-[#444]">{r.detail}</span>
                     </div>
                   ))}
                 </div>
@@ -133,10 +133,10 @@ export default function GlobalReachPage() {
                 <div className="flex items-center gap-6 p-6 rounded-2xl bg-[#0F2013]">
                   <div className="flex flex-col">
                     <span className="stat-num !text-[#CFEF54]">10+</span>
-                    <span className="text-[15px] font-semibold uppercase tracking-widest text-white/60 mt-1">Countries Reached</span>
+                    <span className="subpage-caption text-white/60 mt-1">Countries Reached</span>
                   </div>
                   <div className="w-[1px] self-stretch bg-white/10" />
-                  <p className="text-[15px] leading-relaxed text-white/70">
+                  <p className="leading-relaxed text-white/70">
                     Supplying importers, distributors and private label brands across global markets.
                   </p>
                 </div>
@@ -156,7 +156,7 @@ export default function GlobalReachPage() {
                   Ready to Source<br />
                   <span style={{ color: "#CFEF54" }}>Indian Rice?</span>
                 </h2>
-                <p className="text-[17px] leading-relaxed max-w-xl" style={{ color: "rgba(255,255,255,0.65)" }}>
+                <p className="leading-relaxed max-w-xl" style={{ color: "rgba(255,255,255,0.82)" }}>
                   Our team is ready to understand your requirements and help you find the right rice for your market.
                 </p>
               </div>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useMarket } from "@/components/MarketContext";
+import { useMarket, type MarketId } from "@/components/MarketContext";
 
 const bags = [
   { src: "/bkn/pack-1.png", alt: "BNK Basmati Rice", accent: "#D4230A" },
@@ -21,50 +21,159 @@ function BagCard({ src, alt }: { src: string; alt: string; accent?: string }) {
   );
 }
 
-const slides = [
-  {
+const slideContent = {
+  intro: {
     eyebrow: "A legacy of quality since 1984",
     headline: "Bringing the best of Indian\nrice to the world.",
     body: "From everyday favourites to regional specialities, discover rice varieties for diverse cooking traditions, customer preferences, and market needs.",
   },
-  {
-    eyebrow: "Thanjavur Ponni Raw Rice",
-    headline: "Everyday Softness.\nTrusted Comfort.",
-    body: "Naturally soft, non-sticky rice with a reliable texture for familiar everyday meals and cherished family recipes.",
+  raw: {
+    headline: "Authentic taste of South Indian cooking",
+    productName: "Thanjavur Ponni Raw Rice",
+    body: "With its mild flavour and soft texture when cooked, BNK Foods Thanjavur ponni raw rice is an ideal choice for wholesome everyday meals and cherished family recipes.",
+    highlights: "Mild Flavour • Soft Texture • Everyday Cooking",
   },
-  {
-    eyebrow: "Palakkadan Matta Rice",
-    headline: "Wholesome Grain.\nAuthentic Character.",
-    body: "Full-bodied traditional rice with a distinctive texture and satisfying everyday taste.",
+  boiled: {
+    headline: "A perfect companion for every meal",
+    productName: "Thanjavur Ponni Boiled Rice",
+    body: "With its pleasing texture and versatility, BNK Foods white ponni boiled rice is a natural choice for delicious everyday meals and authentic South Indian cooking.",
+    highlights: "Pleasing Texture • Versatile • Traditional Meals",
   },
-  {
-    eyebrow: "Sona Masoori Rice",
-    headline: "Light Texture.\nEffortless Meals.",
-    body: "Soft, light, and versatile, Sona Masoori rice is ideal for everyday meals, steamed rice, flavourful pulao, and more.",
+  sona: {
+    headline: "Light, flavourful and wonderfully versatile",
+    productName: "Sona Masoori Rice",
+    body: "BNK sona masoori rice has a light texture and delicate aroma, making it ideal for everyday meals, steamed rice, flavourful pulao and diverse culinary creations.",
+    highlights: "Light Texture • Delicate Aroma • Versatile Cooking",
   },
-  {
-    eyebrow: "Parboiled Rice",
-    headline: "Steady Grain.\nEveryday Confidence.",
-    body: "Firm, well-defined grains with dependable cooking performance for satisfying everyday meals.",
+  idly: {
+    headline: "Secret behind every great breakfast",
+    productName: "Idly / Dosa Rice",
+    body: "Well suited for traditional rice-based batters, BNK idly-dosa rice is an ideal choice for preparing soft idlis, crispy dosas and regional delicacies like appam, idiyappam and kuzipaniyaram.",
+    highlights: "Batter Friendly • Soft Idlies • Crisp Dosas",
   },
-  {
-    eyebrow: "Jeerakasala Rice",
-    headline: "Aromatic Character.\nDistinctive Taste.",
-    body: "With its delicate grains and distinctive aroma, Jeerakasala rice brings the character of traditional Malabar biryani to festive gatherings, special occasions, and memorable meals.",
+  jeerakasala: {
+    headline: "Distinctive aroma, unforgettable flavor",
+    productName: "Jeerakasala Rice",
+    body: "With its delicate grains and a distinctive aroma, BNK jeerakasala rice brings the character of traditional Malabar biryani to festive gatherings, special occasions and memorable meals.",
+    highlights: "Delicate Grains • Distinctive Aroma • Malabar Biryani",
   },
-  // {
-  //   bg: "/bkn/slider/banner-01.webp",
-  //   eyebrow: "Palakkadan Matta Rice",
-  //   headline: "Celebrate the flavours of Kerala",
-  //   body: "Celebrated for its characteristic reddish-brown colour and robust flavour, BNK Foods Palakkadan Matta Rice brings authentic regional character to everyday meals and traditional feasts.",
-  // },
-  // {
-  //   bg: "/bkn/slider/banner-02.webp",
-  //   eyebrow: "Vadi Matta Rice",
-  //   headline: "Traditional goodness in every grain",
-  //   body: "With its characteristic colour and traditional appeal, BNK Foods Vadi Matta Rice is a satisfying choice for hearty meals, rich curries and the authentic flavours of regional cuisine.",
-  // },
-];
+  matta: {
+    headline: "Celebrate the flavours of Kerala",
+    productName: "Palakkadan Matta Rice",
+    body: "Celebrated for its characteristic reddish-brown colour and robust flavour, BNK Palakkadan Matta Rice brings authentic regional character to everyday meals and traditional feasts.",
+    highlights: "Distinctive Colour • Rich Flavour • Traditional Feasts",
+  },
+  vadiMatta: {
+    headline: "Traditional goodness in every grain",
+    productName: "Vadi Matta Rice",
+    body: "With its characteristic colour and traditional appeal, BNK Foods Vadi Matta Rice is a satisfying choice for hearty meals, rich curries and the authentic flavours of regional cuisine.",
+    highlights: "Traditional Taste • Hearty Meals • Rich Curries",
+  },
+} as const;
+
+type SlideId = keyof typeof slideContent;
+
+type SlideConfig = {
+  id: SlideId;
+  desktopBackground: string;
+  mobileBackground: string;
+};
+
+// Keep each market's caption order tied to the product shown in both image variants.
+const marketSlides: Record<MarketId, SlideConfig[]> = {
+  india: [
+    {
+      id: "intro",
+      desktopBackground: "/bkn/slider/india/banner-1.webp",
+      mobileBackground: "/bkn/slider/india/mob/banner-1.webp",
+    },
+    {
+      id: "raw",
+      desktopBackground: "/bkn/slider/india/banner-2.webp",
+      mobileBackground: "/bkn/slider/india/mob/banner-2.webp",
+    },
+    {
+      id: "sona",
+      desktopBackground: "/bkn/slider/india/banner-3.webp",
+      mobileBackground: "/bkn/slider/india/mob/banner-4.webp",
+    },
+    {
+      id: "idly",
+      desktopBackground: "/bkn/slider/india/banner-4.webp",
+      mobileBackground: "/bkn/slider/india/mob/banner-5.webp",
+    },
+    {
+      id: "jeerakasala",
+      desktopBackground: "/bkn/slider/india/banner-5.webp",
+      mobileBackground: "/bkn/slider/india/mob/banner-6.webp",
+    },
+    {
+      id: "matta",
+      desktopBackground: "/bkn/slider/india/banner-6.webp",
+      mobileBackground: "/bkn/slider/india/mob/banner-7.webp",
+    },
+  ],
+  asia: [
+    {
+      id: "intro",
+      desktopBackground: "/bkn/slider/asia/banner-1.webp",
+      mobileBackground: "/bkn/slider/asia/mob/banner-1.webp",
+    },
+    {
+      id: "matta",
+      desktopBackground: "/bkn/slider/asia/banner-2.webp",
+      mobileBackground: "/bkn/slider/asia/mob/banner-2.webp",
+    },
+    {
+      id: "jeerakasala",
+      desktopBackground: "/bkn/slider/asia/banner-3.webp",
+      mobileBackground: "/bkn/slider/asia/mob/banner-3.webp",
+    },
+    {
+      id: "raw",
+      desktopBackground: "/bkn/slider/asia/banner-4.webp",
+      mobileBackground: "/bkn/slider/asia/mob/banner-4.webp",
+    },
+    {
+      id: "idly",
+      desktopBackground: "/bkn/slider/asia/banner-5.webp",
+      mobileBackground: "/bkn/slider/asia/mob/banner-5.webp",
+    },
+  ],
+  gcc: [
+    {
+      id: "intro",
+      desktopBackground: "/bkn/slider/gcc/banner-1.webp",
+      mobileBackground: "/bkn/slider/gcc/mob/banner-1.webp",
+    },
+    {
+      id: "raw",
+      desktopBackground: "/bkn/slider/gcc/banner-2.webp",
+      mobileBackground: "/bkn/slider/gcc/mob/banner-2.webp",
+    },
+    {
+      id: "idly",
+      desktopBackground: "/bkn/slider/gcc/banner-5.webp",
+      mobileBackground: "/bkn/slider/gcc/mob/banner-5.webp",
+    },
+    {
+      id: "jeerakasala",
+      desktopBackground: "/bkn/slider/gcc/banner-6.webp",
+      mobileBackground: "/bkn/slider/gcc/mob/banner-6.webp",
+    },
+    {
+      id: "matta",
+      desktopBackground: "/bkn/slider/gcc/banner-7.webp",
+      mobileBackground: "/bkn/slider/gcc/mob/banner-7.webp",
+    },
+  ],
+};
+
+const preferredMarketLabels: Record<MarketId, string> = {
+  india: "INDIA SELECTION",
+  asia: "ASIA SELECTION",
+  gcc: "GCC SELECTION",
+};
 
 const INTERVAL = 5000;
 
@@ -75,7 +184,11 @@ export default function HomeBanner() {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lockRef = useRef(false);
   const pauseRef = useRef(false);
-  const slideCount = market === "gcc" ? slides.length : 5;
+  const slides = marketSlides[market].map(({ id, ...background }) => ({
+    ...slideContent[id],
+    ...background,
+  }));
+  const slideCount = slides.length;
   const slideIndex = current % slideCount;
 
   const goTo = useCallback((idx: number) => {
@@ -112,8 +225,8 @@ export default function HomeBanner() {
   }, [next]);
 
   const slide = slides[slideIndex];
-  const slideBackground = `/bkn/slider/${market}/banner-${slideIndex + 1}.webp`;
-  const mobileSlideBackground = `/bkn/slider/${market}/mob/banner-${slideIndex + 1}.webp`;
+  const slideBackground = slide.desktopBackground;
+  const mobileSlideBackground = slide.mobileBackground;
 
   return (
     <section className="relative w-full bg-llgreen min-[769px]:h-[calc(100dvh-80px)] lg:h-[calc(100dvh-116px)]">
@@ -143,27 +256,40 @@ export default function HomeBanner() {
         {/* ══════════════════════════════════════
             LEFT — text + CTAs + bags  (original structure)
         ══════════════════════════════════════ */}
-        <div className="flex flex-col items-start md:items-center xl:items-start gap-3 sm:gap-5 w-full xl:w-1/2 pt-6 pb-8 sm:pt-12 sm:pb-16 min-[769px]:py-10 xl:py-14 shrink-0 xl:self-center">
+        <div
+          className={`flex w-full flex-col items-start md:items-center xl:items-start gap-3 sm:gap-5 xl:w-1/2 min-[769px]:py-10 pt-6 pb-8 shrink-0 sm:pt-12 sm:pb-16 xl:py-14 xl:self-center ${
+            slideIndex === 0
+              ? ""
+              : "min-[769px]:!items-start min-[769px]:!py-4"
+          }`}
+        >
 
           {/* Slide text — fades on change */}
           <div
-            className="flex flex-col items-start md:items-center xl:items-start gap-3 sm:gap-5 w-full"
+            className={`flex w-full flex-col items-start md:items-center xl:items-start ${
+              slideIndex === 0 ? "gap-3 sm:gap-5" : "gap-2 sm:gap-3"
+            } ${
+              slideIndex === 0
+                ? ""
+                : "min-[769px]:max-w-[620px] min-[769px]:!items-start"
+            }`}
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? "translateY(0)" : "translateY(12px)",
               transition: "opacity 0.35s ease, transform 0.35s ease",
             }}
           >
-            {/* Eyebrow */}
-            <p
-              className={`mt-2 text-[20px] font-medium tracking-wide text-[#0F4D25] sm:mt-4 xl:text-[22px] ${
-                slideIndex === 0
-                  ? ""
-                  : "inline-flex items-center rounded-full border border-[#0F4D25]/50 px-4 py-2"
-              }`}
-            >
-              {slide.eyebrow}
-            </p>
+            {slideIndex !== 0 && (
+              <div className="preferred-market">
+                Preferred Market: {preferredMarketLabels[market]}
+              </div>
+            )}
+
+            {"eyebrow" in slide && (
+              <p className="mt-2 text-[20px] font-medium tracking-wide text-[#0F4D25] sm:mt-4 xl:text-[22px]">
+                {slide.eyebrow}
+              </p>
+            )}
 
             {/* Headline */}
             <h1
@@ -172,7 +298,11 @@ export default function HomeBanner() {
                   ? "Bringing the best of Indian rice to the world."
                   : undefined
               }
-              className="banner-title -mt-1 whitespace-pre-line text-[#111] max-[480px]:!text-[26px] max-[360px]:!text-[24px] sm:-mt-2"
+              className={`banner-title -mt-1 whitespace-pre-line text-[#111] max-[480px]:!text-[26px] max-[360px]:!text-[24px] sm:-mt-2 ${
+                slideIndex === 0
+                  ? ""
+                  : "w-full min-[769px]:!text-[40px] min-[769px]:!leading-[1.1] 2xl:!text-[48px]"
+              }`}
               style={{ wordSpacing: "-0.1em" }}
             >
               {slideIndex === 0 ? (
@@ -197,10 +327,24 @@ export default function HomeBanner() {
               )}
             </h1>
 
+            {"productName" in slide && (
+              <p className="product-name">{slide.productName}</p>
+            )}
+
             {/* Body copy */}
-            <p className="max-w-[660px] text-start text-[18px] leading-[1.5] text-[#111] xl:text-[22px] md:text-center xl:text-start">
+            <p
+              className={`max-w-[660px] text-start text-[18px] leading-[1.5] text-[#111] xl:text-[22px] md:text-center xl:text-start ${
+                slideIndex === 0
+                  ? ""
+                  : "w-full min-[769px]:!text-[18px] min-[769px]:!leading-[1.4] min-[769px]:!text-start"
+              }`}
+            >
               {slide.body}
             </p>
+
+            {"highlights" in slide && (
+              <p className="product-highlights">{slide.highlights}</p>
+            )}
 
             {/* CTA buttons */}
             <div className="mt-1 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">

@@ -46,7 +46,7 @@ export default function PrivateLabelPage() {
               <span style={{ color: "#0F4D25" }}>Our Expertise.</span>
             </h1>
 
-            <p className="hero-desc text-[#111] text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
+            <p className="hero-desc text-[#111] leading-relaxed max-w-xl">
               At BNK Foods, we help businesses develop private-label rice products that reflect their brand identity and meet their target market&apos;s needs.
             </p>
 
@@ -57,8 +57,8 @@ export default function PrivateLabelPage() {
                 { num: "42+", label: "Years of Expertise" },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col gap-1">
-                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#0F4D25" }}>{s.num}</span>
-                  <span className="text-[13px] font-semibold uppercase tracking-wider text-[#4A544A]">{s.label}</span>
+                  <span className="stat-num !text-[#0F4D25] !text-[28px] sm:!text-[32px] leading-none">{s.num}</span>
+                  <span className="subpage-caption text-[#4A544A]">{s.label}</span>
                 </div>
               ))}
             </div>
@@ -67,7 +67,7 @@ export default function PrivateLabelPage() {
               <Link href="/contact" className="btn-primary inline-flex items-center gap-2">
                 Get a Quote <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors text-[17px] font-semibold">
+              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors font-semibold">
                 Talk to our team <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -86,7 +86,7 @@ export default function PrivateLabelPage() {
                 Custom Packaging
               </div>
               <div className="absolute bottom-4 left-4">
-                <p className="text-white/80 text-[13px] font-medium uppercase tracking-widest">Puducherry, India</p>
+                <p className="subpage-caption text-white/80 font-medium">Puducherry, India</p>
               </div>
             </div>
           </div>
@@ -145,7 +145,7 @@ export default function PrivateLabelPage() {
                   The Partner You<br />
                   <span style={{ color: "#CFEF54" }}>Can Rely On.</span>
                 </h2>
-                <p className="text-[16px] leading-relaxed mt-2" style={{ color: "rgba(255,255,255,0.65)" }}>
+                <p className="leading-relaxed mt-2" style={{ color: "rgba(255,255,255,0.82)" }}>
                   Looking for a rice variety that fits your customer preferences, packaging needs and target market? Our team can help you explore suitable products and discuss your requirements.
                 </p>
                 <div className="flex gap-4 mt-4 flex-wrap">
@@ -171,7 +171,7 @@ export default function PrivateLabelPage() {
                     <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: "rgba(207,239,84,0.1)", color: "#CFEF54" }}>
                       {point.icon}
                     </div>
-                    <span className="text-[16px] font-medium text-white">{point.label}</span>
+                    <span className="font-medium text-white">{point.label}</span>
                   </div>
                 ))}
               </div>

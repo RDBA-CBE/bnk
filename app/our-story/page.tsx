@@ -86,8 +86,8 @@ function MilestoneCard({
           <Icon className="h-5 w-5 text-[#0C5402]" strokeWidth={1.8} />
         </span>
       </div>
-      <p className="text-[15px] font-semibold text-[#0F2013] mt-2 mb-1">{milestone.heading}</p>
-      <p className="text-[16px] leading-relaxed text-[#444]">{milestone.desc}</p>
+      <p className="subpage-h5 text-[#0F2013] mt-2 mb-1">{milestone.heading}</p>
+      <p className="leading-relaxed text-[#444] text-[16px]">{milestone.desc}</p>
     </div>
   );
 }
@@ -262,7 +262,7 @@ export default function OurStoryPage() {
             </h1>
 
             {/* Description */}
-            <p className="hero-desc text-[#111] text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
+            <p className="hero-desc text-[#111] leading-relaxed max-w-xl">
               Established in 1984, BNK Group is a fully integrated rice processing company specialising in non-Basmati rice — combining decades of expertise with modern manufacturing technology to serve global markets.
             </p>
 
@@ -274,8 +274,8 @@ export default function OurStoryPage() {
                 { num: "8 MT/Hr", label: "Processing Capacity" },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col gap-1">
-                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#0F4D25" }}>{s.num}</span>
-                  <span className="text-[13px] font-semibold uppercase tracking-wider text-[#4A544A]">{s.label}</span>
+                  <span className="stat-num !text-[#0F4D25] !text-[28px] sm:!text-[32px] leading-none">{s.num}</span>
+                  <span className="subpage-caption text-[#4A544A]">{s.label}</span>
                 </div>
               ))}
             </div>
@@ -285,7 +285,7 @@ export default function OurStoryPage() {
               <Link href="/our-products" className="btn-primary inline-flex items-center gap-2">
                 Explore Products <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors text-[17px] font-semibold">
+              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors font-semibold">
                 Get in Touch <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -316,7 +316,7 @@ export default function OurStoryPage() {
 
               {/* Bottom caption */}
               <div className="absolute bottom-4 left-4 right-4">
-                <p className="text-white/80 text-[13px] font-medium uppercase tracking-widest">Puducherry, India</p>
+                <p className="subpage-caption text-white/80 font-medium">Puducherry, India</p>
               </div>
             </div>
           </div>
@@ -341,10 +341,10 @@ export default function OurStoryPage() {
                   Integrated. Export-Focused.<br />
                   <span className="text-green">Globally Trusted.</span>
                 </h2>
-                <p className="leading-relaxed">
+                <p className="subpage-body leading-relaxed">
                   BNK Group is a <strong className="text-green">100% Export Oriented Unit (EOU)</strong> specialising in non-Basmati rice. Combining decades of industry expertise with modern manufacturing technology, we serve diverse customer requirements across global markets.
                 </p>
-                <p className="leading-relaxed">
+                <p className="subpage-body leading-relaxed">
                   From paddy selection to processing, quality control and packaging, every step reflects our commitment to quality, consistency and customer satisfaction.
                 </p>
                 <div className="flex flex-wrap gap-4 mt-2">
@@ -407,13 +407,13 @@ export default function OurStoryPage() {
                   From a Small Trade<br />
                   <span className="text-green">to a Global Presence.</span>
                 </h2>
-                <p className="leading-relaxed">
+                <p className="subpage-body leading-relaxed">
                   Our journey began in <strong className="text-green">1984</strong> as a small rice-trading business in Puducherry, driven by a simple ambition: to bring quality rice to more customers and build a business founded on trust.
                 </p>
-                <p className="leading-relaxed">
+                <p className="subpage-body leading-relaxed">
                   Over the years, we invested in processing infrastructure, modern milling technology and integrated operations. With facilities across Puducherry and Tamil Nadu, we focus on careful grain selection, efficient processing and stringent quality control.
                 </p>
-                <p className="leading-relaxed">
+                <p className="subpage-body leading-relaxed">
                   Today, BNK Foods serves a diverse international customer base across <strong>North America, Europe, the Gulf region and Asia</strong> — our founding principle unchanged: quality rice, meaningful value, relationships built on trust.
                 </p>
               </div>
@@ -461,8 +461,8 @@ export default function OurStoryPage() {
                       <Icon className="w-7 h-7" style={{ color: "#0C5402" }} />
                     </div>
 
-                    <h4 className="text-[20px] font-semibold text-[#0F2013]">{item.title}</h4>
-                    <p className="text-[16px] leading-relaxed text-[#555]">{item.desc}</p>
+                    <h4 className="subpage-h4">{item.title}</h4>
+                    <p className="leading-relaxed text-[#555]">{item.desc}</p>
 
                     {/* Bottom accent line on hover */}
                     <div
@@ -497,7 +497,7 @@ export default function OurStoryPage() {
           </AnimateIn>
 
           {/* Vision + Mission — side by side */}
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-6">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-10">
             {[
               {
                 tag: "Vision",
@@ -519,20 +519,20 @@ export default function OurStoryPage() {
               },
             ].map((card, i) => (
               <AnimateIn key={card.tag} direction={i === 0 ? "left" : "right"}>
-                <div className="relative rounded-2xl p-8 xl:p-10 h-full overflow-hidden"
+                <div className="relative rounded-2xl p-8 xl:p-10 h-full overflow-hidden flex flex-col gap-5"
                   style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.15)" }}>
-                  <span className="inline-block text-[12px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4"
+                  <span className="inline-block text-[12px] font-bold uppercase tracking-widest px-3 py-1 rounded-full w-fit"
                     style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
                     {card.tag}
                   </span>
-                  <h3 className="text-[26px] font-semibold text-white mb-4">{card.headline}</h3>
-                  {card.body && <p className="text-white/80 text-[17px] leading-relaxed">{card.body}</p>}
+                  <h3 className="subpage-h3 !text-white">{card.headline}</h3>
+                  {card.body && <p className="subpage-body text-white/85 leading-relaxed flex-1">{card.body}</p>}
                   {card.bullets && (
-                    <ul className="flex flex-col gap-3">
+                    <ul className="flex flex-col gap-3 flex-1">
                       {card.bullets.map((b) => (
                         <li key={b} className="flex gap-3 items-start">
                           <span className="mt-[7px] w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: "#CFEF54" }} />
-                          <span className="text-white/80 text-[16px] leading-relaxed">{b}</span>
+                          <span className="subpage-body text-white/85 leading-relaxed">{b}</span>
                         </li>
                       ))}
                     </ul>
@@ -579,8 +579,8 @@ export default function OurStoryPage() {
                       <Icon className="w-6 h-6" style={{ color: "#0C5402" }} />
                     </div>
 
-                    <h4 className="text-[19px] font-semibold text-white">{v.title}</h4>
-                    <p className="text-[16px] leading-relaxed text-white/60">{v.desc}</p>
+                    <h4 className="subpage-h4 !text-white">{v.title}</h4>
+                    <p className="leading-relaxed text-white/80">{v.desc}</p>
                   </div>
                 </AnimateIn>
               );

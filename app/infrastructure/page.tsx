@@ -151,8 +151,8 @@ function ProcessSteps() {
             </svg>
           </div>
           <div>
-            <h4 className="text-[16px] font-semibold text-[#0F2013] mb-1">Buhler Z+ Series Sortex</h4>
-            <p className="text-[15px] text-[#555] leading-relaxed">Advanced optical sorting that removes discoloured grains and impurities for uniform appearance and batch consistency.</p>
+            <h4 className="subpage-h4 mb-1">Buhler Z+ Series Sortex</h4>
+            <p className="leading-relaxed text-[#555]">Advanced optical sorting that removes discoloured grains and impurities for uniform appearance and batch consistency.</p>
           </div>
         </div>
       </div>
@@ -198,7 +198,7 @@ function ProcessSteps() {
                     }}
                     className="flex w-full cursor-pointer items-start justify-between gap-3 text-left"
                   >
-                    <span className="flex-1 text-[18px] font-semibold text-[#0F2013] sm:text-[20px]">
+                    <span className="flex-1 subpage-h5 font-semibold text-[#0F2013]">
                       {step.title}
                     </span>
                     <span
@@ -213,8 +213,8 @@ function ProcessSteps() {
                 <p
                   id={`infrastructure-process-${step.num}`}
                   aria-hidden={active !== i}
-                  className="text-[15px] leading-relaxed text-[#666] overflow-hidden transition-all duration-300"
-                  style={{ maxHeight: active === i ? "240px" : "0px", opacity: active === i ? 1 : 0 }}
+                  className="leading-relaxed text-[#666] overflow-hidden transition-all duration-300"
+                  style={{ maxHeight: active === i ? "360px" : "0px", opacity: active === i ? 1 : 0 }}
                 >
                   {step.desc}
                 </p>
@@ -263,7 +263,7 @@ export default function InfrastructurePage() {
               <span style={{ color: "#0F4D25" }}>Built for Supply.</span>
             </h1>
 
-            <p className="hero-desc text-[#111] text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
+            <p className="hero-desc text-[#111] leading-relaxed max-w-xl">
               Since 1984, BNK Group has continued to strengthen its manufacturing capabilities through experience, integrated operations and modern rice-processing technology.
             </p>
 
@@ -274,8 +274,8 @@ export default function InfrastructurePage() {
                 { num: "42+", label: "Years of Expertise" },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col gap-1">
-                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#0F4D25" }}>{s.num}</span>
-                  <span className="text-[13px] font-semibold uppercase tracking-wider text-[#4A544A]">{s.label}</span>
+                  <span className="stat-num !text-[#0F4D25] !text-[28px] sm:!text-[32px] leading-none">{s.num}</span>
+                  <span className="subpage-caption text-[#4A544A]">{s.label}</span>
                 </div>
               ))}
             </div>
@@ -284,7 +284,7 @@ export default function InfrastructurePage() {
               <Link href="#units" className="btn-primary inline-flex items-center gap-2">
                 View Our Units <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors text-[17px] font-semibold">
+              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors font-semibold">
                 Enquire About Supply <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -355,7 +355,7 @@ export default function InfrastructurePage() {
                           <path d="M5 12l4 4 8-8" stroke="#0C5402" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </div>
-                      <span className="text-[17px] font-medium">{item}</span>
+                      <span className="font-medium">{item}</span>
                     </div>
                   ))}
                 </div>
@@ -422,9 +422,9 @@ export default function InfrastructurePage() {
                   {/* Col 2: name + desc + tags */}
                   <div className="flex-1 flex flex-col gap-5 px-0 xl:px-12 pt-5 xl:pt-0 xl:py-0">
                     <div>
-                      <h3 className="text-[26px] xl:text-[40px] font-semibold text-white leading-tight mb-3">{unit.name}</h3>
+                      <h3 className="subpage-h3 !text-white leading-tight mb-3">{unit.name}</h3>
                       <div className="w-10 h-[3px] rounded-full mb-5" style={{ backgroundColor: "#CFEF54" }} />
-                      <p className="text-[16px] leading-relaxed" style={{ color: "rgba(255,255,255,0.68)" }}>{unit.desc}</p>
+                      <p className="leading-relaxed" style={{ color: "rgba(255,255,255,0.82)" }}>{unit.desc}</p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {unit.features.map((f) => (
@@ -493,7 +493,7 @@ export default function InfrastructurePage() {
                   Meeting International<br />
                   <span style={{ color: "#CFEF54" }}>Standards.</span>
                 </h2>
-                <p className="text-[16px] leading-relaxed" style={{ color: "rgba(255,255,255,0.6)" }}>
+                <p className="leading-relaxed" style={{ color: "rgba(255,255,255,0.6)" }}>
                   BNK&apos;s infrastructure and processes are built to comply with international food safety and export regulations.
                 </p>
               </div>
@@ -519,8 +519,8 @@ export default function InfrastructurePage() {
                       </svg>
                     </div>
                     <div className="flex-1 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-1">
-                      <span className="text-[17px] font-semibold text-white">{item.cert}</span>
-                      <span className="text-[15px]" style={{ color: "rgba(255,255,255,0.45)" }}>{item.desc}</span>
+                      <span className="subpage-h5-light font-semibold">{item.cert}</span>
+                      <span className="leading-relaxed" style={{ color: "rgba(255,255,255,0.75)" }}>{item.desc}</span>
                     </div>
                   </div>
                 </AnimateIn>

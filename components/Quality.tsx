@@ -10,16 +10,20 @@ const checkItems = [
 /* Green filled checkmark icon */
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className="w-10 h-10 shrink-0">
-      <circle cx="12" cy="12" r="12" fill="#67A005" />
-      <path
-        d="M7 12.5l3.5 3.5 6.5-7"
-        stroke="#fff"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+   <svg
+  viewBox="0 0 24 24"
+  fill="none"
+  className="w-[22px] h-[22px] shrink-0"
+>
+  <circle cx="12" cy="12" r="12" fill="#67A005" />
+  <path
+    d="M7 12.5l3.5 3.5 6.5-7"
+    stroke="#fff"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+</svg>
   );
 }
 

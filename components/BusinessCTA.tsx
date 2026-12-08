@@ -46,10 +46,10 @@ export default function BusinessCTA() {
               <span className="section-label-sec !pb-0">Business Enquiries</span>
 
               {/* Headline */}
-              <h2 className="section-ti">
+              <h3 className="section-ti">
                 Looking for Indian Rice<br />
                 for Your Market?
-              </h2>
+              </h3>
 
               {/* Sub text */}
               <p className="text-[20px]">

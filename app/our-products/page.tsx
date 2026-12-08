@@ -349,7 +349,7 @@ function ProductExplorer() {
 
           <h2 className="section-ti text-[#0F2013] leading-tight">{current.name}</h2>
 
-          <p className="text-[17px] leading-relaxed text-[#555]">{current.intro}</p>
+          <p className="subpage-body leading-relaxed text-[#555]">{current.intro}</p>
 
           {/* Features */}
           <div className="flex flex-col gap-2.5">
@@ -360,7 +360,7 @@ function ProductExplorer() {
                     <path d="M5 12l4 4 8-8" stroke="#0C5402" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
-                <span className="text-[16px] text-[#333]">{f}</span>
+                <span className="text-[#333]">{f}</span>
               </div>
             ))}
           </div>
@@ -428,7 +428,7 @@ function PackagingSection() {
                 <span style={{ color: "#CFEF54" }}>Market Need.</span>
               </h2>
             </div>
-            <p className="text-white/60 text-[17px] max-w-md leading-relaxed xl:text-right">
+            <p className="subpage-body text-white/60 max-w-md leading-relaxed xl:text-right">
               From retail-ready consumer packs to bulk export bags — flexible solutions for every market and buyer requirement.
             </p>
           </div>
@@ -489,20 +489,20 @@ function PackagingSection() {
             </div>
           </AnimateIn>
 
-          <AnimateIn direction="right">
-            <div className="rounded-2xl p-3 flex flex-col gap-1 h-full"
+            <AnimateIn direction="right">
+            <div className="rounded-2xl p-6 flex flex-col gap-4 h-full"
               style={{ background: "rgba(207,239,84,0.08)", border: "1px solid rgba(207,239,84,0.2)" }}
             >
-              <h4 className="text-[18px] font-semibold text-white">Packaging Materials</h4>
-              <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+              <h4 className="subpage-h4 !text-white">Packaging Materials</h4>
+              <div className="grid grid-cols-1 gap-y-2.5">
                 {["PP Woven Bags", "BOPP Laminated Bags", "Non-Woven Bags", "Jute Bags", "Custom Material on Request"].map((mat) => (
                   <div key={mat} className="flex items-center gap-3">
                     <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: "#CFEF54" }} />
-                    <span className="text-[13px] text-white/75">{mat}</span>
+                    <span className="text-[15px] text-white/90">{mat}</span>
                   </div>
                 ))}
               </div>
-              <Link href="/contact" className="btn-primary mt-auto !bg-[#CFEF54] !text-[#0C5402] !text-[15px] !font-bold !px-3 !py-1.5 hover:opacity-90">
+              <Link href="/contact" className="btn-primary mt-auto !bg-[#CFEF54] !text-[#0C5402] !text-[15px] !font-bold !px-4 !py-2.5 hover:opacity-90">
                 Enquire About Packaging
                 <ArrowRight className="w-4 h-4" />
               </Link>
@@ -569,7 +569,7 @@ export default function OurProductsPage() {
             </h1>
 
             {/* Description */}
-            <p className="hero-desc text-[#111] text-[17px] sm:text-[18px] xl:text-[19px] leading-relaxed max-w-xl">
+            <p className="hero-desc text-[#111] leading-relaxed max-w-xl">
               A diverse selection of authentic Indian rice varieties — each with its own distinctive character, flavor and culinary heritage. From everyday staples to cherished regional specialities.
             </p>
 
@@ -581,8 +581,8 @@ export default function OurProductsPage() {
                 { num: "4", label: "Continents Served" },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col gap-1">
-                  <span className="text-[28px] sm:text-[32px] font-semibold leading-none" style={{ color: "#0F4D25" }}>{s.num}</span>
-                  <span className="text-[13px] font-semibold uppercase tracking-wider text-[#4A544A]">{s.label}</span>
+                  <span className="stat-num !text-[#0F4D25] !text-[28px] sm:!text-[32px] leading-none">{s.num}</span>
+                  <span className="subpage-caption text-[#4A544A]">{s.label}</span>
                 </div>
               ))}
             </div>
@@ -592,7 +592,7 @@ export default function OurProductsPage() {
               <Link href="#rice-range" className="btn-primary inline-flex items-center gap-2">
                 Explore Varieties <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors text-[17px] font-semibold">
+              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors font-semibold">
                 Request a Sample <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -615,7 +615,7 @@ export default function OurProductsPage() {
         <div className="section-wid py-10">
           <AnimateIn direction="up">
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-              <p className="text-[18px] text-[#555] max-w-2xl leading-relaxed">
+              <p className="subpage-body text-[#555] max-w-2xl leading-relaxed">
                 Our range caters to diverse tastes, cooking traditions and market preferences across domestic and international markets.
               </p>
               <div className="flex gap-6 shrink-0">
@@ -682,7 +682,7 @@ export default function OurProductsPage() {
                           <path d="M5 12l4 4 8-8" stroke="#0C5402" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </div>
-                      <span className="text-[17px] font-medium">{item}</span>
+                      <span className="font-medium">{item}</span>
                     </div>
                   ))}
                 </div>
@@ -707,9 +707,9 @@ export default function OurProductsPage() {
       <section className="relative w-full overflow-hidden section-pad" style={{ backgroundColor: "#F8FFF7" }}>
 
         {/* Background image with dark overlay */}
-        <div className="absolute inset-0">
+        {/* <div className="absolute inset-0">
           <img src="/bkn/subpage/b5.webp" alt="" aria-hidden className="w-full h-full object-cover opacity-[0.06]" />
-        </div>
+        </div> */}
 
         {/* Dot grid */}
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.025]"
@@ -736,7 +736,7 @@ export default function OurProductsPage() {
                   <span className="text-green">Under Your Brand?</span>
                 </h2>
 
-                <p className="text-[#555] text-[17px] sm:text-[18px] leading-relaxed max-w-lg">
+                <p className="text-[#555] leading-relaxed max-w-lg subpage-body">
                   All seven varieties are available for private label packing. Tell us your variety, pack size and target market — we’ll handle the rest.
                 </p>
 
@@ -750,7 +750,7 @@ export default function OurProductsPage() {
                   ].map((pt) => (
                     <div key={pt} className="flex items-center gap-3">
                       <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: "#0C5402" }} />
-                      <span className="text-[#444] text-[16px]">{pt}</span>
+                      <span className="text-[#444]">{pt}</span>
                     </div>
                   ))}
                 </div>
@@ -777,8 +777,8 @@ export default function OurProductsPage() {
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: "#CFEF54" }}>
                       <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" stroke="#0C5402" strokeWidth="2" strokeLinecap="round"/><path d="M16 3H8L6 7h12l-2-4z" stroke="#0C5402" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                     </div>
-                    <h4 className="text-[20px] font-semibold text-[#0F2013]">Private Label Packing</h4>
-                    <p className="text-[#666] text-[15px] leading-relaxed">Your brand, our quality. We pack all seven varieties under your label with full export compliance.</p>
+                    <h4 className="subpage-h4">Private Label Packing</h4>
+                    <p className="leading-relaxed text-[#666]">Your brand, our quality. We pack all seven varieties under your label with full export compliance.</p>
                     <Link href="/private-label" className="inline-flex items-center gap-1.5 text-[14px] font-bold mt-1 text-green">
                       Learn more <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
@@ -793,8 +793,8 @@ export default function OurProductsPage() {
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: "#F0F7E8", border: "1px solid #C8DFC0" }}>
                       <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z" stroke="#0C5402" strokeWidth="2"/><path d="M12 8v4l3 3" stroke="#0C5402" strokeWidth="2" strokeLinecap="round"/></svg>
                     </div>
-                    <h4 className="text-[20px] font-semibold text-[#0F2013]">Request a Sample</h4>
-                    <p className="text-[#666] text-[15px] leading-relaxed">Evaluate quality before you commit. We ship samples of any variety to qualified buyers worldwide.</p>
+                    <h4 className="subpage-h4">Request a Sample</h4>
+                    <p className="leading-relaxed text-[#666]">Evaluate quality before you commit. We ship samples of any variety to qualified buyers worldwide.</p>
                     <Link href="/contact" className="inline-flex items-center gap-1.5 text-[14px] font-bold mt-1 text-[#888] hover:text-green transition-colors">
                       Contact us <ArrowRight className="w-3.5 h-3.5" />
                     </Link>

@@ -80,7 +80,7 @@ const Header = () => {
                 aria-expanded={marketOpen}
                 aria-controls="header-market-menu"
                 onClick={() => setMarketOpen((open) => !open)}
-                className="inline-flex min-h-10 items-center gap-2 rounded border border-[#D8DED3] bg-white px-3 text-sm font-semibold text-[#0F2013] transition-colors hover:bg-[#F6F9F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4D25]"
+                className="inline-flex h-[42px] items-center gap-2 rounded border border-[#D8DED3] bg-white px-3 text-sm font-semibold text-[#0F2013] transition-colors hover:bg-[#F6F9F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4D25]"
               >
                 <Image
                   src={selectedMarket.icon}
