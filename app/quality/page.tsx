@@ -68,9 +68,9 @@ function TestingTabs() {
             key={c.id}
             onClick={() => setActive(i)}
             className="relative flex min-w-0 flex-col items-center justify-center gap-1 px-1 py-3 text-center text-[11px] font-semibold leading-tight transition-all duration-200 sm:flex-1 sm:flex-row sm:gap-2 sm:whitespace-nowrap sm:px-3 sm:py-4 sm:text-[15px] sm:min-w-[180px] xl:text-[17px]"
-            style={{ color: active === i ? "#0C5402" : "#888", backgroundColor: active === i ? "#F8FFF7" : "transparent" }}
+            style={{ color: active === i ? "#0C5402" : "#555", backgroundColor: active === i ? "#F8FFF7" : "transparent" }}
           >
-            <span className="shrink-0" style={{ color: active === i ? "#0C5402" : "#aaa" }}>{c.icon}</span>
+            <span className="shrink-0" style={{ color: active === i ? "#0C5402" : "#666" }}>{c.icon}</span>
             <span className="min-w-0 break-words">{c.title}</span>
             {active === i && <span className="absolute bottom-0 left-0 right-0 h-[3px] rounded-t-full" style={{ backgroundColor: "#CFEF54" }} />}
           </button>
@@ -86,7 +86,7 @@ function TestingTabs() {
           </div>
           <div>
             <h3 className="subpage-h3 !text-white mb-2">{cat.title}</h3>
-            <p className="leading-relaxed" style={{ color: "rgba(255,255,255,0.75)" }}>{cat.desc}</p>
+            <p className="subpage-card-description leading-relaxed" style={{ color: "rgba(255,255,255,0.85)" }}>{cat.desc}</p>
           </div>
           <div className="grid grid-cols-2 gap-3 mt-2">
             {cat.items.map((item) => (
@@ -189,7 +189,7 @@ function ProcessJourney() {
             {stage.title}
           </h3>
           <div className="mt-4 h-[3px] w-12 rounded-full bg-[#659C05]" />
-          <p className="mt-5 leading-relaxed text-[#555]">
+          <p className="subpage-card-description mt-5 leading-relaxed text-[#555]">
             {stage.desc}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -238,8 +238,8 @@ function ProcessJourney() {
 
       <div>
         <div className="flex justify-between">
-          <span className="text-[12px]" style={{ color: "rgba(255,255,255,0.55)" }}>Paddy Procurement</span>
-          <span className="text-[12px]" style={{ color: "rgba(255,255,255,0.55)" }}>Packing & Dispatch</span>
+          <span className="text-[12px]" style={{ color: "rgba(255,255,255,0.8)" }}>Paddy Procurement</span>
+          <span className="text-[12px]" style={{ color: "rgba(255,255,255,0.8)" }}>Packing & Dispatch</span>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full" style={{ backgroundColor: "rgba(255,255,255,0.1)" }}>
           <div className="h-full rounded-full transition-all duration-500" style={{ width: `${((active + 1) / processStages.length) * 100}%`, backgroundColor: "#CFEF54" }} />
@@ -378,7 +378,7 @@ export default function QualityPage() {
                 How We Test<br />
                 <span className="text-green">Every Batch.</span>
               </h2>
-              <p className="leading-relaxed max-w-2xl text-[#555]">
+              <p className="leading-relaxed max-w-2xl text-black">
                 Select a testing category to explore what we check and why it matters for product quality and consistency.
               </p>
             </div>
@@ -399,7 +399,7 @@ export default function QualityPage() {
                 From Paddy to<br />
                 <span style={{ color: "#CFEF54" }}>Final Pack.</span>
               </h2>
-              <p className="leading-relaxed max-w-2xl" style={{ color: "rgba(255,255,255,0.80)" }}>
+              <p className="leading-relaxed max-w-2xl" style={{ color: "rgba(255,255,255,0.85)" }}>
                 Step through each stage of our rice processing journey — from paddy procurement to final dispatch.
               </p>
             </div>
@@ -411,13 +411,13 @@ export default function QualityPage() {
             <div className="mt-10 grid grid-cols-1 xl:grid-cols-2 gap-6">
               <div className="p-7 rounded-2xl" style={{ backgroundColor: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
                 <div className="w-8 h-[2px] rounded-full mb-4" style={{ backgroundColor: "#CFEF54" }} />
-                <p className="leading-relaxed" style={{ color: "rgba(255,255,255,0.82)" }}>
+                <p className="subpage-card-description leading-relaxed" style={{ color: "rgba(255,255,255,0.85)" }}>
                   Our quality control process begins with paddy procurement and continues through cleaning, drying, milling, polishing, colour sorting and packaging. Checks at key stages help us identify quality issues and maintain consistency throughout production.
                 </p>
               </div>
               <div className="p-7 rounded-2xl" style={{ backgroundColor: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
                 <div className="w-8 h-[2px] rounded-full mb-4" style={{ backgroundColor: "#CFEF54" }} />
-                <p className="leading-relaxed" style={{ color: "rgba(255,255,255,0.82)" }}>
+                <p className="subpage-card-description leading-relaxed" style={{ color: "rgba(255,255,255,0.85)" }}>
                   Our trained team uses appropriate testing methods and modern equipment to assess product quality. Before dispatch, finished rice is checked against relevant product specifications and customer requirements. We adopt suitable storage and hygienic packing practices to protect rice quality until it reaches our customers.
                 </p>
               </div>

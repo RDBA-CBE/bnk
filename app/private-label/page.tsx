@@ -145,7 +145,7 @@ export default function PrivateLabelPage() {
                   The Partner You<br />
                   <span style={{ color: "#CFEF54" }}>Can Rely On.</span>
                 </h2>
-                <p className="leading-relaxed mt-2" style={{ color: "rgba(255,255,255,0.82)" }}>
+                <p className="leading-relaxed mt-2" style={{ color: "rgba(255,255,255,0.85)" }}>
                   Looking for a rice variety that fits your customer preferences, packaging needs and target market? Our team can help you explore suitable products and discuss your requirements.
                 </p>
                 <div className="flex gap-4 mt-4 flex-wrap">

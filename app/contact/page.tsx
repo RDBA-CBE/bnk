@@ -98,7 +98,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <span className="hero-contact-label block subpage-caption font-bold mb-2" style={{ color: "#0F4D25" }}>Registered Office</span>
-                <span className="hero-contact-value text-[#111] leading-relaxed text-[18px]">
+                <span className="subpage-card-description hero-contact-value text-[#111] leading-relaxed text-[18px]">
                   BNK Foods<br />
                   No. 40, Amravati Vinayagar Koil Street,<br />
                   Kamaraj Street, Villupuram,<br />
@@ -117,7 +117,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <span className="hero-contact-label block subpage-caption font-bold mb-1" style={{ color: "#0F4D25" }}>E-Mail</span>
-                  <span className="hero-contact-value text-[#111] group-hover:text-[#0F4D25] transition-colors text-[18px]">exports@bnkgroups.com</span>
+                  <span className="subpage-card-description hero-contact-value text-[#111] group-hover:text-[#0F4D25] transition-colors text-[18px]">exports@bnkgroups.com</span>
                 </div>
               </a>
               <a href="https://wa.me/919047048500" target="_blank" rel="noopener noreferrer"
@@ -128,7 +128,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <span className="hero-contact-label block subpage-caption font-bold mb-1" style={{ color: "#0F4D25" }}>WhatsApp</span>
-                  <span className="hero-contact-value text-[#111] group-hover:text-[#0F4D25] transition-colors text-[18px]">+91 90470 48500</span>
+                  <span className="subpage-card-description hero-contact-value text-[#111] group-hover:text-[#0F4D25] transition-colors text-[18px]">+91 90470 48500</span>
                 </div>
               </a>
             </div>
@@ -158,7 +158,7 @@ export default function ContactPage() {
                       </svg>
                     </div>
                     <h2 className="section-ti text-green">Enquiry Received!</h2>
-                    <p className="leading-relaxed text-[#555] max-w-md text-[18px]">
+                    <p className="subpage-card-description leading-relaxed text-[#555] max-w-md text-[18px]">
                       Thank you for reaching out to BNK Foods. Our team will review your enquiry and get back to you shortly.
                     </p>
                     <button onClick={() => setSubmitted(false)} className="btn-primary mt-2 inline-flex items-center gap-2">
@@ -168,7 +168,7 @@ export default function ContactPage() {
                 ) : (
                   <>
                     <h2 className="section-ti mb-2">Send Us an Enquiry</h2>
-                    <p className="text-[#555] mb-8 text-[18px]">Fill in the form below and our team will get back to you.</p>
+                    <p className="subpage-card-description text-[#555] mb-8 text-[18px]">Fill in the form below and our team will get back to you.</p>
 
                     {serverError && (
                       <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700">{serverError}</div>
@@ -273,7 +273,7 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <span className="block subpage-caption font-bold text-[#0C5402] mb-2">Registered Office</span>
-                        <address className="not-italic leading-relaxed text-[#444] text-[16px]">
+                        <address className="subpage-card-description not-italic leading-relaxed text-[#555] text-[16px]">
                           BNK Foods<br />
                           No. 40, Amravati Vinayagar Koil Street,<br />
                           Kamaraj Street, Villupuram,<br />
@@ -290,7 +290,7 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <span className="block subpage-caption font-bold text-[#0C5402] mb-1">E-Mail</span>
-                        <span className="text-[#0C5402] group-hover:underline text-[16px]">exports@bnkgroups.com</span>
+                        <span className="subpage-card-description text-[#0C5402] group-hover:underline text-[16px]">exports@bnkgroups.com</span>
                       </div>
                     </a>
                     {/* WhatsApp */}
@@ -301,7 +301,7 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <span className="block subpage-caption font-bold text-[#0C5402] mb-1">WhatsApp</span>
-                        <span className="text-[#0C5402] group-hover:underline text-[16px]">+91 90470 48500</span>
+                        <span className="subpage-card-description text-[#0C5402] group-hover:underline text-[16px]">+91 90470 48500</span>
                       </div>
                     </a>
                   </div>

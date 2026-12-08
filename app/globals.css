@@ -71,6 +71,10 @@ button, a {
   font-size: 22px;
   line-height: 1.6;
 }
+.subpage .subpage-card-description {
+  font-size: 18px;
+  line-height: 1.5;
+}
 /* Small meta / caption text */
 .subpage-caption {
   font-size: 14px;
@@ -88,6 +92,7 @@ button, a {
   .subpage-h4 { font-size: 18px; }
   .subpage-h5 { font-size: 16px; }
   .subpage-body { font-size: 20px; }
+  .subpage .subpage-card-description { font-size: 16px; }
 }
 @media (max-width: 480px) {
   .subpage-h3 { font-size: 20px; }

@@ -87,7 +87,7 @@ function MilestoneCard({
         </span>
       </div>
       <p className="subpage-h5 text-[#0F2013] mt-2 mb-1">{milestone.heading}</p>
-      <p className="leading-relaxed text-[#444] text-[16px]">{milestone.desc}</p>
+      <p className="subpage-card-description leading-relaxed text-[#444] text-[16px]">{milestone.desc}</p>
     </div>
   );
 }
@@ -462,7 +462,7 @@ export default function OurStoryPage() {
                     </div>
 
                     <h4 className="subpage-h4">{item.title}</h4>
-                    <p className="leading-relaxed text-[#555]">{item.desc}</p>
+                    <p className="subpage-card-description leading-relaxed text-[#555]">{item.desc}</p>
 
                     {/* Bottom accent line on hover */}
                     <div
@@ -526,13 +526,13 @@ export default function OurStoryPage() {
                     {card.tag}
                   </span>
                   <h3 className="subpage-h3 !text-white">{card.headline}</h3>
-                  {card.body && <p className="subpage-body text-white/85 leading-relaxed flex-1">{card.body}</p>}
+                  {card.body && <p className="subpage-card-description subpage-body text-white/85 leading-relaxed flex-1">{card.body}</p>}
                   {card.bullets && (
                     <ul className="flex flex-col gap-3 flex-1">
                       {card.bullets.map((b) => (
                         <li key={b} className="flex gap-3 items-start">
                           <span className="mt-[7px] w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: "#CFEF54" }} />
-                          <span className="subpage-body text-white/85 leading-relaxed">{b}</span>
+                          <span className="subpage-card-description subpage-body text-white/85 leading-relaxed">{b}</span>
                         </li>
                       ))}
                     </ul>
@@ -580,7 +580,7 @@ export default function OurStoryPage() {
                     </div>
 
                     <h4 className="subpage-h4 !text-white">{v.title}</h4>
-                    <p className="leading-relaxed text-white/80">{v.desc}</p>
+                    <p className="subpage-card-description leading-relaxed text-white/80">{v.desc}</p>
                   </div>
                 </AnimateIn>
               );

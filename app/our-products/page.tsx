@@ -323,9 +323,9 @@ function ProductExplorer() {
           />
           {/* Counter badge */}
           <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1.5 flex items-center gap-2">
-            <span className="text-[13px] font-bold text-[#0C5402]">{current.code}</span>
+            <span className="text-[14px] font-bold text-[#0C5402]">{current.code}</span>
             <span className="text-[#ccc]">/</span>
-            <span className="text-[13px] text-[#999]">
+            <span className="text-[14px] text-[#666]">
               {String(marketProducts.length).padStart(2, "0")}
             </span>
           </div>
@@ -342,14 +342,14 @@ function ProductExplorer() {
         <div className="flex flex-col gap-6 p-8 xl:p-10 flex-1">
           {/* Meta */}
           <div className="flex flex-wrap gap-3">
-            <span className="text-[13px] bg-[#F0F7E8] text-[#0C5402] font-semibold px-3 py-1 rounded-full">{current.category}</span>
-            <span className="text-[13px] bg-[#F5F5F0] text-[#555] font-medium px-3 py-1 rounded-full">Origin: {current.origin}</span>
-            <span className="text-[13px] bg-[#F5F5F0] text-[#555] font-medium px-3 py-1 rounded-full">{current.grain}</span>
+            <span className="text-[14px] bg-[#F0F7E8] text-[#0C5402] font-semibold px-3 py-1 rounded-full">{current.category}</span>
+            <span className="text-[14px] bg-[#F5F5F0] text-[#555] font-medium px-3 py-1 rounded-full">Origin: {current.origin}</span>
+            <span className="text-[14px] bg-[#F5F5F0] text-[#555] font-medium px-3 py-1 rounded-full">{current.grain}</span>
           </div>
 
-          <h2 className="section-ti text-[#0F2013] leading-tight">{current.name}</h2>
+          <h2 className="section-ti !text-[#0C5402] leading-tight">{current.name}</h2>
 
-          <p className="subpage-body leading-relaxed text-[#555]">{current.intro}</p>
+          <p className="subpage-card-description subpage-body leading-relaxed text-black">{current.intro}</p>
 
           {/* Features */}
           <div className="flex flex-col gap-2.5">
@@ -360,7 +360,7 @@ function ProductExplorer() {
                     <path d="M5 12l4 4 8-8" stroke="#0C5402" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
-                <span className="text-[#333]">{f}</span>
+                <span className="subpage-card-description leading-relaxed text-black">{f}</span>
               </div>
             ))}
           </div>
@@ -428,7 +428,7 @@ function PackagingSection() {
                 <span style={{ color: "#CFEF54" }}>Market Need.</span>
               </h2>
             </div>
-            <p className="subpage-body text-white/60 max-w-md leading-relaxed xl:text-right">
+            <p className="subpage-body text-white/85 max-w-md leading-relaxed xl:text-right">
               From retail-ready consumer packs to bulk export bags — flexible solutions for every market and buyer requirement.
             </p>
           </div>
@@ -615,7 +615,7 @@ export default function OurProductsPage() {
         <div className="section-wid py-10">
           <AnimateIn direction="up">
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-              <p className="subpage-body text-[#555] max-w-2xl leading-relaxed">
+              <p className="subpage-body text-black max-w-2xl leading-relaxed">
                 Our range caters to diverse tastes, cooking traditions and market preferences across domestic and international markets.
               </p>
               <div className="flex gap-6 shrink-0">
@@ -626,7 +626,7 @@ export default function OurProductsPage() {
                 ].map((s, i) => (
                   <div key={s.label} className={`flex flex-col gap-1 text-center ${i > 0 ? "pl-6 border-l border-[#E0E8D8]" : ""}`}>
                     <span className="stat-num leading-none">{s.num}</span>
-                    <span className="text-[13px] font-semibold uppercase tracking-wide text-[#888]">{s.label}</span>
+                    <span className="text-[13px] font-semibold uppercase tracking-wide text-[#4A544A]">{s.label}</span>
                   </div>
                 ))}
               </div>
@@ -664,7 +664,7 @@ export default function OurProductsPage() {
                   Every Grain.<br />
                   <span className="text-green">Every Shipment.</span>
                 </h2>
-                <p className="leading-relaxed">
+                <p className="leading-relaxed text-black">
                   Every variety we supply goes through our rigorous 7-step processing pipeline — from paddy selection and cleaning to milling, polishing, sortex colour sorting, quality inspection and packing.
                 </p>
                 <div className="flex flex-col gap-3 mt-2">
@@ -682,7 +682,7 @@ export default function OurProductsPage() {
                           <path d="M5 12l4 4 8-8" stroke="#0C5402" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </div>
-                      <span className="font-medium">{item}</span>
+                      <span className="font-medium text-black">{item}</span>
                     </div>
                   ))}
                 </div>
@@ -736,7 +736,7 @@ export default function OurProductsPage() {
                   <span className="text-green">Under Your Brand?</span>
                 </h2>
 
-                <p className="text-[#555] leading-relaxed max-w-lg subpage-body">
+                <p className="text-black leading-relaxed max-w-lg subpage-body">
                   All seven varieties are available for private label packing. Tell us your variety, pack size and target market — we’ll handle the rest.
                 </p>
 
@@ -750,7 +750,7 @@ export default function OurProductsPage() {
                   ].map((pt) => (
                     <div key={pt} className="flex items-center gap-3">
                       <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: "#0C5402" }} />
-                      <span className="text-[#444]">{pt}</span>
+                      <span className="text-black">{pt}</span>
                     </div>
                   ))}
                 </div>
@@ -778,7 +778,7 @@ export default function OurProductsPage() {
                       <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" stroke="#0C5402" strokeWidth="2" strokeLinecap="round"/><path d="M16 3H8L6 7h12l-2-4z" stroke="#0C5402" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                     </div>
                     <h4 className="subpage-h4">Private Label Packing</h4>
-                    <p className="leading-relaxed text-[#666]">Your brand, our quality. We pack all seven varieties under your label with full export compliance.</p>
+                    <p className="subpage-card-description leading-relaxed text-[#555]">Your brand, our quality. We pack all seven varieties under your label with full export compliance.</p>
                     <Link href="/private-label" className="inline-flex items-center gap-1.5 text-[14px] font-bold mt-1 text-green">
                       Learn more <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
@@ -794,8 +794,8 @@ export default function OurProductsPage() {
                       <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z" stroke="#0C5402" strokeWidth="2"/><path d="M12 8v4l3 3" stroke="#0C5402" strokeWidth="2" strokeLinecap="round"/></svg>
                     </div>
                     <h4 className="subpage-h4">Request a Sample</h4>
-                    <p className="leading-relaxed text-[#666]">Evaluate quality before you commit. We ship samples of any variety to qualified buyers worldwide.</p>
-                    <Link href="/contact" className="inline-flex items-center gap-1.5 text-[14px] font-bold mt-1 text-[#888] hover:text-green transition-colors">
+                    <p className="subpage-card-description leading-relaxed text-[#555]">Evaluate quality before you commit. We ship samples of any variety to qualified buyers worldwide.</p>
+                    <Link href="/contact" className="inline-flex items-center gap-1.5 text-[14px] font-bold mt-1 text-[#0C5402] hover:text-green transition-colors">
                       Contact us <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>

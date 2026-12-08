@@ -152,7 +152,7 @@ function ProcessSteps() {
           </div>
           <div>
             <h4 className="subpage-h4 mb-1">Buhler Z+ Series Sortex</h4>
-            <p className="leading-relaxed text-[#555]">Advanced optical sorting that removes discoloured grains and impurities for uniform appearance and batch consistency.</p>
+            <p className="subpage-card-description leading-relaxed text-[#555]">Advanced optical sorting that removes discoloured grains and impurities for uniform appearance and batch consistency.</p>
           </div>
         </div>
       </div>
@@ -213,7 +213,7 @@ function ProcessSteps() {
                 <p
                   id={`infrastructure-process-${step.num}`}
                   aria-hidden={active !== i}
-                  className="leading-relaxed text-[#666] overflow-hidden transition-all duration-300"
+                  className="subpage-card-description leading-relaxed text-[#555] overflow-hidden transition-all duration-300"
                   style={{ maxHeight: active === i ? "360px" : "0px", opacity: active === i ? 1 : 0 }}
                 >
                   {step.desc}
@@ -409,13 +409,13 @@ export default function InfrastructurePage() {
                         {unit.badge}
                       </span>
                       <div className="flex xl:hidden flex-col gap-0.5 ml-auto">
-                        <span className="text-[11px] text-white/40 font-semibold uppercase tracking-widest">{unit.type}</span>
-                        <span className="text-[13px] text-white/50">{unit.location}</span>
+                        <span className="text-[11px] text-white/70 font-semibold uppercase tracking-widest">{unit.type}</span>
+                        <span className="text-[13px] text-white/80">{unit.location}</span>
                       </div>
                     </div>
                     <div className="hidden xl:flex flex-col gap-1 mt-5">
-                      <span className="text-[11px] text-white/40 font-semibold uppercase tracking-widest">{unit.type}</span>
-                      <span className="text-[14px] text-white/50">{unit.location}</span>
+                      <span className="text-[11px] text-white/70 font-semibold uppercase tracking-widest">{unit.type}</span>
+                      <span className="text-[14px] text-white/80">{unit.location}</span>
                     </div>
                   </div>
 
@@ -424,7 +424,7 @@ export default function InfrastructurePage() {
                     <div>
                       <h3 className="subpage-h3 !text-white leading-tight mb-3">{unit.name}</h3>
                       <div className="w-10 h-[3px] rounded-full mb-5" style={{ backgroundColor: "#CFEF54" }} />
-                      <p className="leading-relaxed" style={{ color: "rgba(255,255,255,0.82)" }}>{unit.desc}</p>
+                      <p className="subpage-card-description leading-relaxed" style={{ color: "rgba(255,255,255,0.85)" }}>{unit.desc}</p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {unit.features.map((f) => (
@@ -467,7 +467,7 @@ export default function InfrastructurePage() {
                 Eight Steps to<br />
                 <span className="text-green">Export-Ready Rice.</span>
               </h2>
-              <p className="leading-relaxed max-w-2xl text-[#555]">
+              <p className="leading-relaxed max-w-2xl text-black">
                 Our world-class infrastructure, careful handling and stringent quality control at every stage help us ensure quality, appearance and consistency of our rice varieties.
               </p>
             </div>
@@ -493,7 +493,7 @@ export default function InfrastructurePage() {
                   Meeting International<br />
                   <span style={{ color: "#CFEF54" }}>Standards.</span>
                 </h2>
-                <p className="leading-relaxed" style={{ color: "rgba(255,255,255,0.6)" }}>
+                <p className="leading-relaxed" style={{ color: "rgba(255,255,255,0.85)" }}>
                   BNK&apos;s infrastructure and processes are built to comply with international food safety and export regulations.
                 </p>
               </div>
@@ -520,7 +520,7 @@ export default function InfrastructurePage() {
                     </div>
                     <div className="flex-1 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-1">
                       <span className="subpage-h5-light font-semibold">{item.cert}</span>
-                      <span className="leading-relaxed" style={{ color: "rgba(255,255,255,0.75)" }}>{item.desc}</span>
+                      <span className="subpage-card-description leading-relaxed" style={{ color: "rgba(255,255,255,0.85)" }}>{item.desc}</span>
                     </div>
                   </div>
                 </AnimateIn>

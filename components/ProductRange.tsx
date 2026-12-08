@@ -113,7 +113,7 @@ export default function ProductRange() {
             <br />
             <span className="text-green">Indian rice.</span>
           </h2>
-          <p className="max-w-[420px] text-sm leading-6 text-[#222] sm:justify-self-end">
+        <p className="max-w-xl ms-0 lg:ms-auto">
             Versatile range crafted to meet diverse culinary needs and customer
             preferences.
           </p>
