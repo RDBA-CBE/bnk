@@ -260,7 +260,7 @@ export default function InfrastructurePage() {
 
             <h1 className="hero-title banner-title text-[#111] leading-tight">
               Built for Scale.{" "}
-              <span style={{ color: "#0F4D25" }}>Built for Supply.</span>
+              <span style={{ color: "#0F4D25" }}>Built for Supply</span>
             </h1>
 
             <p className="hero-desc text-[#111] leading-relaxed max-w-xl">
@@ -339,7 +339,7 @@ export default function InfrastructurePage() {
                 <h3 className="section-label">Our Infrastructure</h3>
                 <h2 className="section-ti">
                   Integrated Facilities.<br />
-                  <span className="text-green">Consistent Output.</span>
+                  <span className="text-green">Consistent Output</span>
                 </h2>
                 <p className="leading-relaxed">
                   With manufacturing units across Puducherry and Tamil Nadu, our infrastructure supports the journey from carefully selected paddy to finished rice.
@@ -383,7 +383,7 @@ export default function InfrastructurePage() {
               <p className="section-label-sec !text-[#CFEF54]">Processing Units</p>
               <h2 className="section-ti !text-white">
                 Integrated Facilities.<br />
-                <span style={{ color: "#CFEF54" }}>Consistent Output.</span>
+                <span style={{ color: "#CFEF54" }}>Consistent Output</span>
               </h2>
             </div>
           </AnimateIn>
@@ -465,7 +465,7 @@ export default function InfrastructurePage() {
               <h3 className="section-label">Our Process</h3>
               <h2 className="section-ti">
                 Eight Steps to<br />
-                <span className="text-green">Export-Ready Rice.</span>
+                <span className="text-green">Export-Ready Rice</span>
               </h2>
               <p className="leading-relaxed max-w-2xl text-black">
                 Our world-class infrastructure, careful handling and stringent quality control at every stage help us ensure quality, appearance and consistency of our rice varieties.
@@ -491,7 +491,7 @@ export default function InfrastructurePage() {
                 <p className="section-label-sec !text-[#CFEF54]">Certifications & Compliance</p>
                 <h2 className="section-ti !text-white">
                   Meeting International<br />
-                  <span style={{ color: "#CFEF54" }}>Standards.</span>
+                  <span style={{ color: "#CFEF54" }}>Standards</span>
                 </h2>
                 <p className="leading-relaxed" style={{ color: "rgba(255,255,255,0.85)" }}>
                   BNK&apos;s infrastructure and processes are built to comply with international food safety and export regulations.

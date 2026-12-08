@@ -70,7 +70,7 @@ export default function ContactPage() {
 
             <h1 className="hero-title banner-title text-[#111] leading-tight">
               Let&apos;s Start a{" "}
-              <span style={{ color: "#0F4D25" }}>Conversation.</span>
+              <span style={{ color: "#0F4D25" }}>Conversation</span>
             </h1>
 
             <p className="hero-desc text-[#111] leading-relaxed max-w-xl">

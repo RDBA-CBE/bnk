@@ -42,7 +42,7 @@ export default function GlobalReachPage() {
 
             <h1 className="hero-title banner-title text-[#111] leading-tight">
               From India to{" "}
-              <span style={{ color: "#0F4D25" }}>Global Tables.</span>
+              <span style={{ color: "#0F4D25" }}>Global Tables</span>
             </h1>
 
             <p className="hero-desc text-[#111] leading-relaxed max-w-xl">
@@ -107,7 +107,7 @@ export default function GlobalReachPage() {
                 <h3 className="section-label">Our Reach</h3>
                 <h2 className="section-ti">
                   Indian Rice.<br />
-                  <span className="text-green">Global Markets.</span>
+                  <span className="text-green">Global Markets</span>
                 </h2>
                 <p className="leading-relaxed">
                   From southern India to international markets, BNK Foods brings the diversity of Indian rice to customers across North America, Europe, the Gulf region and Asia.

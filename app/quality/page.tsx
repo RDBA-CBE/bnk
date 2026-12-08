@@ -279,7 +279,7 @@ export default function QualityPage() {
 
             <h1 className="hero-title banner-title text-[#111] leading-tight">
               Quality in{" "}
-              <span style={{ color: "#0F4D25" }}>Every Grain.</span>
+              <span style={{ color: "#0F4D25" }}>Every Grain</span>
             </h1>
 
             <p className="hero-desc text-[#111] leading-relaxed max-w-xl">
@@ -344,7 +344,7 @@ export default function QualityPage() {
                 <h3 className="section-label">Our Commitment</h3>
                 <h2 className="section-ti">
                   Built Into<br />
-                  <span className="text-green">Every Stage.</span>
+                  <span className="text-green">Every Stage</span>
                 </h2>
                 <p className="leading-relaxed">
                   At BNK Foods, quality is built into every stage of rice processing, from paddy selection to final packaging. Our quality control processes focus on grain quality, appearance, moisture and consistency to help ensure that every batch meets our product requirements.
@@ -376,7 +376,7 @@ export default function QualityPage() {
               <h3 className="section-label">Testing & Inspection</h3>
               <h2 className="section-ti">
                 How We Test<br />
-                <span className="text-green">Every Batch.</span>
+                <span className="text-green">Every Batch</span>
               </h2>
               <p className="leading-relaxed max-w-2xl text-black">
                 Select a testing category to explore what we check and why it matters for product quality and consistency.
@@ -397,7 +397,7 @@ export default function QualityPage() {
               <h3 className="section-label !text-[#CFEF54] !border-[#CFEF54]/20">Our Process</h3>
               <h2 className="section-ti !text-white">
                 From Paddy to<br />
-                <span style={{ color: "#CFEF54" }}>Final Pack.</span>
+                <span style={{ color: "#CFEF54" }}>Final Pack</span>
               </h2>
               <p className="leading-relaxed max-w-2xl" style={{ color: "rgba(255,255,255,0.85)" }}>
                 Step through each stage of our rice processing journey — from paddy procurement to final dispatch.

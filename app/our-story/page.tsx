@@ -258,7 +258,7 @@ export default function OurStoryPage() {
             {/* Headline */}
             <h1 className="hero-title banner-title text-[#111] leading-tight">
               Four Decades of Rice.{" "}
-              <span style={{ color: "#0F4D25" }}>One Global Journey.</span>
+              <span style={{ color: "#0F4D25" }}>One Global Journey</span>
             </h1>
 
             {/* Description */}
@@ -339,7 +339,7 @@ export default function OurStoryPage() {
                 <h3 className="section-label">About Us</h3>
                 <h2 className="section-ti">
                   Integrated. Export-Focused.<br />
-                  <span className="text-green">Globally Trusted.</span>
+                  <span className="text-green">Globally Trusted</span>
                 </h2>
                 <p className="subpage-body leading-relaxed">
                   BNK Group is a <strong className="text-green">100% Export Oriented Unit (EOU)</strong> specialising in non-Basmati rice. Combining decades of industry expertise with modern manufacturing technology, we serve diverse customer requirements across global markets.
@@ -405,7 +405,7 @@ export default function OurStoryPage() {
                 <h3 className="section-label">Our Story</h3>
                 <h2 className="section-ti">
                   From a Small Trade<br />
-                  <span className="text-green">to a Global Presence.</span>
+                  <span className="text-green">to a Global Presence</span>
                 </h2>
                 <p className="subpage-body leading-relaxed">
                   Our journey began in <strong className="text-green">1984</strong> as a small rice-trading business in Puducherry, driven by a simple ambition: to bring quality rice to more customers and build a business founded on trust.
@@ -432,7 +432,7 @@ export default function OurStoryPage() {
               <h3 className="section-label">Why Choose BNK Foods</h3>
               <h2 className="section-ti max-w-2xl">
                 From Grain to Global.<br />
-                <span className="text-green">Value at Every Step.</span>
+                <span className="text-green">Value at Every Step</span>
               </h2>
             </div>
           </AnimateIn>
@@ -491,7 +491,7 @@ export default function OurStoryPage() {
               <p className="section-label-sec !text-[#CFEF54]">Vision & Mission</p>
               <h2 className="section-ti !text-white">
                 Guided by Purpose.<br />
-                <span style={{ color: "#CFEF54" }}>Driven by Values.</span>
+                <span style={{ color: "#CFEF54" }}>Driven by Values</span>
               </h2>
             </div>
           </AnimateIn>
@@ -559,7 +559,7 @@ export default function OurStoryPage() {
               <p className="section-label-sec !text-[#CFEF54]">Our Values</p>
               <h2 className="section-ti !text-white">
                 What We<br />
-                <span style={{ color: "#CFEF54" }}>Stand For.</span>
+                <span style={{ color: "#CFEF54" }}>Stand For</span>
               </h2>
             </div>
           </AnimateIn>
@@ -604,7 +604,7 @@ export default function OurStoryPage() {
               </h3>
               <h2 className="section-ti max-w-2xl">
                 A Journey Built<br />
-                <span className="text-green">Milestone by Milestone.</span>
+                <span className="text-green">Milestone by Milestone</span>
               </h2>
             </div>
           </AnimateIn>

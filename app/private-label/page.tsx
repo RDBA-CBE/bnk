@@ -43,7 +43,7 @@ export default function PrivateLabelPage() {
 
             <h1 className="hero-title banner-title text-[#111] leading-tight">
               Your Brand.{" "}
-              <span style={{ color: "#0F4D25" }}>Our Expertise.</span>
+              <span style={{ color: "#0F4D25" }}>Our Expertise</span>
             </h1>
 
             <p className="hero-desc text-[#111] leading-relaxed max-w-xl">
@@ -108,7 +108,7 @@ export default function PrivateLabelPage() {
                 <h3 className="section-label">What We Offer</h3>
                 <h2 className="section-ti">
                   Built Around<br />
-                  <span className="text-green">Your Business.</span>
+                  <span className="text-green">Your Business</span>
                 </h2>
                 <p className="leading-relaxed">
                   At BNK Foods, we help businesses develop private-label rice products that reflect their brand identity and meet their target market&apos;s needs. From product selection and quality specifications to customized packaging, we work with you to create rice offerings that align with your business goals.
@@ -143,7 +143,7 @@ export default function PrivateLabelPage() {
                 <p className="section-label-sec !text-[#CFEF54]">Why Partner with BNK Foods?</p>
                 <h2 className="section-ti !text-white">
                   The Partner You<br />
-                  <span style={{ color: "#CFEF54" }}>Can Rely On.</span>
+                  <span style={{ color: "#CFEF54" }}>Can Rely On</span>
                 </h2>
                 <p className="leading-relaxed mt-2" style={{ color: "rgba(255,255,255,0.85)" }}>
                   Looking for a rice variety that fits your customer preferences, packaging needs and target market? Our team can help you explore suitable products and discuss your requirements.

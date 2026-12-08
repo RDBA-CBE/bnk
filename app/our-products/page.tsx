@@ -425,7 +425,7 @@ function PackagingSection() {
               <p className="section-label-sec !text-[#CFEF54]">Packaging</p>
               <h2 className="section-ti !text-white">
                 Packed for Every<br />
-                <span style={{ color: "#CFEF54" }}>Market Need.</span>
+                <span style={{ color: "#CFEF54" }}>Market Need</span>
               </h2>
             </div>
             <p className="subpage-body text-white/85 max-w-md leading-relaxed xl:text-right">
@@ -565,7 +565,7 @@ export default function OurProductsPage() {
             {/* Headline */}
             <h1 className="hero-title banner-title text-[#111] leading-tight">
               The Finest Grains for{" "}
-              <span style={{ color: "#0F4D25" }}>Authentic Taste.</span>
+              <span style={{ color: "#0F4D25" }}>Authentic Taste</span>
             </h1>
 
             {/* Description */}
@@ -643,7 +643,7 @@ export default function OurProductsPage() {
               <h3 className="section-label">Our Rice Range</h3>
               <h2 className="section-ti">
                 {marketProductCount} Varieties.<br />
-                <span className="text-green">One Trusted Source.</span>
+                <span className="text-green">One Trusted Source</span>
               </h2>
             </div>
           </AnimateIn>
@@ -662,7 +662,7 @@ export default function OurProductsPage() {
                 <h3 className="section-label">Quality You Can Count On</h3>
                 <h2 className="section-ti">
                   Every Grain.<br />
-                  <span className="text-green">Every Shipment.</span>
+                  <span className="text-green">Every Shipment</span>
                 </h2>
                 <p className="leading-relaxed text-black">
                   Every variety we supply goes through our rigorous 7-step processing pipeline — from paddy selection and cleaning to milling, polishing, sortex colour sorting, quality inspection and packing.
