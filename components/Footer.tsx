@@ -32,13 +32,13 @@ const company = [
 ];
 
 const business = [
-  { label: "Bulk Enquiries", href: "/business/bulk-enquiries" },
-  { label: "Private Label", href: "/business/private-label" },
-  { label: "Distributorship", href: "/business/distributorship" },
-  { label: "Export Process", href: "/business/export-process" },
-  { label: "Documentation", href: "/business/documentation" },
-  { label: "Logistics Support", href: "/business/logistics-support" },
-  { label: "Payment Terms", href: "/business/payment-terms" },
+  { label: "Bulk Enquiries", href: "/contact" },
+  { label: "Private Label", href: "/private-label" },
+  { label: "Distributorship", href: "#" },
+  { label: "Export Process", href: "#" },
+  { label: "Documentation", href: "#" },
+  { label: "Logistics Support", href: "#" },
+  { label: "Payment Terms", href: "#" },
 ];
 
 const InstagramIcon = () => (
