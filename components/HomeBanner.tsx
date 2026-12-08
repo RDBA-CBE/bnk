@@ -116,7 +116,7 @@ export default function HomeBanner() {
   const mobileSlideBackground = `/bkn/slider/${market}/mob/banner-${slideIndex + 1}.webp`;
 
   return (
-    <section className="relative w-full overflow-hidden bg-llgreen">
+    <section className="relative w-full bg-llgreen min-[769px]:h-[calc(100dvh-80px)] lg:h-[calc(100dvh-116px)]">
       {/* Original subtle warm texture overlay — unchanged */}
       <div
         aria-hidden="true"
@@ -124,7 +124,7 @@ export default function HomeBanner() {
       
       />
 
-      <picture className="pointer-events-none relative z-0 block aspect-[4/3] w-full min-[769px]:absolute min-[769px]:inset-0 min-[769px]:aspect-auto min-[769px]:h-full">
+      <picture className="pointer-events-none relative z-0 block aspect-[4/3] w-full overflow-hidden min-[769px]:absolute min-[769px]:inset-0 min-[769px]:aspect-auto min-[769px]:h-full">
         <source media="(max-width: 768px)" srcSet={mobileSlideBackground} />
         <Image
           src={slideBackground}
@@ -138,12 +138,12 @@ export default function HomeBanner() {
         />
       </picture>
 
-      <div className="section-wid relative z-10 flex flex-col xl:flex-row min-h-0 xl:min-h-[calc(100vh-64px)]">
+      <div className="section-wid relative z-10 flex flex-col xl:flex-row min-h-0 min-[769px]:h-full">
 
         {/* ══════════════════════════════════════
             LEFT — text + CTAs + bags  (original structure)
         ══════════════════════════════════════ */}
-        <div className="flex flex-col items-start md:items-center xl:items-start gap-3 sm:gap-5 w-full xl:w-1/2 pt-6 pb-8 sm:pt-12 sm:pb-16 xl:py-14 shrink-0 xl:self-center">
+        <div className="flex flex-col items-start md:items-center xl:items-start gap-3 sm:gap-5 w-full xl:w-1/2 pt-6 pb-8 sm:pt-12 sm:pb-16 min-[769px]:py-10 xl:py-14 shrink-0 xl:self-center">
 
           {/* Slide text — fades on change */}
           <div
