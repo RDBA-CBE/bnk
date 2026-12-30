@@ -93,15 +93,15 @@ export default function OurStory() {
               <img
                 src="/bkn/handRice-1.png"
                 alt="Hand holding a rice grain with scenic rice fields inside"
-                
+
                 className=" object-right-bottom pointer-events-none"
-                // sizes="(max-width: 1024px) 100vw, 54vw"
+              // sizes="(max-width: 1024px) 100vw, 54vw"
               />
             </div>
 
-            
 
-          
+
+
           </div>
         </div>
       </div>

@@ -45,12 +45,12 @@ const whyChoose = [
 ];
 
 const values = [
-  { icon: ShieldCheck,   title: "Consistent Quality",       desc: "Maintain consistent quality throughout the production process." },
-  { icon: TrendingUp,    title: "Continuous Improvement",    desc: "Learn from experience and continuously improve what we do." },
-  { icon: Lightbulb,     title: "Innovation & Collaboration",desc: "Encourage ideas, enterprise, collaboration and technological progress." },
-  { icon: HeartHandshake,title: "Responsibility",            desc: "Act responsibly and honour our commitments." },
-  { icon: Handshake,     title: "Lasting Relationships",     desc: "Build lasting relationships through quality, service and trust." },
-  { icon: Leaf,          title: "Responsible Growth",        desc: "Adopt responsible business practices as we grow across markets." },
+  { icon: ShieldCheck, title: "Consistent Quality", desc: "Maintain consistent quality throughout the production process." },
+  { icon: TrendingUp, title: "Continuous Improvement", desc: "Learn from experience and continuously improve what we do." },
+  { icon: Lightbulb, title: "Innovation & Collaboration", desc: "Encourage ideas, enterprise, collaboration and technological progress." },
+  { icon: HeartHandshake, title: "Responsibility", desc: "Act responsibly and honour our commitments." },
+  { icon: Handshake, title: "Lasting Relationships", desc: "Build lasting relationships through quality, service and trust." },
+  { icon: Leaf, title: "Responsible Growth", desc: "Adopt responsible business practices as we grow across markets." },
 ];
 
 const milestones = [
@@ -308,7 +308,7 @@ export default function OurStoryPage() {
               <img
                 src="/bkn/subpage/sub-banner03.webp"
                 alt="BNK rice processing facility"
-                className="w-full h-full object-cover"
+                className="w-full h-full"
               />
               {/* Dark gradient bottom */}
               <div className="absolute inset-0"
@@ -383,11 +383,10 @@ export default function OurStoryPage() {
               { num: "4", label: "Continents Served" },
             ].map((stat, i) => (
               <AnimateIn key={stat.label} direction="up" delay={i * 80}>
-                <div className={`flex flex-col gap-2 py-10 px-6 text-center ${
-                  i === 0 ? "border-r border-[#D0D3C0]" :
+                <div className={`flex flex-col gap-2 py-10 px-6 text-center ${i === 0 ? "border-r border-[#D0D3C0]" :
                   i === 1 ? "md:border-r border-[#D0D3C0]" :
-                  i === 2 ? "border-r border-[#D0D3C0]" : ""
-                }`}>
+                    i === 2 ? "border-r border-[#D0D3C0]" : ""
+                  }`}>
                   <span className="stat-num">{stat.num}</span>
                   <span className="stat-label">{stat.label}</span>
                 </div>
