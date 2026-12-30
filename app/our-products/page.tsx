@@ -367,10 +367,10 @@ function PackagingSection() {
           <AnimateIn direction="left">
             <div className="grid grid-cols-4 gap-4">
               {[
-                "/bkn/products/Packing/all/1.webp",
-                "/bkn/products/Packing/all/2.webp",
-                "/bkn/products/Packing/all/3.webp",
-                "/bkn/products/Packing/all/4.webp",
+                "/bkn/products/Packing/all/thanjavur-ponni-boiled-rice.webp",
+                "/bkn/products/Packing/all/sona-masoori-rice.webp",
+                "/bkn/products/Packing/all/jeerakasala-rice.webp",
+                "/bkn/products/Packing/all/palakkdan-matta-rice.webp",
               ].map((src, i) => (
                 <div key={i}
                   className="rounded-xl flex items-center justify-center aspect-square overflow-hidden"

@@ -77,7 +77,7 @@ export default function PrivateLabelPage() {
           <div className="relative xl:flex-1 w-full xl:w-auto">
             <div className="absolute -inset-3 rounded-2xl opacity-20 pointer-events-none" style={{ border: "1px solid #CFEF54" }} />
             <div className="relative rounded-2xl overflow-hidden" style={{ height: "clamp(260px,38vw,520px)" }}>
-              <img src="/bkn/products/Packing/all/1.webp" alt="BNK private label packaging" className="w-full h-full object-cover" />
+              <img src="/bkn/subpage/hero/product-hero-section1.webp" alt="BNK private label packaging" className="w-full h-full object-cover" />
               <div className="absolute inset-0"
                 style={{ background: "linear-gradient(to top, rgba(15,32,19,0.7) 0%, rgba(15,32,19,0.1) 50%, transparent 100%)" }} />
               <div className="absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
@@ -123,7 +123,7 @@ export default function PrivateLabelPage() {
             </AnimateIn>
             <AnimateIn direction="right">
               <div className="grid grid-cols-2 gap-4">
-                {["/bkn/subpage/p1.webp", "/bkn/subpage/p2.webp", "/bkn/subpage/p2.webp", "/bkn/subpage/p1.webp"].map((src, i) => (
+                {["/bkn/subpage/pack.webp", "/bkn/products/Packing/all/palakkdan-matta-rice.webp", "/bkn/products/Packing/all/sona-masoori-rice.webp", "/bkn/products/Packing/all/us-style-parboiled-rice.webp"].map((src, i) => (
                   <div key={i} className="bg-[#F8FFF7] rounded-xl p-4 flex items-center justify-center aspect-square border border-[#D0E8C0]">
                     <img src={src} alt={`BNK private label pack ${i + 1}`} className="w-full h-full object-contain" />
                   </div>
