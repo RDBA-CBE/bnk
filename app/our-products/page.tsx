@@ -9,152 +9,29 @@ import {
   filterProductsByMarket,
   useMarket,
 } from "@/components/MarketContext";
-
-const products = [
-  {
-    id: "thanjavur-ponni",
-    code: "01",
-    name: "Thanjavur Ponni Raw Rice",
-    category: "Raw Rice",
-    origin: "Tamil Nadu",
-    grain: "Medium Grain",
-    tag: "Everyday Staple",
-    tagColor: "#0C5402",
-    tagBg: "#CFEF54",
-    intro: "Experience the authentic taste of Tamil Nadu with BNK Foods Thanjavur Ponni Raw Rice. Carefully selected for its quality and natural taste, this rice is perfect for everyday meals. With its delightful texture and wholesome goodness, it brings the comforting taste of tradition to every plate.",
-    features: [
-      "Mild and pleasant flavour",
-      "Soft texture when cooked",
-      "Perfect for everyday meals",
-      "Ideal for traditional South Indian cuisine",
-    ],
-    image: "/bkn/products/Thanjavur-Ponni-Raw-Rice.webp",
-  },
-  {
-    id: "white-ponni-boiled",
-    code: "02",
-    name: "Thanjavur White Ponni Boiled Rice",
-    category: "Boiled Rice",
-    origin: "Tamil Nadu",
-    grain: "Medium Grain",
-    tag: "South Indian Classic",
-    tagColor: "#0C5402",
-    tagBg: "#CFEF54",
-    intro: "BNK Foods White Ponni Boiled Rice brings the goodness of tradition with its mild flavour and is a trusted choice for preparing authentic South Indian meals. Processed to preserve its wholesome qualities, this rice cooks into soft, delicious grains that complement a variety of everyday dishes.",
-    features: [
-      "Medium-grain rice variety",
-      "Soft & fluffy texture",
-      "Wholesome goodness",
-      "Versatile for everyday cooking",
-      "Perfect for lemon rice, tamarind rice, sambar & curd rice",
-    ],
-    image: "/bkn/products/Thanjavur-Ponni-Boiled-Rice.webp",
-  },
-  {
-    id: "sona-masoori",
-    code: "03",
-    name: "Sona Masoori Rice",
-    category: "Raw Rice",
-    origin: "Andhra Pradesh / Karnataka",
-    grain: "Medium Grain",
-    tag: "Light & Aromatic",
-    tagColor: "#0C5402",
-    tagBg: "#CFEF54",
-    intro: "Light, aromatic and delightfully versatile, BNK Foods Sona Masoori Rice is a wonderful choice for everyday cooking. Known for its delicate texture and pleasant taste, it pairs beautifully with a variety of dishes, making every family meal a satisfying experience.",
-    features: [
-      "Light & fluffy texture",
-      "Delicate aroma",
-      "Easy to pair with everyday dishes",
-      "Ideal for South Indian & multi-cuisine cooking",
-    ],
-    image: "/bkn/products/Sona-Masoori-Rice.webp",
-  },
-  {
-    id: "idly-dosa",
-    code: "04",
-    name: "Idly / Dosa Rice",
-    category: "Specialty Rice",
-    origin: "Tamil Nadu",
-    grain: "Short Grain",
-    tag: "Batter Specialist",
-    tagColor: "#fff",
-    tagBg: "#0C5402",
-    intro: "BNK Foods Idly / Dosa Rice is a kitchen essential for making traditional rice-based batters and is suitable for delicious South Indian breakfast preparations. Create soft, fluffy idlis and crispy dosas and enjoy the authentic taste of tradition in every bite.",
-    features: [
-      "Suitable for idly & dosa batter",
-      "Ideal for traditional South Indian breakfasts",
-      "Versatile for regional rice-based preparations",
-      "Hygienically processed and packed",
-    ],
-    image: "/bkn/products/Idly-Dosa-Rice.webp",
-  },
-  {
-    id: "jeerakasala",
-    code: "05",
-    name: "Jeerakasala Rice",
-    category: "Aromatic Rice",
-    origin: "Kerala",
-    grain: "Small Grain",
-    tag: "Premium Aromatic",
-    tagColor: "#0C5402",
-    tagBg: "#CFEF54",
-    intro: "BNK Foods Jeerakasala Rice, also known as Kaima rice, is a treasured rice variety known for its small, aromatic grains. Its characteristic fragrance and delightful taste make it an excellent choice for authentic, flavourful biryanis and special festive meals.",
-    features: [
-      "Distinctive natural aroma",
-      "Delicate, short-grain variety",
-      "Ideal for Malabar Biryani",
-      "Perfect for regional specialities & festive feasts",
-    ],
-    image: "/bkn/products/Jeerakasala-Rice.webp",
-  },
-  {
-    id: "palakkadan-matta",
-    code: "06",
-    name: "Palakkadan Matta Rice",
-    category: "Red Rice",
-    origin: "Kerala",
-    grain: "Medium Grain",
-    tag: "Traditional Red Rice",
-    tagColor: "#fff",
-    tagBg: "#7B3F00",
-    intro: "BNK Foods Palakkadan Matta Rice, also known as Rose Matta Rice, is recognised for its distinctive reddish-brown colour, bold grains and earthy flavor. This traditional rice variety adds character to every meal and pairs beautifully with a variety of curries, vegetables and traditional meals.",
-    features: [
-      "Characteristic reddish-brown colour",
-      "Hearty texture",
-      "Rich, earthy taste",
-      "Traditional favourite in Kerala cuisine",
-    ],
-    image: "/bkn/products/Palakkadan-Matta%20-Rice.webp",
-  },
-  {
-    id: "vadi-matta",
-    code: "07",
-    name: "Vadi Matta Rice",
-    category: "Parboiled Rice",
-    origin: "Kerala",
-    grain: "Medium Grain",
-    tag: "Hearty & Traditional",
-    tagColor: "#fff",
-    tagBg: "#0C5402",
-    intro: "BNK Foods Vadi Matta Rice, known for its traditional appeal and characteristic grain texture, is a great choice for hearty, satisfying meals. Well suited to regional meals, it complements hearty curries, vegetable preparations and a variety of traditional dishes.",
-    features: [
-      "Traditional Matta-style rice",
-      "Characteristic colour and grain profile",
-      "Suitable for regional cuisines",
-      "Complements curries and traditional meals",
-    ],
-    image: "/bkn/products/Vadi-Matta-Rice.webp",
-  },
-];
+import {
+  products,
+  productExtraDetails,
+  defaultPackSizes,
+  defaultPackaging,
+} from "@/lib/products";
 
 const slides = [
-  { id: "thanjavur-ponni",    name: "Thanjavur Ponni Raw Rice",          category: "Raw Rice",       img: "/bkn/subpage/b3.webp" },
-  { id: "white-ponni-boiled", name: "Thanjavur White Ponni Boiled Rice", category: "Boiled Rice",    img: "/bkn/subpage/b4.webp" },
-  { id: "sona-masoori",       name: "Sona Masoori Rice",                 category: "Raw Rice",       img: "/bkn/subpage/b5.webp" },
-  { id: "idly-dosa",          name: "Idly / Dosa Rice",                  category: "Specialty Rice", img: "/bkn/subpage/b6.webp" },
-  { id: "jeerakasala",        name: "Jeerakasala Rice",                  category: "Aromatic Rice",  img: "/bkn/subpage/b7.webp" },
-  { id: "palakkadan-matta",   name: "Palakkadan Matta Rice",             category: "Red Rice",       img: "/bkn/subpage/b8.webp" },
-  { id: "vadi-matta",         name: "Vadi Matta Rice",                   category: "Parboiled Rice", img: "/bkn/subpage/b3.webp" },
+  { id: "thanjavur-ponni", name: "Thanjavur Ponni Raw Rice", category: "Raw Rice", img: "/bkn/subpage/b3.webp" },
+  { id: "white-ponni-boiled", name: "Thanjavur White Ponni Boiled Rice", category: "Boiled Rice", img: "/bkn/subpage/b4.webp" },
+  { id: "sona-masoori", name: "Sona Masoori Rice", category: "Raw Rice", img: "/bkn/subpage/b5.webp" },
+  { id: "idly-dosa", name: "Idly / Dosa Rice", category: "Specialty Rice", img: "/bkn/subpage/b6.webp" },
+  { id: "jeerakasala", name: "Jeerakasala Rice", category: "Aromatic Rice", img: "/bkn/subpage/b7.webp" },
+  { id: "palakkadan-matta", name: "Palakkadan Matta Rice", category: "Red Rice", img: "/bkn/subpage/b8.webp" },
+  { id: "vadi-matta", name: "Vadi Matta Rice", category: "Parboiled Rice", img: "/bkn/subpage/b3.webp" },
+  { id: "long-grain-parboiled", name: "Long Grain Par Boiled Rice", category: "Parboiled Rice", img: "/bkn/subpage/b4.webp" },
+  { id: "indian-long-grain-basmati", name: "Indian Long Grain Basmati Rice", category: "Basmati Rice", img: "/bkn/subpage/b7.webp" },
+  { id: "sona-masoori-gulf", name: "Sona Masoori Rice (Gulf)", category: "Raw Rice", img: "/bkn/subpage/b5.webp" },
+  { id: "sona-masoori-parboiled-gulf", name: "Sona Masoori Par Boiled Rice (Gulf)", category: "Parboiled Rice", img: "/bkn/subpage/b4.webp" },
+  { id: "sona-masoori-raw", name: "Sona Masoori Raw Rice", category: "Raw Rice", img: "/bkn/subpage/b5.webp" },
+  { id: "us-style-parboiled", name: "US Style Parboiled Rice", category: "Parboiled Rice", img: "/bkn/subpage/b4.webp" },
+  { id: "long-grain-raw", name: "Long Grain Raw Rice", category: "Raw Rice", img: "/bkn/subpage/b3.webp" },
+  { id: "swarna-raw", name: "Swarna Raw Rice", category: "Raw Rice", img: "/bkn/subpage/b3.webp" },
 ];
 
 function HeroSlider() {
@@ -204,7 +81,7 @@ function HeroSlider() {
         <div className="absolute top-4 right-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
           style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
           <span className="w-1.5 h-1.5 rounded-full bg-[#0C5402] inline-block" />
-          Non-Basmati EOU
+          Non-Basmati Exporter
         </div>
 
         {/* Bottom: slide info + dots */}
@@ -250,132 +127,143 @@ function ProductExplorer() {
     () => filterProductsByMarket(market, products),
     [market],
   );
-  const [activeId, setActiveId] = useState(products[0].id);
-  const [animating, setAnimating] = useState(false);
-  const detailRef = useRef<HTMLDivElement>(null);
-  const selectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const current = marketProducts.find((p) => p.id === activeId) ?? marketProducts[0];
+  return (
+    <div className="flex flex-col gap-8">
+      {/* Product-Focused Horizontal Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {marketProducts.map((p) => (
+          <Link
+            key={p.id}
+            href={`/our-products/${p.id}`}
+            className="group bg-white rounded-2xl border border-[#E2EBD5] overflow-hidden hover:border-[#0C5402]/50 hover:shadow-lg transition-all duration-300 flex flex-col sm:flex-row"
+          >
+            <div className="sm:w-48 md:w-52 shrink-0 bg-[#F4F8EF] p-5 relative flex items-center justify-center border-b sm:border-b-0 sm:border-r border-[#E2EBD5]">
+              <span className="absolute top-3 left-3 text-[11px] font-bold text-[#0C5402] bg-white px-2.5 py-0.5 rounded-full border border-[#C8DFC0]">
+                BNK-{p.code}
+              </span>
+              <Image
+                src={p.image}
+                alt={p.name}
+                width={180}
+                height={180}
+                className="object-contain h-40 w-auto group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
 
-  useEffect(() => {
-    return () => {
-      if (selectTimeoutRef.current) clearTimeout(selectTimeoutRef.current);
-    };
-  }, [marketProducts]);
+            <div className="p-6 flex flex-col flex-1">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span
+                  className="px-2.5 py-0.5 rounded-full text-[11px] font-bold"
+                  style={{ backgroundColor: p.tagBg, color: p.tagColor }}
+                >
+                  {p.tag}
+                </span>
+                <span className="text-[11px] font-semibold text-[#0C5402] uppercase tracking-wider">
+                  {p.category}
+                </span>
+              </div>
 
-  const select = (id: string) => {
-    if (id === current.id) return;
-    if (selectTimeoutRef.current) clearTimeout(selectTimeoutRef.current);
-    setAnimating(true);
-    selectTimeoutRef.current = setTimeout(() => {
-      setActiveId(id);
-      setAnimating(false);
-    }, 220);
+              <h3 className="subpage-h4 text-[#111] group-hover:text-[#0C5402] transition-colors mb-1">
+                {p.name}
+              </h3>
+              <p className="text-xs text-[#666] mb-3">
+                {p.origin} • {p.grain}
+              </p>
+              <p className="subpage-card-description text-[#444] line-clamp-2 mb-4">
+                {p.intro}
+              </p>
+
+              <div className="mt-auto pt-3 border-t border-[#F0F4EA] flex items-center justify-between text-sm font-semibold text-[#0C5402]">
+                <span>View Product Details</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ProductInfoPills({ productId }: { productId: string }) {
+  const [activeTab, setActiveTab] = useState<string | null>(null);
+  const details = productExtraDetails[productId] ?? {
+    packSizes: defaultPackSizes,
+    packaging: defaultPackaging,
   };
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-[320px_1fr] gap-0 rounded-2xl overflow-hidden border border-[#E0E8D8] shadow-sm">
-
-      {/* ── LEFT: product list ── */}
-      <div className="bg-[#0C5402] flex flex-col">
-        <div className="px-6 py-5 border-b border-white/10">
-          <p className="text-[12px] font-bold uppercase tracking-widest text-white/50">Select Variety</p>
-        </div>
-        {marketProducts.map((p) => (
-          <button
-            key={p.id}
-            onClick={() => select(p.id)}
-            className={`group flex items-center gap-4 px-6 py-4 text-left transition-all duration-200 border-b border-white/[0.07] last:border-0 ${
-              current.id === p.id
-                ? "bg-[#CFEF54]"
-                : "hover:bg-white/10"
-            }`}
-          >
-            <span className={`text-[12px] font-bold tabular-nums shrink-0 ${current.id === p.id ? "text-[#0C5402]" : "text-white/30"}`}>
-              {p.code}
-            </span>
-            <span className={`text-[16px] font-medium leading-snug ${current.id === p.id ? "text-[#0C5402] font-semibold" : "text-white/80 group-hover:text-white"}`}>
-              {p.name}
-            </span>
-            {current.id === p.id && (
-              <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-[#0C5402]" />
-            )}
-          </button>
-        ))}
+    <div className="pt-4 border-t border-[#F0F0E8] mt-auto">
+      <div className="flex flex-wrap gap-3">
+        {["Available Pack Sizes", "Nutritional Information", "Packaging"].map((info) => {
+          const isOpen = activeTab === info;
+          return (
+            <button
+              key={info}
+              type="button"
+              onClick={() => setActiveTab(isOpen ? null : info)}
+              className={`flex items-center gap-1.5 text-[14px] font-semibold border rounded-full px-4 py-2 transition-colors ${isOpen
+                ? "bg-[#0C5402] text-white border-[#0C5402]"
+                : "text-[#0C5402] border-[#C8DFC0] hover:bg-[#F0F7E8]"
+                }`}
+            >
+              {info}
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          );
+        })}
       </div>
 
-      {/* ── RIGHT: product detail ── */}
-      <div
-        ref={detailRef}
-        className={`bg-white flex flex-col xl:flex-row transition-opacity duration-220 ${animating ? "opacity-0" : "opacity-100"}`}
-        style={{ transition: "opacity 0.22s ease" }}
-      >
-        {/* Image */}
-        <div className="relative xl:w-[45%] aspect-[4/3] xl:aspect-auto max-h-[320px] xl:max-h-none bg-[#FAF7EA] shrink-0 overflow-hidden">
-          <Image
-            key={current.id}
-            src={current.image}
-            alt={current.name}
-            fill
-            className="object-contain p-10"
-            sizes="(max-width: 1280px) 100vw, 40vw"
-            priority
-          />
-          {/* Counter badge */}
-          <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1.5 flex items-center gap-2">
-            <span className="text-[14px] font-bold text-[#0C5402]">{current.code}</span>
-            <span className="text-[#ccc]">/</span>
-            <span className="text-[14px] text-[#666]">
-              {String(marketProducts.length).padStart(2, "0")}
-            </span>
-          </div>
-          {/* Category tag */}
-          <div
-            className="absolute bottom-4 left-4 px-3 py-1 rounded-full text-[13px] font-semibold"
-            style={{ backgroundColor: current.tagBg, color: current.tagColor }}
-          >
-            {current.tag}
-          </div>
-        </div>
-
-        {/* Info */}
-        <div className="flex flex-col gap-6 p-8 xl:p-10 flex-1">
-          {/* Meta */}
-          <div className="flex flex-wrap gap-3">
-            <span className="text-[14px] bg-[#F0F7E8] text-[#0C5402] font-semibold px-3 py-1 rounded-full">{current.category}</span>
-            <span className="text-[14px] bg-[#F5F5F0] text-[#555] font-medium px-3 py-1 rounded-full">Origin: {current.origin}</span>
-            <span className="text-[14px] bg-[#F5F5F0] text-[#555] font-medium px-3 py-1 rounded-full">{current.grain}</span>
-          </div>
-
-          <h2 className="section-ti !text-[#0C5402] leading-tight">{current.name}</h2>
-
-          <p className="subpage-card-description subpage-body leading-relaxed text-black">{current.intro}</p>
-
-          {/* Features */}
-          <div className="flex flex-col gap-2.5">
-            {current.features.map((f) => (
-              <div key={f} className="flex items-start gap-3">
-                <div className="mt-1.5 w-4 h-4 rounded-full bg-[#CFEF54] flex items-center justify-center shrink-0">
-                  <svg viewBox="0 0 24 24" fill="none" className="w-2.5 h-2.5">
-                    <path d="M5 12l4 4 8-8" stroke="#0C5402" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-                <span className="subpage-card-description leading-relaxed text-black">{f}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Product info pills */}
-          <div className="flex flex-wrap gap-3 pt-4 border-t border-[#F0F0E8] mt-auto">
-            {["Available Pack Sizes", "Nutritional Information", "Packaging"].map((info) => (
-              <button key={info} className="flex items-center gap-1.5 text-[14px] font-semibold text-[#0C5402] border border-[#C8DFC0] rounded-full px-4 py-2 hover:bg-[#F0F7E8] transition-colors">
-                {info}
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
+      {activeTab === "Available Pack Sizes" && (
+        <div className="mt-4 p-4 rounded-xl bg-[#F7FAF4] border border-[#E2EED8]">
+          <p className="text-[13px] font-semibold text-[#0C5402] mb-2">Available Pack Sizes</p>
+          <div className="flex flex-wrap gap-2">
+            {details.packSizes.map((size) => (
+              <span key={size} className="px-3 py-1 rounded-full bg-white border border-[#C8DFC0] text-[13px] font-medium text-[#111]">
+                {size}
+              </span>
             ))}
           </div>
         </div>
-      </div>
+      )}
+
+      {activeTab === "Packaging" && (
+        <div className="mt-4 p-4 rounded-xl bg-[#F7FAF4] border border-[#E2EED8]">
+          <p className="text-[13px] font-semibold text-[#0C5402] mb-1">Packaging</p>
+          <p className="text-[14px] text-[#333]">{details.packaging}</p>
+        </div>
+      )}
+
+      {activeTab === "Nutritional Information" && (
+        <div className="mt-4 p-4 rounded-xl bg-[#F7FAF4] border border-[#E2EED8]">
+          <p className="text-[13px] font-semibold text-[#0C5402] mb-2">Nutritional Information</p>
+          {details.nutrition ? (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-[13px]">
+                <thead>
+                  <tr className="border-b border-[#D8E8CC] text-[#0C5402]">
+                    <th className="py-1.5 pr-4 font-semibold">Nutrient</th>
+                    <th className="py-1.5 pr-4 font-semibold">Value</th>
+                    <th className="py-1.5 font-semibold">%</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {details.nutrition.map((row) => (
+                    <tr key={row.nutrient} className="border-b border-[#ECF3E6] last:border-0">
+                      <td className="py-1.5 pr-4 text-[#222]">{row.nutrient}</td>
+                      <td className="py-1.5 pr-4 text-[#222]">{row.value}</td>
+                      <td className="py-1.5 text-[#555]">{row.percent}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p className="text-[14px] text-[#555]">Nutritional information for this variety will be updated soon.</p>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -402,12 +290,12 @@ function PackagingSection() {
   }, []);
 
   const packs = [
-    { size: "1 kg",   type: "Consumer Retail",    fill: 10 },
-    { size: "5 kg",   type: "Retail / Wholesale", fill: 25 },
-    { size: "10 kg",  type: "Wholesale",          fill: 45 },
-    { size: "25 kg",  type: "Bulk Export",        fill: 65 },
-    { size: "50 kg",  type: "Bulk Export",        fill: 85 },
-    { size: "Custom", type: "Private Label",      fill: 100 },
+    { size: "2 kg", type: "Consumer Retail", fill: 18 },
+    { size: "5 kg", type: "Retail / Family", fill: 30 },
+    { size: "10 kg", type: "Retail / Wholesale", fill: 45 },
+    { size: "18 kg", type: "Wholesale", fill: 65 },
+    { size: "20 kg", type: "Bulk Export", fill: 80 },
+    { size: "26 kg", type: "Bulk Export", fill: 100 },
   ];
 
   return (
@@ -478,7 +366,12 @@ function PackagingSection() {
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_380px] gap-8">
           <AnimateIn direction="left">
             <div className="grid grid-cols-4 gap-4">
-              {["/bkn/subpage/p1.webp", "/bkn/subpage/p2.webp", "/bkn/subpage/p1.webp", "/bkn/subpage/p2.webp"].map((src, i) => (
+              {[
+                "/bkn/products/Packing/all/1.webp",
+                "/bkn/products/Packing/all/2.webp",
+                "/bkn/products/Packing/all/3.webp",
+                "/bkn/products/Packing/all/4.webp",
+              ].map((src, i) => (
                 <div key={i}
                   className="rounded-xl flex items-center justify-center aspect-square overflow-hidden"
                   style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}
@@ -489,7 +382,7 @@ function PackagingSection() {
             </div>
           </AnimateIn>
 
-            <AnimateIn direction="right">
+          <AnimateIn direction="right">
             <div className="rounded-2xl p-6 flex flex-col gap-4 h-full"
               style={{ background: "rgba(207,239,84,0.08)", border: "1px solid rgba(207,239,84,0.2)" }}
             >
@@ -576,8 +469,8 @@ export default function OurProductsPage() {
             {/* Stats row */}
             <div className="hero-stat flex flex-wrap gap-6 sm:gap-10 mt-2 pt-6 border-t border-white/10">
               {[
-                { num: String(marketProductCount), label: "Rice Varieties" },
-                { num: "100%", label: "Non-Basmati EOU" },
+                { num: "10+", label: "Rice Varieties" },
+                { num: "100%", label: "Export Quality" },
                 { num: "4", label: "Continents Served" },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col gap-1">
@@ -592,9 +485,15 @@ export default function OurProductsPage() {
               <Link href="#rice-range" className="btn-primary inline-flex items-center gap-2">
                 Explore Varieties <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors font-semibold">
-                Request a Sample <ArrowRight className="w-4 h-4" />
-              </Link>
+              <a
+                href="/bkn/download/bnk-brochure.pdf"
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-red-outline inline-flex items-center justify-center gap-2 !border-[#C5C4C4] !bg-white !px-6 !py-2.5 !text-[16px] sm:!text-[18px] xl:!text-[20px] !text-[#111] transition-colors hover:!bg-[#F7F7F7]"
+              >
+                Download Brochure
+              </a>
             </div>
           </div>
 
@@ -620,9 +519,9 @@ export default function OurProductsPage() {
               </p>
               <div className="flex gap-6 shrink-0">
                 {[
-                  { num: String(marketProductCount), label: "Rice Varieties" },
+                  { num: "10+", label: "Rice Varieties" },
                   { num: String(marketCategoryCount), label: "Categories" },
-                  { num: "100%", label: "Non-Basmati EOU" },
+                  { num: "100%", label: "Export Quality" },
                 ].map((s, i) => (
                   <div key={s.label} className={`flex flex-col gap-1 text-center ${i > 0 ? "pl-6 border-l border-[#E0E8D8]" : ""}`}>
                     <span className="stat-num leading-none">{s.num}</span>
@@ -642,7 +541,7 @@ export default function OurProductsPage() {
             <div className="flex flex-col gap-3 mb-10">
               <h3 className="section-label">Our Rice Range</h3>
               <h2 className="section-ti">
-                {marketProductCount} Varieties.<br />
+                10+ Varieties.<br />
                 <span className="text-green">One Trusted Source</span>
               </h2>
             </div>
@@ -654,49 +553,88 @@ export default function OurProductsPage() {
       </section>
 
       {/* ── Quality assurance strip ── */}
-      <section className="w-full bg-white section-pad">
-        <div className="section-wid">
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 xl:gap-12 items-center">
-            <AnimateIn direction="left">
-              <div className="flex flex-col gap-6">
-                <h3 className="section-label">Quality You Can Count On</h3>
-                <h2 className="section-ti">
-                  Every Grain.<br />
-                  <span className="text-green">Every Shipment</span>
+      <section className="py-16 md:py-24 bg-[#FAFBF7] border-y border-[#E2EBD5]">
+        <div className="section-wrap px-[5%]">
+          <AnimateIn direction="up">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="section-label-sec">ACCREDITATION &amp; CERTIFICATIONS</p>
+                <h2 className="section-ti !text-[#0F2013]">
+                  Certified for <span className="text-green">Global Standards</span>
                 </h2>
-                <p className="leading-relaxed text-black">
-                  Every variety we supply goes through our rigorous 7-step processing pipeline — from paddy selection and cleaning to milling, polishing, sortex colour sorting, quality inspection and packing.
-                </p>
-                <div className="flex flex-col gap-3 mt-2">
-                  {[
-                    "USFDA Registered Exporter",
-                    "100% EOU in Non-Basmati Rice",
-                    "Strict Quality Control at Every Stage",
-                    "Hygienic Processing & Export-Ready Packing",
-                    "Flexible Packaging: 1kg to 50kg bags",
-                    "Private Label & Custom Branding Available",
-                  ].map((item) => (
-                    <div key={item} className="flex items-center gap-3">
-                      <div className="w-5 h-5 rounded-full bg-[#CFEF54] flex items-center justify-center shrink-0">
-                        <svg viewBox="0 0 24 24" fill="none" className="w-3 h-3">
-                          <path d="M5 12l4 4 8-8" stroke="#0C5402" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </div>
-                      <span className="font-medium text-black">{item}</span>
-                    </div>
-                  ))}
+              </div>
+              <p className="subpage-body text-[#444] max-w-xl leading-relaxed">
+                Our operations and exports are backed by recognized Indian and international food safety, agricultural, and trade certifications.
+              </p>
+            </div>
+          </AnimateIn>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                title: "FSSAI License",
+                subtitle: "Food Safety & Standards Authority of India",
+                validity: "Valid 2026 – 2027",
+                img: "/bkn/certificate/FSSAI_Licence_First_Page.png",
+                href: "/bkn/certificate/FSSAI%20LICENCE%20VAF%2026-27.pdf",
+              },
+              {
+                title: "APEDA Certificate",
+                subtitle: "Agricultural & Processed Food Products Export",
+                validity: "Valid 2026 – 2031",
+                img: "/bkn/certificate/APEDA_First_Page.png",
+                href: "/bkn/certificate/VAF%20APEDA%20CERTIFICATE%20%202026-31.pdf",
+              },
+              {
+                title: "Spices Board Certificate",
+                subtitle: "Spices Board of India Registration",
+                validity: "Certified Exporter",
+                img: "/bkn/certificate/Spices_Board_First_Page.png",
+                href: "/bkn/certificate/VAF%20-%20Spices%20Board%20Certificate.pdf",
+              },
+              {
+                title: "Status Holder Certificate",
+                subtitle: "Ministry of Commerce & Industry",
+                validity: "Official Recognition",
+                img: "/bkn/certificate/Status_Holder_First_Page.png",
+                href: "/bkn/certificate/VILLAGE%20AGRO%20Status%20Holder%20Certificate%20Letter.pdf",
+              },
+            ].map((cert) => (
+              <a
+                key={cert.title}
+                href={cert.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group bg-white rounded-2xl border border-[#E2EBD5] overflow-hidden flex flex-col justify-between hover:border-[#0C5402]/50 hover:shadow-lg transition-all duration-300"
+              >
+                <div>
+                  <div className="relative h-52 w-full bg-[#F4F8EF] border-b border-[#E2EBD5] overflow-hidden">
+                    <Image
+                      src={cert.img}
+                      alt={cert.title}
+                      width={400}
+                      height={520}
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/95 text-[#0C5402] border border-[#C8DFC0] shadow-sm">
+                      {cert.validity}
+                    </span>
+                  </div>
+                  <div className="p-5 pb-0">
+                    <h3 className="subpage-h4 text-[#111] group-hover:text-[#0C5402] transition-colors mb-1.5">
+                      {cert.title}
+                    </h3>
+                    <p className="subpage-card-description text-[#555] leading-relaxed mb-4">
+                      {cert.subtitle}
+                    </p>
+                  </div>
                 </div>
-                <Link href="/contact" className="btn-primary mt-2">
-                  Request a Sample
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </AnimateIn>
-            <AnimateIn direction="right">
-              <div className="relative rounded-xl overflow-hidden">
-                <img src="/bkn/subpage/qty.webp" alt="BNK rice quality inspection" className="w-full h-full object-cover rounded-xl" />
-              </div>
-            </AnimateIn>
+                <div className="px-5 py-4 border-t border-[#F0F4EA] flex items-center justify-between text-sm font-semibold text-[#0C5402]">
+                  <span>View Certificate</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </section>
@@ -737,14 +675,14 @@ export default function OurProductsPage() {
                 </h2>
 
                 <p className="text-black leading-relaxed max-w-lg subpage-body">
-                  All seven varieties are available for private label packing. Tell us your variety, pack size and target market — we’ll handle the rest.
+                  All fifteen varieties are available for private label packing. Tell us your variety, pack size and target market — we’ll handle the rest.
                 </p>
 
                 {/* Trust points */}
                 <div className="flex flex-col gap-3">
                   {[
                     "Custom branding & label design support",
-                    "Pack sizes from 1 kg to 50 kg",
+                    "Custom pack sizes for retail & bulk",
                     "Export-ready documentation & compliance",
                     "Flexible MOQ for new market entry",
                   ].map((pt) => (
@@ -775,10 +713,10 @@ export default function OurProductsPage() {
                   style={{ border: "1px solid #E4EDE0", boxShadow: "0 4px 24px rgba(15,32,19,0.07)" }}>
                   <div className="p-7 flex flex-col gap-3">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: "#CFEF54" }}>
-                      <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" stroke="#0C5402" strokeWidth="2" strokeLinecap="round"/><path d="M16 3H8L6 7h12l-2-4z" stroke="#0C5402" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" stroke="#0C5402" strokeWidth="2" strokeLinecap="round" /><path d="M16 3H8L6 7h12l-2-4z" stroke="#0C5402" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     </div>
                     <h4 className="subpage-h4">Private Label Packing</h4>
-                    <p className="subpage-card-description leading-relaxed text-[#555]">Your brand, our quality. We pack all seven varieties under your label with full export compliance.</p>
+                    <p className="subpage-card-description leading-relaxed text-[#555]">Your brand, our quality. We pack all fifteen varieties under your label with full export compliance.</p>
                     <Link href="/private-label" className="inline-flex items-center gap-1.5 text-[14px] font-bold mt-1 text-green">
                       Learn more <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
@@ -791,7 +729,7 @@ export default function OurProductsPage() {
                   style={{ border: "1px solid #E4EDE0", boxShadow: "0 4px 24px rgba(15,32,19,0.07)" }}>
                   <div className="p-7 flex flex-col gap-3">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: "#F0F7E8", border: "1px solid #C8DFC0" }}>
-                      <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z" stroke="#0C5402" strokeWidth="2"/><path d="M12 8v4l3 3" stroke="#0C5402" strokeWidth="2" strokeLinecap="round"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z" stroke="#0C5402" strokeWidth="2" /><path d="M12 8v4l3 3" stroke="#0C5402" strokeWidth="2" strokeLinecap="round" /></svg>
                     </div>
                     <h4 className="subpage-h4">Request a Sample</h4>
                     <p className="subpage-card-description leading-relaxed text-[#555]">Evaluate quality before you commit. We ship samples of any variety to qualified buyers worldwide.</p>

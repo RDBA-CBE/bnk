@@ -52,7 +52,7 @@ export default function PrivateLabelPage() {
 
             <div className="hero-stat flex flex-wrap gap-6 sm:gap-10 mt-2 pt-6 border-t border-white/10">
               {[
-                { num: "7", label: "Rice Varieties" },
+                { num: "10+", label: "Rice Varieties" },
                 { num: "100%", label: "Export Oriented" },
                 { num: "42+", label: "Years of Expertise" },
               ].map((s) => (
@@ -67,8 +67,8 @@ export default function PrivateLabelPage() {
               <Link href="/contact" className="btn-primary inline-flex items-center gap-2">
                 Get a Quote <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors font-semibold">
-                Talk to our team <ArrowRight className="w-4 h-4" />
+              <Link href="/contact" className="btn-red-outline inline-flex items-center justify-center gap-2 !border-[#C5C4C4] !bg-white !px-6 !py-2.5 !text-[16px] sm:!text-[18px] xl:!text-[20px] !text-[#111] transition-colors hover:!bg-[#F7F7F7]">
+                Talk to our team
               </Link>
             </div>
           </div>
@@ -77,7 +77,7 @@ export default function PrivateLabelPage() {
           <div className="relative xl:flex-1 w-full xl:w-auto">
             <div className="absolute -inset-3 rounded-2xl opacity-20 pointer-events-none" style={{ border: "1px solid #CFEF54" }} />
             <div className="relative rounded-2xl overflow-hidden" style={{ height: "clamp(260px,38vw,520px)" }}>
-              <img src="/bkn/subpage/p2.webp" alt="BNK private label packaging" className="w-full h-full object-cover" />
+              <img src="/bkn/products/Packing/all/1.webp" alt="BNK private label packaging" className="w-full h-full object-cover" />
               <div className="absolute inset-0"
                 style={{ background: "linear-gradient(to top, rgba(15,32,19,0.7) 0%, rgba(15,32,19,0.1) 50%, transparent 100%)" }} />
               <div className="absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"

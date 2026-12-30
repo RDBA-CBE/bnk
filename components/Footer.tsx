@@ -1,6 +1,10 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { MapPin, Mail, MessageCircle } from "lucide-react";
+import { filterProductsByMarket, useMarket, type MarketId } from "@/components/MarketContext";
+import { products as allProducts } from "@/lib/products";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -13,15 +17,10 @@ const quickLinks = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-const products = [
-  { label: "Thanjavur Ponni Raw Rice", href: "/our-products" },
-  { label: "Thanjavur White Ponni Boiled Rice", href: "/our-products" },
-  { label: "Sona Masoori Rice", href: "/our-products" },
-  { label: "Idly / Dosa Rice", href: "/our-products" },
-  { label: "Jeerakasala Rice", href: "/our-products" },
-  { label: "Palakkadan Matta Rice", href: "/our-products" },
-  { label: "Vadi Matta Rice", href: "/our-products" },
-];
+const products = allProducts.slice(0, 7).map((p) => ({
+  label: p.name,
+  href: `/our-products/${p.id}`,
+}));
 
 const InstagramIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
@@ -53,7 +52,35 @@ const LinkList = ({ items, border }: { items: { label: string; href: string }[],
   </ul>
 );
 
+const LinkedinIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+  </svg>
+);
+
+const indiaSocialLinks = [
+  { href: "https://instagram.com/bnkfoods", label: "Instagram", Icon: InstagramIcon },
+  { href: "https://www.youtube.com/@BNKfood", label: "YouTube", Icon: YoutubeIcon },
+  { href: "https://www.facebook.com/BNKfood/", label: "Facebook", Icon: FacebookIcon },
+];
+
+const socialLinksByMarket: Record<MarketId, { href: string; label: string; Icon: () => React.JSX.Element }[]> = {
+  india: indiaSocialLinks,
+  asia: indiaSocialLinks,
+  gcc: [
+    { href: "https://instagram.com/bnk.gcc", label: "Instagram", Icon: InstagramIcon },
+    { href: "https://www.youtube.com/@BNKGCC", label: "YouTube", Icon: YoutubeIcon },
+    { href: "https://www.facebook.com/bnk.gcc", label: "Facebook", Icon: FacebookIcon },
+    { href: "https://www.linkedin.com/company/bnk.gcc", label: "LinkedIn", Icon: LinkedinIcon },
+  ],
+};
+
 export default function Footer() {
+  const { market } = useMarket();
+  const marketProducts = filterProductsByMarket(market, allProducts).slice(0, 7).map((p) => ({
+    label: p.name,
+    href: `/our-products/${p.id}`,
+  }));
   return (
     <footer
       className="site-footer relative overflow-hidden text-white"
@@ -100,22 +127,24 @@ export default function Footer() {
           {/* Our Products */}
           <div className="site-footer__column flex flex-col justify-start">
             <h3 className="text-white font-semibold text-[20px] !mb-5">Our Products</h3>
-            <LinkList items={products} border="xl:border-r xl:border-[#50724D]" />
+            <LinkList items={marketProducts} border="xl:border-r xl:border-[#50724D]" />
           </div>
 
           {/* Contact Us */}
           <div className="site-footer__contact col-span-2 md:col-span-1 xl:col-span-1">
             <h3 className="text-white font-semibold text-[20px] !mb-5">Contact Us</h3>
             <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-white mt-0.5 shrink-0" />
-                <span className="text-[16px] text-white leading-relaxed">
-                  BNK Foods<br />
-                  No. 40, Amravati Vinayagar Koil Street,<br />
-                  Kamaraj Street, Villupuram,<br />
-                  Tamil Nadu – 605602, India
-                </span>
-              </li>
+              {false && (
+                <li className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-white mt-0.5 shrink-0" />
+                  <span className="text-[16px] text-white leading-relaxed">
+                    BNK Foods<br />
+                    No. 40, Amravati Vinayagar Koil Street,<br />
+                    Kamaraj Street, Villupuram,<br />
+                    Tamil Nadu – 605602, India
+                  </span>
+                </li>
+              )}
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-white shrink-0" />
                 <a href="mailto:exports@bnkgroups.com" className="text-[16px] text-white hover:text-white/80 transition-colors">
@@ -130,9 +159,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3 pt-1">
                 {[
-                  { href: "https://instagram.com", label: "Instagram", Icon: InstagramIcon },
-                  { href: "https://youtube.com", label: "YouTube", Icon: YoutubeIcon },
-                  { href: "https://facebook.com", label: "Facebook", Icon: FacebookIcon },
+                  ...(socialLinksByMarket[market] ?? socialLinksByMarket.india),
                 ].map(({ href, label, Icon }) => (
                   <a
                     key={label}

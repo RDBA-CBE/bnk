@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const checkItems = [
   "Strict Quality Control",
-  "100% EOU in Non-Basmati Rice",
+  "Non-Basmati Rice Exporter",
   "USFDA Registered Exporter",
   "Hygienic Processing & Packing",
 ];

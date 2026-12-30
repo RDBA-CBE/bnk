@@ -66,8 +66,8 @@ export default function GlobalReachPage() {
               <Link href="/contact" className="btn-primary inline-flex items-center gap-2">
                 Partner with BNK Foods <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors font-semibold">
-                Make a business enquiry <ArrowRight className="w-4 h-4" />
+              <Link href="/contact" className="btn-red-outline inline-flex items-center justify-center gap-2 !border-[#C5C4C4] !bg-white !px-6 !py-2.5 !text-[16px] sm:!text-[18px] xl:!text-[20px] !text-[#111] transition-colors hover:!bg-[#F7F7F7]">
+                Make a business enquiry
               </Link>
             </div>
           </div>
@@ -82,7 +82,7 @@ export default function GlobalReachPage() {
               <div className="absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
                 style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0C5402] inline-block" />
-                100% EOU
+                Export Ready
               </div>
               <div className="absolute bottom-4 left-4">
                 <p className="subpage-caption text-white/80 font-medium">Puducherry, India</p>

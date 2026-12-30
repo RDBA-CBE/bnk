@@ -60,7 +60,7 @@ const milestones = [
   { year: "1991–1996", heading: "Our Own Plant", desc: "We moved from trading and leased operations to establishing our own rice-processing plant in Puducherry — a defining chapter that helped build recognition for the BNK name.", icon: Factory },
   { year: "1997", heading: "Unit 2 Established", desc: "We established BNK Modern Rice Mill (P) Ltd. (Unit 2) at Abishegapakkam near Puducherry, expanding production capabilities to serve local markets and Kerala.", icon: Building2 },
   { year: "1998", heading: "Tamil Nadu Expansion", desc: "We acquired another rice-processing plant at Pudukkadai village in Cuddalore district, Tamil Nadu, helping us serve the diverse rice preferences of customers across Tamil Nadu.", icon: MapPin },
-  { year: "1999", heading: "EOU Certification", desc: "Unit 1 received government certification as a 100% Export Oriented Unit (EOU) for non-Basmati rice — a significant step in BNK Group's development as an export-focused business.", icon: ShieldCheck },
+  { year: "1999", heading: "Export Milestone", desc: "Unit 1 received government recognition for non-Basmati rice exports — a significant step in BNK Group's development as an export-focused business.", icon: ShieldCheck },
   { year: "2005", heading: "Unit 3 Launched", desc: "We established Unit 3 at Abishegapakkam near Puducherry, strengthening our manufacturing capabilities and supporting our growing presence in domestic and Gulf markets.", icon: Warehouse },
   { year: "2007", heading: "Automation Upgrade", desc: "Unit 2 was upgraded with imported technology and fully automated manufacturing systems for processing Sona Masoori rice, strengthening our ability to serve domestic and international markets.", icon: Cog },
   { year: "2009", heading: "Capacity & Energy", desc: "Unit 1's capacity expanded from 3 MT/hr to 8 MT/hr with a Buhler (Germany) 8 TPH fully automated integrated milling system. A 0.5 MW power-generation plant was established, and Unit 1 received state-level recognition for energy conservation (2008).", icon: Zap },
@@ -285,9 +285,15 @@ export default function OurStoryPage() {
               <Link href="/our-products" className="btn-primary inline-flex items-center gap-2">
                 Explore Products <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors font-semibold">
-                Get in Touch <ArrowRight className="w-4 h-4" />
-              </Link>
+              <a
+                href="/bkn/download/bnk-brochure.pdf"
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-red-outline inline-flex items-center justify-center gap-2 !border-[#C5C4C4] !bg-white !px-6 !py-2.5 !text-[16px] sm:!text-[18px] xl:!text-[20px] !text-[#111] transition-colors hover:!bg-[#F7F7F7]"
+              >
+                Download Brochure
+              </a>
             </div>
           </div>
 
@@ -342,7 +348,7 @@ export default function OurStoryPage() {
                   <span className="text-green">Globally Trusted</span>
                 </h2>
                 <p className="subpage-body leading-relaxed">
-                  BNK Group is a <strong className="text-green">100% Export Oriented Unit (EOU)</strong> specialising in non-Basmati rice. Combining decades of industry expertise with modern manufacturing technology, we serve diverse customer requirements across global markets.
+                  BNK Group is an <strong className="text-green">export-focused rice manufacturer</strong> specialising in non-Basmati rice. Combining decades of industry expertise with modern manufacturing technology, we serve diverse customer requirements across global markets.
                 </p>
                 <p className="subpage-body leading-relaxed">
                   From paddy selection to processing, quality control and packaging, every step reflects our commitment to quality, consistency and customer satisfaction.

@@ -82,8 +82,8 @@ export default function ContactPage() {
                 Send an Enquiry <ArrowRight className="w-4 h-4" />
               </a>
               <a href="https://wa.me/919047048500" target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors font-semibold">
-                WhatsApp Us <ArrowRight className="w-4 h-4" />
+                className="btn-red-outline inline-flex items-center justify-center gap-2 !border-[#C5C4C4] !bg-white !px-6 !py-2.5 !text-[16px] sm:!text-[18px] xl:!text-[20px] !text-[#111] transition-colors hover:!bg-[#F7F7F7]">
+                WhatsApp Us
               </a>
             </div>
           </div>
@@ -91,7 +91,7 @@ export default function ContactPage() {
           {/* RIGHT — contact info cards */}
           <div className="xl:flex-1 w-full xl:w-auto flex flex-col gap-4">
             {/* Address */}
-            <div className="hero-contact-card rounded-2xl p-6 flex items-start gap-4"
+            <div className="hidden hero-contact-card rounded-2xl p-6 flex items-start gap-4"
               style={{ backgroundColor: "rgba(255,255,255,0.78)", border: "1px solid rgba(15,77,37,0.16)" }}>
               <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#0F4D25" }}>
                 <MapPin className="w-5 h-5" style={{ color: "#fff" }} />
@@ -241,7 +241,7 @@ export default function ContactPage() {
                         </div>
                       </div>
                       <div className="flex flex-col gap-2">
-                          <label className="text-[15px] font-semibold text-[#333]">Message</label>
+                        <label className="text-[15px] font-semibold text-[#333]">Message</label>
                         <textarea name="message" value={form.message} onChange={handleChange} rows={4}
                           placeholder="Tell us more about your requirements..."
                           className="border border-[#D0D3C0] rounded-lg px-4 py-3 text-[16px] bg-white focus:outline-none focus:border-[#0C5402] transition-colors resize-none" />
@@ -267,7 +267,7 @@ export default function ContactPage() {
                   </div>
                   <div className="flex flex-col gap-0 bg-white">
                     {/* Address */}
-                    <div className="flex items-start gap-4 px-7 py-6 border-b border-[#E0E8D8]">
+                    <div className="hidden flex items-start gap-4 px-7 py-6 border-b border-[#E0E8D8]">
                       <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 mt-0.5" style={{ backgroundColor: "#F0F7E8" }}>
                         <MapPin className="w-4 h-4" style={{ color: "#0C5402" }} />
                       </div>
@@ -329,7 +329,7 @@ export default function ContactPage() {
       </section>
 
       {/* ── Map ── */}
-      <section className="w-full" style={{ backgroundColor: "#F8FFF7" }}>
+      <section className="hidden w-full" style={{ backgroundColor: "#F8FFF7" }}>
         <div className="section-wid py-0">
           <AnimateIn direction="up">
             <div className="rounded-2xl overflow-hidden border border-[#D0E8C0]" style={{ height: "clamp(280px,40vw,480px)" }}>

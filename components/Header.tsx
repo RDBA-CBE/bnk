@@ -45,7 +45,7 @@ const Header = () => {
         <div className="section-wid flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo */}
           <Link href="/" className="shrink-0">
-            <img src="/bkn/logo.png" alt="Logo" className="h-10 lg:h-15 w-auto" />
+            <img src="/bkn/logo.png" alt="BNK Logo" className="h-12 sm:h-14 lg:h-20 w-auto object-contain" />
           </Link>
 
           {/* Desktop Nav */}

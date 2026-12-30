@@ -19,8 +19,8 @@ const processSteps = [
 
 const units = [
   {
-    num: "01", name: "Unit 1", badge: "100% EOU", location: "Puducherry", type: "Fully Automated",
-    desc: "Our 100% Export Oriented Unit integrates automated rice milling, parboiling, processing and packaging. It uses Buhler technology from Germany and PLC systems to support efficient and consistent operations, along with captive power facilities for production continuity.",
+    num: "01", name: "Unit 1", badge: "Fully Automated", location: "Puducherry", type: "Fully Automated",
+    desc: "Our flagship export unit integrates automated rice milling, parboiling, processing and packaging. It uses Buhler technology from Germany and PLC systems to support efficient and consistent operations, along with captive power facilities for production continuity.",
     features: ["Automated rice milling", "Parboiling & processing", "Buhler (Germany) technology", "PLC systems", "Captive power facility", "White, parboiled & brown rice"],
     img: "/bkn/subpage/mill.webp",
   },
@@ -40,14 +40,14 @@ const units = [
 
 const certs = [
   "USFDA Registered Exporter",
-  "100% EOU — Non-Basmati Rice",
+  "Non-Basmati Rice Exporter",
   "FSSAI Certified",
   "Phytosanitary Certified",
   "ISO-Aligned Processes",
 ];
 
 const infraSlides = [
-  { img: "/bkn/subpage/u1.webp", label: "Unit 1 — Puducherry", badge: "100% EOU" },
+  { img: "/bkn/subpage/u1.webp", label: "Unit 1 — Puducherry", badge: "Fully Automated" },
   { img: "/bkn/subpage/u2.webp", label: "Unit 2 — Tamil Nadu", badge: "Fully Integrated" },
   { img: "/bkn/subpage/u3.webp", label: "Units 3 & 4", badge: "Semi-Automated" },
 ];
@@ -284,8 +284,8 @@ export default function InfrastructurePage() {
               <Link href="#units" className="btn-primary inline-flex items-center gap-2">
                 View Our Units <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-[#0F2013] hover:text-[#0F4D25] transition-colors font-semibold">
-                Enquire About Supply <ArrowRight className="w-4 h-4" />
+              <Link href="/contact" className="btn-red-outline inline-flex items-center justify-center gap-2 !border-[#C5C4C4] !bg-white !px-6 !py-2.5 !text-[16px] sm:!text-[18px] xl:!text-[20px] !text-[#111] transition-colors hover:!bg-[#F7F7F7]">
+                Enquire About Supply
               </Link>
             </div>
           </div>
@@ -502,7 +502,7 @@ export default function InfrastructurePage() {
             <div className="flex flex-col gap-0">
               {[
                 { cert: "USFDA Registered Exporter", desc: "Approved for export to the United States market" },
-                { cert: "100% EOU — Non-Basmati Rice", desc: "Export Oriented Unit status for non-basmati varieties" },
+                { cert: "Non-Basmati Rice Exporter", desc: "Dedicated export operations for non-basmati varieties" },
                 { cert: "FSSAI Certified", desc: "Compliant with Indian food safety and standards authority" },
                 { cert: "Phytosanitary Certified", desc: "All shipments accompanied by phytosanitary certificates" },
                 { cert: "ISO-Aligned Processes", desc: "Quality management systems aligned with ISO standards" },

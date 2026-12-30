@@ -29,8 +29,8 @@ const slideContent = {
   },
   raw: {
     headline: "Authentic taste of South Indian cooking",
-    productName: "Thanjavur Ponni Raw Rice",
-    body: "With its mild flavour and soft texture when cooked, BNK Foods Thanjavur ponni raw rice is an ideal choice for wholesome everyday meals and cherished family recipes.",
+    productName: "Thanjavur White Ponni Boiled Rice",
+    body: "With its mild flavour and soft texture when cooked, BNK Foods Thanjavur white ponni boiled rice is an ideal choice for wholesome everyday meals and cherished family recipes.",
     highlights: "Mild Flavour • Soft Texture • Everyday Cooking",
   },
   boiled: {
@@ -336,7 +336,7 @@ export default function HomeBanner() {
               className={`max-w-[660px] text-start text-[18px] leading-[1.5] text-[#111] xl:text-[22px] md:text-center xl:text-start ${
                 slideIndex === 0
                   ? ""
-                  : "w-full min-[769px]:!text-[18px] min-[769px]:!leading-[1.4] min-[769px]:!text-start"
+                  : "w-full min-[769px]:!leading-[1.4] min-[769px]:!text-start"
               }`}
             >
               {slide.body}
