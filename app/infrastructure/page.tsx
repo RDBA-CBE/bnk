@@ -14,7 +14,7 @@ const processSteps = [
   { num: "05", title: "Polishing", desc: "Advanced polishing equipment helps give the rice a clean, uniform finish valued by our customers.", img: "/bkn/subpage/polish.webp" },
   { num: "06", title: "Grading & Colour Sorting", desc: "Buhler Z+ Series Sortex machines help identify and remove discoloured grains and unwanted impurities, supporting uniform appearance and batch consistency.", img: "/bkn/subpage/sortex.webp" },
   { num: "07", title: "Quality Inspection", desc: "Quality checks are carried out by experienced personnel to assess product quality and consistency before the rice moves to the next stage.", img: "/bkn/subpage/qty.webp" },
-  { num: "08", title: "Packaging", desc: "Rice is packed using modern packing systems, with packaging options customized to product specifications and customer requirements.", img: "/bkn/subpage/p1.webp" },
+  { num: "08", title: "Packaging", desc: "Rice is packed using modern packing systems, with packaging options customized to product specifications and customer requirements.", img: "/bkn/subpage/pack.webp" },
 ];
 
 const units = [
@@ -316,11 +316,10 @@ export default function InfrastructurePage() {
               { value: "100%", label: "Export Oriented Unit" },
             ].map((s, i) => (
               <AnimateIn key={s.label} direction="up" delay={i * 80}>
-                <div className={`flex flex-col gap-2 py-10 px-6 text-center ${
-                  i === 0 ? "border-r border-[#D0D3C0]" :
+                <div className={`flex flex-col gap-2 py-10 px-6 text-center ${i === 0 ? "border-r border-[#D0D3C0]" :
                   i === 1 ? "md:border-r border-[#D0D3C0]" :
-                  i === 2 ? "border-r border-[#D0D3C0]" : ""
-                }`}>
+                    i === 2 ? "border-r border-[#D0D3C0]" : ""
+                  }`}>
                   <span className="stat-num">{s.value}</span>
                   <span className="stat-label">{s.label}</span>
                 </div>
