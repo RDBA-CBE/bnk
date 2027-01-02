@@ -99,7 +99,7 @@ export default function Footer() {
 
           {/* Brand */}
           <div className="site-footer__brand flex flex-col items-start justify-start gap-4 col-span-2 md:col-span-3 xl:col-span-1">
-            <img src="/bkn/logo-white.png" alt="BNK Logo" className="site-footer__logo h-16 w-auto object-contain object-left self-start" />
+            <img src="/bkn/logo-white.png" alt="BNK Logo" className="site-footer__logo h-20 sm:h-24 w-auto object-contain object-left self-start" />
             <h4 className="text-white !font-[400]  text-[22px] !mt-5">
               Premium Indian Rice Exporters
             </h4>

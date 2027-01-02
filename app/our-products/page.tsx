@@ -17,27 +17,27 @@ import {
 } from "@/lib/products";
 
 const slides = [
-  { id: "thanjavur-ponni", name: "Thanjavur Ponni Raw Rice", category: "Raw Rice", img: "/bkn/subpage/b3.webp" },
-  { id: "white-ponni-boiled", name: "Thanjavur White Ponni Boiled Rice", category: "Boiled Rice", img: "/bkn/subpage/b4.webp" },
-  { id: "sona-masoori", name: "Sona Masoori Rice", category: "Raw Rice", img: "/bkn/subpage/b5.webp" },
-  { id: "idly-dosa", name: "Idly / Dosa Rice", category: "Specialty Rice", img: "/bkn/subpage/b6.webp" },
-  { id: "jeerakasala", name: "Jeerakasala Rice", category: "Aromatic Rice", img: "/bkn/subpage/b7.webp" },
-  { id: "palakkadan-matta", name: "Palakkadan Matta Rice", category: "Red Rice", img: "/bkn/subpage/b8.webp" },
-  { id: "vadi-matta", name: "Vadi Matta Rice", category: "Parboiled Rice", img: "/bkn/subpage/b3.webp" },
-  { id: "long-grain-parboiled", name: "Long Grain Par Boiled Rice", category: "Parboiled Rice", img: "/bkn/subpage/b4.webp" },
-  { id: "indian-long-grain-basmati", name: "Indian Long Grain Basmati Rice", category: "Basmati Rice", img: "/bkn/subpage/b7.webp" },
-  { id: "sona-masoori-gulf", name: "Sona Masoori Rice (Gulf)", category: "Raw Rice", img: "/bkn/subpage/b5.webp" },
-  { id: "sona-masoori-parboiled-gulf", name: "Sona Masoori Par Boiled Rice (Gulf)", category: "Parboiled Rice", img: "/bkn/subpage/b4.webp" },
-  { id: "sona-masoori-raw", name: "Sona Masoori Raw Rice", category: "Raw Rice", img: "/bkn/subpage/b5.webp" },
-  { id: "us-style-parboiled", name: "US Style Parboiled Rice", category: "Parboiled Rice", img: "/bkn/subpage/b4.webp" },
-  { id: "long-grain-raw", name: "Long Grain Raw Rice", category: "Raw Rice", img: "/bkn/subpage/b3.webp" },
-  { id: "swarna-raw", name: "Swarna Raw Rice", category: "Raw Rice", img: "/bkn/subpage/b3.webp" },
+  { id: "thanjavur-ponni", name: "Thanjavur Ponni Raw Rice", category: "Raw Rice", img: "Thanjavur-Ponni-Boiled-Rice.webp" },
+  { id: "white-ponni-boiled", name: "Thanjavur White Ponni Boiled Rice", category: "Boiled Rice", img: "Thanjavur-Ponni-Boiled-Rice.webp" },
+  { id: "sona-masoori", name: "Sona Masoori Rice", category: "Raw Rice", img: "Sona-Masoori-Rice.webp" },
+  { id: "idly-dosa", name: "Idly / Dosa Rice", category: "Specialty Rice", img: "Idly-Dosa-Rice.webp" },
+  { id: "jeerakasala", name: "Jeerakasala Rice", category: "Aromatic Rice", img: "Jeerakasala-Rice.webp" },
+  { id: "palakkadan-matta", name: "Palakkadan Matta Rice", category: "Red Rice", img: "Palakkadan-Matta -Rice.webp" },
+  { id: "vadi-matta", name: "Vadi Matta Rice", category: "Parboiled Rice", img: "bnk-vadi-matta-rice.webp" },
+  { id: "long-grain-parboiled", name: "Long Grain Par Boiled Rice", category: "Parboiled Rice", img: "long-grain-par-boiled-rice.webp" },
+  { id: "indian-long-grain-basmati", name: "Indian Long Grain Basmati Rice", category: "Basmati Rice", img: "Jeerakasala-Rice.webp" },
+  { id: "sona-masoori-gulf", name: "Sona Masoori Rice (Gulf)", category: "Raw Rice", img: "Sona-Masoori-Rice.webp" },
+  { id: "sona-masoori-parboiled-gulf", name: "Sona Masoori Par Boiled Rice (Gulf)", category: "Parboiled Rice", img: "Sona-Masoori-Par Boiled Rice.webp" },
+  { id: "sona-masoori-raw", name: "Sona Masoori Raw Rice", category: "Raw Rice", img: "Sona Masoori Raw Rice.webp" },
+  { id: "us-style-parboiled", name: "US Style Parboiled Rice", category: "Parboiled Rice", img: "US-Style-arboiled- Rice.webp" },
+  { id: "long-grain-raw", name: "Long Grain Raw Rice", category: "Raw Rice", img: "Thanjavur-Ponni-Boiled-Rice.webp" },
+  { id: "swarna-raw", name: "Swarna Raw Rice", category: "Raw Rice", img: "Thanjavur-Ponni-Boiled-Rice.webp" },
 ];
 
 function HeroSlider() {
   const { market } = useMarket();
   const marketSlides = useMemo(
-    () => filterProductsByMarket(market, slides),
+    () => filterProductsByMarket(market, products),
     [market],
   );
   const [active, setActive] = useState(0);
@@ -67,16 +67,21 @@ function HeroSlider() {
       <div className="relative rounded-2xl overflow-hidden" style={{ height: "clamp(260px,36vw,480px)" }}>
 
         {/* Slides — crossfade */}
+        {/* Default background */}
+        <img
+          src="/bkn/products/product-section-bg.webp"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+
         {marketSlides.map((s, i) => (
-          <div key={s.id} className="absolute inset-0 transition-opacity duration-700"
+          <div key={s.id} className="absolute inset-0 flex items-center justify-center p-6 sm:p-10 pb-16 transition-opacity duration-700"
             style={{ opacity: i === activeIndex ? 1 : 0, zIndex: i === activeIndex ? 2 : 1 }}>
-            <img src={s.img} alt={s.name} className="w-full h-full object-cover" />
+            <img src={s.image} alt={s.name} className="max-h-full w-auto object-contain drop-shadow-2xl" />
           </div>
         ))}
 
-        {/* Overlays */}
-        <div className="absolute inset-0 z-10"
-          style={{ background: "linear-gradient(to top, rgba(15,32,19,0.82) 0%, rgba(15,32,19,0.15) 55%, transparent 100%)" }} />
         {/* Top badge */}
         <div className="absolute top-4 right-4 z-20 product-badge gap-2"
           style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
@@ -85,7 +90,7 @@ function HeroSlider() {
         </div>
 
         {/* Bottom: slide info + dots */}
-        <div className="absolute bottom-0 left-0 right-0 z-20 px-5 pb-5 flex items-end justify-between gap-4">
+        <div className="absolute bottom-0 left-0 right-0 z-20 px-4 pb-4 pt-10 sm:px-5 sm:pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 bg-gradient-to-t from-[#0F2013]/90 via-[#0F2013]/60 to-transparent">
           <div className="flex flex-col gap-1">
             <span className="text-[12px] font-semibold uppercase tracking-widest"
               style={{ color: "#CFEF54" }}>
