@@ -98,7 +98,7 @@ export default function WhoWeServe() {
               {/* Left: circle + connecting line */}
               <div className="flex flex-col items-center">
                 <div className="w-10 h-10 rounded-full bg-green flex items-center justify-center shrink-0">
-                  <span className="text-white text-[13px] !font-[700]">{step.num}</span>
+                  <span className="text-white text-[13px] font-semibold">{step.num}</span>
                 </div>
                 {i < steps.length - 1 && (
                   <div className="w-[2px] flex-2 bg-[#67A005] my-1" />
@@ -109,7 +109,7 @@ export default function WhoWeServe() {
                 <span className="block font-semibold leading-[1.3] whitespace-pre-line text-[20px]">
                   {step.title}
                 </span>
-                <span className="block   mt-1 leading-[1.4]">
+                <span className="block text-[16px] text-[#444] mt-1 leading-[1.4]">
                   {step.desc}
                 </span>
               </div>

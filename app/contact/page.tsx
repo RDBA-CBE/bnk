@@ -62,7 +62,7 @@ export default function ContactPage() {
               <span style={{ color: "#0F4D25" }}>Contact</span>
             </div>
 
-            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full"
               style={{ backgroundColor: "rgba(15,77,37,0.08)", color: "#0F4D25", border: "1px solid rgba(15,77,37,0.2)" }}>
               <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#0F4D25" }} />
               Contact Us
@@ -82,7 +82,7 @@ export default function ContactPage() {
                 Send an Enquiry <ArrowRight className="w-4 h-4" />
               </a>
               <a href="https://wa.me/919047048500" target="_blank" rel="noopener noreferrer"
-                className="btn-red-outline inline-flex items-center justify-center gap-2 !border-[#C5C4C4] !bg-white !px-6 !py-2.5 !text-[16px] sm:!text-[18px] xl:!text-[20px] !text-[#111] transition-colors hover:!bg-[#F7F7F7]">
+                className="btn-red-outline justify-center !border-[#C5C4C4] !bg-white !text-[#111] transition-colors hover:!bg-[#F7F7F7]">
                 WhatsApp Us
               </a>
             </div>
@@ -97,7 +97,7 @@ export default function ContactPage() {
                 <MapPin className="w-5 h-5" style={{ color: "#fff" }} />
               </div>
               <div>
-                <span className="hero-contact-label block subpage-caption font-bold mb-2" style={{ color: "#0F4D25" }}>Registered Office</span>
+                <span className="hero-contact-label block subpage-caption mb-2" style={{ color: "#0F4D25" }}>Registered Office</span>
                 <span className="subpage-card-description hero-contact-value text-[#111] leading-relaxed text-[18px]">
                   BNK Foods<br />
                   No. 40, Amravati Vinayagar Koil Street,<br />
@@ -116,7 +116,7 @@ export default function ContactPage() {
                   <Mail className="w-5 h-5" style={{ color: "#fff" }} />
                 </div>
                 <div>
-                  <span className="hero-contact-label block subpage-caption font-bold mb-1" style={{ color: "#0F4D25" }}>E-Mail</span>
+                  <span className="hero-contact-label block subpage-caption mb-1" style={{ color: "#0F4D25" }}>E-Mail</span>
                   <span className="subpage-card-description hero-contact-value text-[#111] group-hover:text-[#0F4D25] transition-colors text-[18px]">exports@bnkgroups.com</span>
                 </div>
               </a>
@@ -127,7 +127,7 @@ export default function ContactPage() {
                   <MessageCircle className="w-5 h-5" style={{ color: "#fff" }} />
                 </div>
                 <div>
-                  <span className="hero-contact-label block subpage-caption font-bold mb-1" style={{ color: "#0F4D25" }}>WhatsApp</span>
+                  <span className="hero-contact-label block subpage-caption mb-1" style={{ color: "#0F4D25" }}>WhatsApp</span>
                   <span className="subpage-card-description hero-contact-value text-[#111] group-hover:text-[#0F4D25] transition-colors text-[18px]">+91 90470 48500</span>
                 </div>
               </a>
@@ -272,7 +272,7 @@ export default function ContactPage() {
                         <MapPin className="w-4 h-4" style={{ color: "#0C5402" }} />
                       </div>
                       <div>
-                        <span className="block subpage-caption font-bold text-[#0C5402] mb-2">Registered Office</span>
+                        <span className="block subpage-caption text-[#0C5402] mb-2">Registered Office</span>
                         <address className="subpage-card-description not-italic leading-relaxed text-[#555] text-[16px]">
                           BNK Foods<br />
                           No. 40, Amravati Vinayagar Koil Street,<br />
@@ -289,7 +289,7 @@ export default function ContactPage() {
                         <Mail className="w-4 h-4" style={{ color: "#0C5402" }} />
                       </div>
                       <div>
-                        <span className="block subpage-caption font-bold text-[#0C5402] mb-1">E-Mail</span>
+                        <span className="block subpage-caption text-[#0C5402] mb-1">E-Mail</span>
                         <span className="subpage-card-description text-[#0C5402] group-hover:underline text-[16px]">exports@bnkgroups.com</span>
                       </div>
                     </a>
@@ -300,7 +300,7 @@ export default function ContactPage() {
                         <MessageCircle className="w-4 h-4" style={{ color: "#0C5402" }} />
                       </div>
                       <div>
-                        <span className="block subpage-caption font-bold text-[#0C5402] mb-1">WhatsApp</span>
+                        <span className="block subpage-caption text-[#0C5402] mb-1">WhatsApp</span>
                         <span className="subpage-card-description text-[#0C5402] group-hover:underline text-[16px]">+91 90470 48500</span>
                       </div>
                     </a>

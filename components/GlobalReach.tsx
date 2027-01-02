@@ -36,7 +36,7 @@ export default function GlobalReach() {
               <span className="stat-hero text-white leading-none">
                 10<span className="text-[#CFEF54]">+</span>
               </span>
-              <span className="text-white font-medium">Countries Reached</span>
+              <span className="text-[18px] text-white/90 font-normal">Countries Reached</span>
             </div>
 
             {/* Tag strip */}
@@ -47,7 +47,7 @@ export default function GlobalReach() {
             {/* CTA */}
             <Link
               href="/global-reach"
-              className="mt-5 inline-flex items-center gap-1.5 text-white text-[18px] font-medium border-b border-white pb-0.5 w-fit hover:border-white transition-colors"
+              className="btn-sec mt-5 !text-white !border-white w-fit hover:opacity-90 transition-opacity"
             >
               See Our Export Network
               <ArrowUpRight className="w-4 h-4" />

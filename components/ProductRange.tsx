@@ -133,7 +133,7 @@ export default function ProductRange() {
                 sizes="(max-width: 1279px) 100vw, 60vw"
                 className="object-cover"
               />
-              <span className="absolute left-4 top-4 z-20 rounded-full border border-[#0F4D25]/25 bg-white/90 px-3 py-1 text-[12px] font-medium text-[#0F2013]">
+              <span className="absolute left-4 top-4 z-20 product-badge border border-[#0F4D25]/25 bg-white/90 text-[#0F2013]">
                 {String(currentIndex + 1).padStart(2, "0")} /{" "}
                 {String(marketProducts.length).padStart(2, "0")}
               </span>
@@ -165,7 +165,7 @@ export default function ProductRange() {
 
                 <Link
                   href="/our-products"
-                  className="btn-primary mt-1 inline-flex w-fit items-center gap-2 !px-4 !py-3 !text-[15px] !font-semibold transition-colors hover:!bg-[#568D00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4D25] sm:!text-base"
+                  className="btn-primary mt-1 transition-colors hover:!bg-[#568D00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4D25]"
                 >
                   Explore now
                   <ArrowRight className="h-4 w-4" />
@@ -192,7 +192,7 @@ export default function ProductRange() {
                 key={p.id}
                 onClick={() => setActive(p.id)}
                 aria-pressed={active === p.id}
-                className={`shrink-0 whitespace-nowrap border-t-[3px] px-3 py-4 text-sm transition-colors [font-family:'Manrope',sans-serif] sm:px-4 sm:py-5 sm:text-base xl:px-5 xl:text-lg ${
+                className={`shrink-0 whitespace-nowrap border-t-[3px] px-3 py-4 text-sm transition-colors [font-family:var(--font-manrope),sans-serif] sm:px-4 sm:py-5 sm:text-base xl:px-5 xl:text-lg ${
                   active === p.id
                     ? "border-[#0F4D25] bg-[#F7FCDA] font-semibold text-[#0F4D25]"
                     : "border-transparent bg-white font-normal text-black"

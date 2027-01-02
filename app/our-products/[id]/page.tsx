@@ -46,7 +46,7 @@ export default async function ProductDetailPage({
         />
         <div className="section-wrap px-[5%] relative z-10">
           {/* Breadcrumb */}
-          <nav className="flex flex-wrap items-center gap-2 text-xs md:text-sm text-[#555] mb-4">
+          <nav className="flex flex-wrap items-center gap-2 text-[14px] font-medium text-[#4A544A] mb-4">
             <Link href="/" className="hover:text-[#0C5402] transition-colors">
               Home
             </Link>
@@ -63,15 +63,15 @@ export default async function ProductDetailPage({
             <div className="lg:col-span-6 flex flex-col items-start">
               <div className="flex flex-wrap items-center gap-2.5 mb-4">
                 <span
-                  className="px-3.5 py-1 rounded-full text-xs font-bold tracking-wide uppercase"
+                  className="product-badge"
                   style={{ backgroundColor: product.tagBg, color: product.tagColor }}
                 >
                   {product.tag}
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#0C5402] border border-[#C8DFC0]">
+                <span className="product-badge bg-white text-[#0C5402] border border-[#C8DFC0]">
                   BNK-{product.code}
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F0F7E8] text-[#0C5402] border border-[#C8DFC0] uppercase tracking-wider">
+                <span className="product-badge bg-[#F0F7E8] text-[#0C5402] border border-[#C8DFC0]">
                   {product.category}
                 </span>
               </div>
@@ -88,7 +88,7 @@ export default async function ProductDetailPage({
                 download
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary inline-flex items-center justify-center gap-2 !px-6 !py-3 !text-[16px] sm:!text-[18px] xl:!text-[20px] !font-semibold w-fit"
+                className="btn-primary transition-colors hover:bg-[#568D00]"
               >
                 Download Brochure
                 <ArrowRight className="w-4 h-4" />
@@ -191,7 +191,7 @@ export default async function ProductDetailPage({
               ).map((size) => (
                 <span
                   key={size}
-                  className="px-3.5 py-1.5 rounded-full bg-[#F7FAF4] border border-[#C8DFC0] text-sm font-semibold text-[#0C5402]"
+                  className="product-badge bg-[#F7FAF4] border border-[#C8DFC0] text-[#0C5402]"
                 >
                   {size}
                 </span>
@@ -215,7 +215,7 @@ export default async function ProductDetailPage({
 
           <div className="bg-[#0C5402] text-white rounded-2xl p-6 md:p-7 flex flex-col justify-between flex-1">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#CFEF54] mb-2">
+              <p className="text-[12px] font-semibold uppercase tracking-widest text-[#CFEF54] mb-2">
                 Bulk & Private Label
               </p>
               <h3 className="subpage-h4 !text-white mb-2">
@@ -227,7 +227,7 @@ export default async function ProductDetailPage({
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#CFEF54] hover:underline w-fit"
+              className="inline-flex items-center gap-2 text-[16px] font-semibold text-[#CFEF54] hover:underline w-fit"
             >
               Request Export Quote
               <ArrowRight className="w-4 h-4" />
@@ -242,7 +242,7 @@ export default async function ProductDetailPage({
               <h2 className="subpage-h4 !text-[#0C5402]">
                 Nutritional Information
               </h2>
-              <span className="text-xs font-medium text-[#666] bg-[#F7FAF4] px-3 py-1 rounded-full border border-[#E2EBD5]">
+              <span className="product-badge text-[#555] bg-[#F7FAF4] border border-[#E2EBD5]">
                 Per Serving
               </span>
             </div>
@@ -258,7 +258,7 @@ export default async function ProductDetailPage({
                         key={key}
                         className="rounded-xl bg-[#F4F8EF] border border-[#E2EBD5] p-3 text-center"
                       >
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0C5402]">
+                        <p className="text-[12px] font-semibold uppercase tracking-wider text-[#0C5402]">
                           {key === "Total Carbohydrate" ? "Carbs" : key}
                         </p>
                         <p className="text-base md:text-lg font-bold text-[#111] mt-0.5">
@@ -272,9 +272,9 @@ export default async function ProductDetailPage({
                 <table className="w-full text-left text-sm">
                   <thead>
                     <tr className="bg-[#F0F7E8] text-[#0C5402] border-b border-[#D8E8CC]">
-                      <th className="py-3 px-4 font-bold">Nutrient</th>
-                      <th className="py-3 px-4 font-bold">Value</th>
-                      <th className="py-3 px-4 font-bold text-right">% Daily Value</th>
+                      <th className="py-3 px-4 font-semibold">Nutrient</th>
+                      <th className="py-3 px-4 font-semibold">Value</th>
+                      <th className="py-3 px-4 font-semibold text-right">% Daily Value</th>
                     </tr>
                   </thead>
                   <tbody>

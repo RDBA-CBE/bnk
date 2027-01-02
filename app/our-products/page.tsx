@@ -78,7 +78,7 @@ function HeroSlider() {
         <div className="absolute inset-0 z-10"
           style={{ background: "linear-gradient(to top, rgba(15,32,19,0.82) 0%, rgba(15,32,19,0.15) 55%, transparent 100%)" }} />
         {/* Top badge */}
-        <div className="absolute top-4 right-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
+        <div className="absolute top-4 right-4 z-20 product-badge gap-2"
           style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
           <span className="w-1.5 h-1.5 rounded-full bg-[#0C5402] inline-block" />
           Non-Basmati Exporter
@@ -87,7 +87,7 @@ function HeroSlider() {
         {/* Bottom: slide info + dots */}
         <div className="absolute bottom-0 left-0 right-0 z-20 px-5 pb-5 flex items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <span className="text-[12px] font-bold uppercase tracking-widest"
+            <span className="text-[12px] font-semibold uppercase tracking-widest"
               style={{ color: "#CFEF54" }}>
               {marketSlides[activeIndex].category}
             </span>
@@ -139,7 +139,7 @@ function ProductExplorer() {
             className="group bg-white rounded-2xl border border-[#E2EBD5] overflow-hidden hover:border-[#0C5402]/50 hover:shadow-lg transition-all duration-300 flex flex-col sm:flex-row"
           >
             <div className="sm:w-48 md:w-52 shrink-0 bg-[#F4F8EF] p-5 relative flex items-center justify-center border-b sm:border-b-0 sm:border-r border-[#E2EBD5]">
-              <span className="absolute top-3 left-3 text-[11px] font-bold text-[#0C5402] bg-white px-2.5 py-0.5 rounded-full border border-[#C8DFC0]">
+              <span className="absolute top-3 left-3 product-badge text-[#0C5402] bg-white border border-[#C8DFC0]">
                 BNK-{p.code}
               </span>
               <Image
@@ -152,14 +152,14 @@ function ProductExplorer() {
             </div>
 
             <div className="p-6 flex flex-col flex-1">
-              <div className="flex flex-wrap items-center gap-2 mb-2">
+              <div className="flex flex-wrap items-center gap-2 mb-2.5">
                 <span
-                  className="px-2.5 py-0.5 rounded-full text-[11px] font-bold"
+                  className="product-badge"
                   style={{ backgroundColor: p.tagBg, color: p.tagColor }}
                 >
                   {p.tag}
                 </span>
-                <span className="text-[11px] font-semibold text-[#0C5402] uppercase tracking-wider">
+                <span className="product-badge bg-[#F0F7E8] text-[#0C5402] border border-[#C8DFC0]">
                   {p.category}
                 </span>
               </div>
@@ -167,14 +167,14 @@ function ProductExplorer() {
               <h3 className="subpage-h4 text-[#111] group-hover:text-[#0C5402] transition-colors mb-1">
                 {p.name}
               </h3>
-              <p className="text-xs text-[#666] mb-3">
+              <p className="product-meta mb-3">
                 {p.origin} • {p.grain}
               </p>
-              <p className="subpage-card-description text-[#444] line-clamp-2 mb-4">
+              <p className="text-[16px] leading-relaxed text-[#444] line-clamp-2 mb-4">
                 {p.intro}
               </p>
 
-              <div className="mt-auto pt-3 border-t border-[#F0F4EA] flex items-center justify-between text-sm font-semibold text-[#0C5402]">
+              <div className="mt-auto pt-3 border-t border-[#F0F4EA] flex items-center justify-between text-[16px] font-semibold text-[#0C5402]">
                 <span>View Product Details</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -391,11 +391,11 @@ function PackagingSection() {
                 {["PP Woven Bags", "BOPP Laminated Bags", "Non-Woven Bags", "Jute Bags", "Custom Material on Request"].map((mat) => (
                   <div key={mat} className="flex items-center gap-3">
                     <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: "#CFEF54" }} />
-                    <span className="text-[15px] text-white/90">{mat}</span>
+                    <span className="subpage-feature-label text-white/90">{mat}</span>
                   </div>
                 ))}
               </div>
-              <Link href="/contact" className="btn-primary mt-auto !bg-[#CFEF54] !text-[#0C5402] !text-[15px] !font-bold !px-4 !py-2.5 hover:opacity-90">
+              <Link href="/contact" className="btn-primary mt-auto !bg-[#CFEF54] !text-[#0C5402] hover:opacity-90">
                 Enquire About Packaging
                 <ArrowRight className="w-4 h-4" />
               </Link>
@@ -449,7 +449,7 @@ export default function OurProductsPage() {
             </div>
 
             {/* Label pill */}
-            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full"
               style={{ backgroundColor: "rgba(15,77,37,0.08)", color: "#0F4D25", border: "1px solid rgba(15,77,37,0.2)" }}>
               <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#0F4D25" }} />
               Our Rice
@@ -490,7 +490,7 @@ export default function OurProductsPage() {
                 download
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-red-outline inline-flex items-center justify-center gap-2 !border-[#C5C4C4] !bg-white !px-6 !py-2.5 !text-[16px] sm:!text-[18px] xl:!text-[20px] !text-[#111] transition-colors hover:!bg-[#F7F7F7]"
+                className="btn-red-outline justify-center !border-[#C5C4C4] !bg-white !text-[#111] transition-colors hover:!bg-[#F7F7F7]"
               >
                 Download Brochure
               </a>
@@ -616,7 +616,7 @@ export default function OurProductsPage() {
                       height={520}
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                     />
-                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/95 text-[#0C5402] border border-[#C8DFC0] shadow-sm">
+                    <span className="absolute top-3 left-3 product-badge bg-white/95 text-[#0C5402] border border-[#C8DFC0] shadow-sm">
                       {cert.validity}
                     </span>
                   </div>
@@ -629,7 +629,7 @@ export default function OurProductsPage() {
                     </p>
                   </div>
                 </div>
-                <div className="px-5 py-4 border-t border-[#F0F4EA] flex items-center justify-between text-sm font-semibold text-[#0C5402]">
+                <div className="px-5 py-4 border-t border-[#F0F4EA] flex items-center justify-between text-[16px] font-semibold text-[#0C5402]">
                   <span>View Certificate</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -663,7 +663,7 @@ export default function OurProductsPage() {
             {/* Left: text */}
             <AnimateIn direction="left">
               <div className="flex flex-col gap-6">
-                <span className="inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+                <span className="product-badge gap-2 w-fit"
                   style={{ backgroundColor: "#0C5402", color: "#CFEF54" }}>
                   <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#CFEF54" }} />
                   Private Label & Export
@@ -688,12 +688,12 @@ export default function OurProductsPage() {
                   ].map((pt) => (
                     <div key={pt} className="flex items-center gap-3">
                       <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: "#0C5402" }} />
-                      <span className="text-black">{pt}</span>
+                      <span className="subpage-feature-label text-[#111]">{pt}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="flex flex-wrap gap-4 mt-2">
+                <div className="flex flex-wrap items-center gap-6 mt-2">
                   <Link href="/private-label" className="btn-primary inline-flex items-center gap-2">
                     Explore Private Label <ArrowRight className="w-4 h-4" />
                   </Link>
@@ -717,8 +717,8 @@ export default function OurProductsPage() {
                     </div>
                     <h4 className="subpage-h4">Private Label Packing</h4>
                     <p className="subpage-card-description leading-relaxed text-[#555]">Your brand, our quality. We pack all fifteen varieties under your label with full export compliance.</p>
-                    <Link href="/private-label" className="inline-flex items-center gap-1.5 text-[14px] font-bold mt-1 text-green">
-                      Learn more <ArrowRight className="w-3.5 h-3.5" />
+                    <Link href="/private-label" className="inline-flex items-center gap-1.5 text-[16px] font-semibold mt-1 text-green">
+                      Learn more <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
                   <div className="absolute bottom-0 left-0 right-0 h-[3px]" style={{ background: "linear-gradient(to right, #CFEF54, transparent)" }} />
@@ -733,8 +733,8 @@ export default function OurProductsPage() {
                     </div>
                     <h4 className="subpage-h4">Request a Sample</h4>
                     <p className="subpage-card-description leading-relaxed text-[#555]">Evaluate quality before you commit. We ship samples of any variety to qualified buyers worldwide.</p>
-                    <Link href="/contact" className="inline-flex items-center gap-1.5 text-[14px] font-bold mt-1 text-[#0C5402] hover:text-green transition-colors">
-                      Contact us <ArrowRight className="w-3.5 h-3.5" />
+                    <Link href="/contact" className="inline-flex items-center gap-1.5 text-[16px] font-semibold mt-1 text-[#0C5402] hover:text-green transition-colors">
+                      Contact us <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
                 </div>

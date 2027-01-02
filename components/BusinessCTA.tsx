@@ -52,17 +52,17 @@ export default function BusinessCTA() {
               </h3>
 
               {/* Sub text */}
-              <p className="text-[20px]">
+              <p className="subpage-card-description text-[#333]">
                 Tell us the variety, quantity and market you are sourcing for.
               </p>
 
               {/* CTA buttons */}
-              <div className="business-cta__actions flex flex-wrap gap-6 mt-3">
-                <Link href="/contact" className="btn-primary bg-dgreen">
+              <div className="business-cta__actions flex flex-wrap items-center gap-6 mt-3">
+                <Link href="/contact" className="btn-primary bg-dgreen hover:bg-[#004417] transition-colors">
                   Request A Quote
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link href="/contact" className="btn-sec  !text-black !font-[600] inline-flex items-center gap-2 ">
+                <Link href="/contact" className="btn-sec !text-black hover:text-[#0C5402] transition-colors">
                   Contact Export Team
                   <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -103,8 +103,8 @@ export default function BusinessCTA() {
               </div>
               {/* Text */}
               <div className="flex flex-col gap-1">
-                <span className=" !font-[700] text-dgreen">{f.title}</span>
-                <span className="text-[20px] ">{f.desc}</span>
+                <span className="text-[17px] font-semibold text-dgreen">{f.title}</span>
+                <span className="text-[16px] text-[#555]">{f.desc}</span>
               </div>
             </div>
           ))}

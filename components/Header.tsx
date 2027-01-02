@@ -38,14 +38,14 @@ const Header = () => {
   return (
     <>
       <header
-        className={`w-full sticky top-0 z-30 py-5 lg:py-7 transition-all duration-300 ${
-          scrolled ? "shadow-md bg-white/95 backdrop-blur-sm py-4" : " bg-white"
+        className={`w-full sticky top-0 z-30 transition-all duration-300 ${
+          scrolled ? "shadow-md bg-white/95 backdrop-blur-sm py-2" : "bg-white py-3 lg:py-3.5"
         }`}
       >
         <div className="section-wid flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo */}
           <Link href="/" className="shrink-0">
-            <img src="/bkn/logo.png" alt="BNK Logo" className="h-12 sm:h-14 lg:h-20 w-auto object-contain" />
+            <img src="/bkn/logo.png" alt="BNK Logo" className="h-14 sm:h-16 lg:h-[88px] xl:h-[96px] w-auto object-contain" />
           </Link>
 
           {/* Desktop Nav */}
@@ -135,10 +135,10 @@ const Header = () => {
             <div className="hidden shrink-0 [@media(min-width:1400px)]:flex">
               <a
                 href="/contact"
-                className="btn-header inline-flex items-center gap-2 transition-colors !font-medium"
+                className="btn-header inline-flex items-center gap-2 transition-colors hover:bg-[#568D00]"
               >
                 Connect With Us
-                <span aria-hidden="true"><ArrowRight className="h-5 w-5" /></span>
+                <span aria-hidden="true"><ArrowRight className="h-4 w-4" /></span>
               </a>
             </div>
 
@@ -181,7 +181,7 @@ const Header = () => {
               alt=""
               width={220}
               height={80}
-              className="h-10 w-auto object-contain"
+              className="h-12 w-auto object-contain"
             />
           </Link>
           <button
@@ -213,11 +213,11 @@ const Header = () => {
 
         <a
           href="/contact"
-          className="btn-primary inline-flex items-center gap-2 transition-colors mt-auto"
+          className="btn-primary inline-flex items-center gap-2 transition-colors mt-auto hover:bg-[#568D00]"
           onClick={() => setMenuOpen(false)}
         >
           Connect With Us
-          <ArrowRight className="w-5 h-5" />
+          <ArrowRight className="w-4 h-4" />
         </a>
       </div>
     </>

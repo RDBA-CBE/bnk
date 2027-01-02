@@ -35,7 +35,7 @@ export default function PrivateLabelPage() {
               <span style={{ color: "#0F4D25" }}>Private Label</span>
             </div>
 
-            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full"
               style={{ backgroundColor: "rgba(15,77,37,0.08)", color: "#0F4D25", border: "1px solid rgba(15,77,37,0.2)" }}>
               <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#0F4D25" }} />
               Private Label
@@ -67,7 +67,7 @@ export default function PrivateLabelPage() {
               <Link href="/contact" className="btn-primary inline-flex items-center gap-2">
                 Get a Quote <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="btn-red-outline inline-flex items-center justify-center gap-2 !border-[#C5C4C4] !bg-white !px-6 !py-2.5 !text-[16px] sm:!text-[18px] xl:!text-[20px] !text-[#111] transition-colors hover:!bg-[#F7F7F7]">
+              <Link href="/contact" className="btn-red-outline justify-center !border-[#C5C4C4] !bg-white !text-[#111] transition-colors hover:!bg-[#F7F7F7]">
                 Talk to our team
               </Link>
             </div>
@@ -80,7 +80,7 @@ export default function PrivateLabelPage() {
               <img src="/bkn/subpage/hero/product-hero-section1.webp" alt="BNK private label packaging" className="w-full h-full object-cover" />
               <div className="absolute inset-0"
                 style={{ background: "linear-gradient(to top, rgba(15,32,19,0.7) 0%, rgba(15,32,19,0.1) 50%, transparent 100%)" }} />
-              <div className="absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
+              <div className="absolute top-4 right-4 product-badge gap-2"
                 style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0C5402] inline-block" />
                 Custom Packaging
@@ -145,14 +145,14 @@ export default function PrivateLabelPage() {
                   The Partner You<br />
                   <span style={{ color: "#CFEF54" }}>Can Rely On</span>
                 </h2>
-                <p className="leading-relaxed mt-2" style={{ color: "rgba(255,255,255,0.85)" }}>
+                <p className="subpage-card-description leading-relaxed mt-2" style={{ color: "rgba(255,255,255,0.85)" }}>
                   Looking for a rice variety that fits your customer preferences, packaging needs and target market? Our team can help you explore suitable products and discuss your requirements.
                 </p>
-                <div className="flex gap-4 mt-4 flex-wrap">
-                  <Link href="/contact" className="btn-primary inline-flex items-center gap-2">
+                <div className="flex items-center gap-6 mt-4 flex-wrap">
+                  <Link href="/contact" className="btn-primary transition-colors hover:bg-[#568D00]">
                     Get a Quote <ArrowRight className="w-4 h-4" />
                   </Link>
-                  <Link href="/contact" className="btn-sec !text-white !border-white self-center">
+                  <Link href="/contact" className="btn-sec !text-white !border-white">
                     Talk to our team
                   </Link>
                 </div>
@@ -171,7 +171,7 @@ export default function PrivateLabelPage() {
                     <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: "rgba(207,239,84,0.1)", color: "#CFEF54" }}>
                       {point.icon}
                     </div>
-                    <span className="font-medium text-white">{point.label}</span>
+                    <span className="subpage-feature-label !font-normal text-white/90">{point.label}</span>
                   </div>
                 ))}
               </div>

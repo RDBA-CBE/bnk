@@ -69,7 +69,7 @@ export default function AccreditationSection() {
                     height={520}
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                   />
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/95 text-[#0C5402] border border-[#C8DFC0] shadow-sm">
+                  <span className="absolute top-3 left-3 product-badge bg-white/95 text-[#0C5402] border border-[#C8DFC0] shadow-sm">
                     {cert.validity}
                   </span>
                 </div>
@@ -82,7 +82,7 @@ export default function AccreditationSection() {
                   </p>
                 </div>
               </div>
-              <div className="px-5 py-4 border-t border-[#F0F4EA] flex items-center justify-between text-sm font-semibold text-[#0C5402]">
+              <div className="px-5 py-4 border-t border-[#F0F4EA] flex items-center justify-between text-[16px] font-semibold text-[#0C5402]">
                 <span>View Certificate</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>

@@ -34,7 +34,7 @@ export default function GlobalReachPage() {
               <span style={{ color: "#0F4D25" }}>Global Reach</span>
             </div>
 
-            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full"
               style={{ backgroundColor: "rgba(15,77,37,0.08)", color: "#0F4D25", border: "1px solid rgba(15,77,37,0.2)" }}>
               <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#0F4D25" }} />
               Global Reach
@@ -66,7 +66,7 @@ export default function GlobalReachPage() {
               <Link href="/contact" className="btn-primary inline-flex items-center gap-2">
                 Partner with BNK Foods <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="btn-red-outline inline-flex items-center justify-center gap-2 !border-[#C5C4C4] !bg-white !px-6 !py-2.5 !text-[16px] sm:!text-[18px] xl:!text-[20px] !text-[#111] transition-colors hover:!bg-[#F7F7F7]">
+              <Link href="/contact" className="btn-red-outline justify-center !border-[#C5C4C4] !bg-white !text-[#111] transition-colors hover:!bg-[#F7F7F7]">
                 Make a business enquiry
               </Link>
             </div>
@@ -79,7 +79,7 @@ export default function GlobalReachPage() {
               <img src="/bkn/subpage/s10.webp" alt="BNK global export" className="w-full h-full object-cover" />
               <div className="absolute inset-0"
                 style={{ background: "linear-gradient(to top, rgba(15,32,19,0.7) 0%, rgba(15,32,19,0.1) 50%, transparent 100%)" }} />
-              <div className="absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
+              <div className="absolute top-4 right-4 product-badge gap-2"
                 style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0C5402] inline-block" />
                 Export Ready

@@ -99,7 +99,7 @@ export default function Footer() {
 
           {/* Brand */}
           <div className="site-footer__brand flex flex-col justify-start gap-4 col-span-2 md:col-span-3 xl:col-span-1">
-            <img src="/bkn/logo-white.png" alt="BNK Logo" className="site-footer__logo h-16 w-46" />
+            <img src="/bkn/logo-white.png" alt="BNK Logo" className="site-footer__logo h-16 w-auto object-contain" />
             <h4 className="text-white !font-[400]  text-[22px] !mt-5">
               Premium Indian Rice Exporters
             </h4>
@@ -181,10 +181,10 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="site-footer__bottom relative " style={{ backgroundColor: "#0a260acc" }}>
         <div className="site-footer__bottom-inner section-wid py-10 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-white text-[14px] !font-[300]">
+          <p className="text-white text-[14px] font-normal">
             © 2026 BNK Rice Exports. All rights reserved. Concept by repute.
           </p>
-          <p className="text-white text-[14px] t uppercase !font-[300]">
+          <p className="text-white text-[14px] uppercase font-normal">
             Indian Rice&nbsp;•&nbsp;Global Plates&nbsp;•&nbsp;A Brighter Tomorrow
           </p>
         </div>

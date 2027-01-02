@@ -79,7 +79,7 @@ export default function ExploreVarietiesCarousel({
           </button>
           <Link
             href="/our-products"
-            className="inline-flex items-center gap-2 bg-[#0C5402] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#094002] transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 bg-[#0C5402] text-white text-[16px] font-semibold px-5 py-2.5 rounded-full hover:bg-[#094002] transition-colors shadow-sm"
           >
             View All
             <ArrowRight className="w-4 h-4" />
@@ -111,7 +111,7 @@ export default function ExploreVarietiesCarousel({
               className="group min-w-[360px] sm:min-w-[440px] max-w-[440px] bg-white rounded-2xl border border-[#E2EBD5] overflow-hidden hover:border-[#0C5402]/50 hover:shadow-lg transition-all duration-300 flex flex-row shrink-0"
             >
               <div className="w-40 sm:w-44 shrink-0 bg-[#F4F8EF] p-4 relative flex items-center justify-center border-r border-[#E2EBD5]">
-                <span className="absolute top-3 left-3 text-[11px] font-bold text-[#0C5402] bg-white px-2.5 py-0.5 rounded-full border border-[#C8DFC0]">
+                <span className="absolute top-3 left-3 product-badge text-[#0C5402] bg-white border border-[#C8DFC0]">
                   BNK-{item.code}
                 </span>
                 <Image
@@ -128,24 +128,24 @@ export default function ExploreVarietiesCarousel({
               </div>
 
               <div className="p-5 flex flex-col flex-1">
-                <div className="flex flex-wrap items-center gap-2 mb-2">
+                <div className="flex flex-wrap items-center gap-2 mb-2.5">
                   <span
-                    className="px-2.5 py-0.5 rounded-full text-[11px] font-bold"
+                    className="product-badge"
                     style={{ backgroundColor: item.tagBg, color: item.tagColor }}
                   >
                     {item.tag}
                   </span>
-                  <span className="text-[11px] font-semibold text-[#0C5402] uppercase tracking-wider">
+                  <span className="product-badge bg-[#F0F7E8] text-[#0C5402] border border-[#C8DFC0]">
                     {item.category}
                   </span>
                 </div>
                 <h3 className="subpage-h4 text-[#111] group-hover:text-[#0C5402] transition-colors leading-snug mb-1.5">
                   {item.name}
                 </h3>
-                <p className="text-xs text-[#666] mb-4">
+                <p className="product-meta mb-4">
                   {item.origin} • {item.grain}
                 </p>
-                <div className="mt-auto pt-3 border-t border-[#F0F4EA] flex items-center justify-between text-sm font-semibold text-[#0C5402]">
+                <div className="mt-auto pt-3 border-t border-[#F0F4EA] flex items-center justify-between text-[16px] font-semibold text-[#0C5402]">
                   <span>View Details</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>

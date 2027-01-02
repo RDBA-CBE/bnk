@@ -110,7 +110,7 @@ function TestingTabs() {
               </div>
               <div>
                 <span className="block subpage-h5 font-semibold text-[#0F2013]">{item.name}</span>
-                <span className="block leading-relaxed text-[#555] mt-1">{item.detail}</span>
+                <span className="block text-[16px] leading-relaxed text-[#555] mt-1">{item.detail}</span>
               </div>
             </div>
           ))}
@@ -158,7 +158,7 @@ function ProcessJourney() {
               }}
             >
               <span
-                className="text-[11px] font-bold uppercase tracking-widest"
+                className="text-[12px] font-semibold uppercase tracking-widest"
                 style={{ color: isOpen ? "#0C5402" : "rgba(207,239,84,0.8)" }}
               >
                 Step {stage.num}
@@ -183,14 +183,14 @@ function ProcessJourney() {
 
       <div className="grid overflow-hidden rounded-2xl border border-[#E0E8D8] bg-white shadow-[0_20px_60px_rgba(0,0,0,0.12)] xl:grid-cols-[1.05fr_0.95fr]">
         <div className="order-2 flex flex-col items-start p-6 sm:p-8 xl:order-1 xl:p-10">
-          <span className="rounded-full bg-[#F0F7E8] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#0C5402]">
+          <span className="product-badge bg-[#F0F7E8] text-[#0C5402]">
             Process stage {stage.num} of {processStages.length}
           </span>
           <h3 className="subpage-h3 mt-5 leading-tight text-[#0F2013]">
             {stage.title}
           </h3>
           <div className="mt-4 h-[3px] w-12 rounded-full bg-[#659C05]" />
-          <p className="subpage-card-description mt-5 leading-relaxed text-[#555]">
+          <p className="subpage-card-description mt-5 leading-relaxed text-[#444]">
             {stage.desc}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -198,7 +198,7 @@ function ProcessJourney() {
               <button
                 type="button"
                 onClick={() => goTo(active + 1)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#659C05] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#568D00]"
+                className="btn-primary transition-colors hover:bg-[#568D00]"
               >
                 Next: {processStages[active + 1].title}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -206,7 +206,7 @@ function ProcessJourney() {
             ) : (
               <Link
                 href="/contact"
-                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#659C05] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#568D00]"
+                className="btn-primary transition-colors hover:bg-[#568D00]"
               >
                 Request Quality Specs
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -231,7 +231,7 @@ function ProcessJourney() {
             className="absolute inset-0"
             style={{ background: "linear-gradient(180deg, transparent 48%, rgba(15,32,19,0.72) 100%)" }}
           />
-          <span className="absolute bottom-5 left-5 rounded-full border border-white/25 bg-[#0F2013]/65 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+          <span className="absolute bottom-5 left-5 product-badge border border-white/25 bg-[#0F2013]/65 text-white backdrop-blur-sm">
             Step {stage.num} · BNK Quality Process
           </span>
         </div>
@@ -272,7 +272,7 @@ export default function QualityPage() {
               <span style={{ color: "#0F4D25" }}>Quality</span>
             </div>
 
-            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full"
               style={{ backgroundColor: "rgba(15,77,37,0.08)", color: "#0F4D25", border: "1px solid rgba(15,77,37,0.2)" }}>
               <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#0F4D25" }} />
               Quality
@@ -304,7 +304,7 @@ export default function QualityPage() {
               <Link href="#testing" className="btn-primary inline-flex items-center gap-2">
                 Explore Testing <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="#process" className="btn-red-outline inline-flex items-center justify-center gap-2 !border-[#C5C4C4] !bg-white !px-6 !py-2.5 !text-[16px] sm:!text-[18px] xl:!text-[20px] !text-[#111] transition-colors hover:!bg-[#F7F7F7]">
+              <Link href="#process" className="btn-red-outline justify-center !border-[#C5C4C4] !bg-white !text-[#111] transition-colors hover:!bg-[#F7F7F7]">
                 Our Process
               </Link>
             </div>
@@ -317,7 +317,7 @@ export default function QualityPage() {
               <img src="/bkn/subpage/qty.webp" alt="BNK quality inspection" className="w-full h-full object-cover" />
               <div className="absolute inset-0"
                 style={{ background: "linear-gradient(to top, rgba(15,32,19,0.7) 0%, rgba(15,32,19,0.1) 50%, transparent 100%)" }} />
-              <div className="absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
+              <div className="absolute top-4 right-4 product-badge gap-2"
                 style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0C5402] inline-block" />
                 Quality Certified

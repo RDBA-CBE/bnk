@@ -46,7 +46,7 @@ export default function Infrastructure() {
               </div>
             </div>
 
-            <p className="tag-strip !text-[14px] sm:!text-[16px] lg:!text-[16px] xl:!text-[17px] text-green !font-bold">
+            <p className="tag-strip text-green">
               Processing&nbsp;•&nbsp;Storage&nbsp;•&nbsp;Milling&nbsp;•&nbsp;Dispatch
             </p>
 

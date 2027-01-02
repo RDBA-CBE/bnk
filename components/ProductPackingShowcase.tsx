@@ -51,7 +51,7 @@ export default function ProductPackingShowcase({
               priority
             />
           </div>
-          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-[#0C5402] border border-[#C8DFC0]">
+          <span className="product-badge bg-white text-[#0C5402] border border-[#C8DFC0]">
             {opt.label}
           </span>
         </div>

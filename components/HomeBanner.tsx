@@ -352,14 +352,14 @@ export default function HomeBanner() {
                 <>
                   <Link
                     href="/our-products"
-                    className="btn-red inline-flex w-full items-center justify-center gap-2 !bg-[#D92128] !px-6 !py-3 text-center !text-[16px] !font-semibold !text-white transition-colors hover:!bg-[#B91C22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D92128] sm:w-auto sm:!px-5 sm:!text-[18px] lg:!text-[18px] xl:!px-[30px] 2xl:!text-[20px]"
+                    className="btn-red w-full justify-center !bg-[#D92128] text-center !text-white transition-colors hover:!bg-[#B91C22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D92128] sm:w-auto"
                   >
                     Explore Our Products
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </Link>
                   <Link
                     href="/contact"
-                    className="btn-red-outline inline-flex w-full items-center justify-center gap-2 !border-[#C5C4C4] !bg-white !px-6 !py-2.5 text-center !text-[16px] !font-semibold !text-[#111] transition-colors hover:!bg-[#F7F7F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D92128] sm:w-auto sm:!px-5 sm:!text-[18px] xl:!px-[30px] xl:!text-[20px]"
+                    className="btn-red-outline w-full justify-center !border-[#C5C4C4] !bg-white text-center !text-[#111] transition-colors hover:!bg-[#F7F7F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D92128] sm:w-auto"
                   >
                     Bulk Order Enquiry
                   </Link>
@@ -367,7 +367,7 @@ export default function HomeBanner() {
               ) : (
                 <Link
                   href="/our-products"
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md !bg-[#0C5402] px-6 text-center !text-[16px] font-semibold !text-white transition-colors hover:!bg-[#094201] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C5402] sm:w-auto sm:!text-[18px] 2xl:!text-[20px]"
+                  className="btn-primary w-full justify-center !bg-[#0C5402] text-center !text-white transition-colors hover:!bg-[#094201] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C5402] sm:w-auto"
                 >
                   Explore Now
                   <ArrowRight className="w-4 h-4 shrink-0" />

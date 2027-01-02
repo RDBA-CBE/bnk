@@ -79,7 +79,7 @@ export default function PageHero({
               {cta && (
                 <Link
                   href={cta.href}
-                  className="subpage-hero__button btn-red inline-flex min-h-12 items-center justify-center gap-2 !font-semibold !text-[16px] sm:!text-[18px] lg:!text-[18px] 2xl:!text-[20px] !py-3 !px-6 sm:!px-5 xl:!px-[30px] text-center transition-transform hover:-translate-y-0.5"
+                  className="subpage-hero__button btn-red min-h-12 justify-center text-center transition-transform hover:-translate-y-0.5"
                 >
                   {cta.label}
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -88,7 +88,7 @@ export default function PageHero({
               {secondaryCta && (
                 <Link
                   href={secondaryCta.href}
-                  className="btn-red-outline inline-flex min-h-12 items-center justify-center gap-2 !bg-[#fff] !text-[16px] sm:!text-[18px] xl:!text-[20px] !font-semibold !py-2.5 !px-6 sm:!px-5 xl:!px-[30px] text-center"
+                  className="btn-red-outline min-h-12 justify-center !bg-[#fff] text-center"
                 >
                   {secondaryCta.label}
                 </Link>

@@ -73,7 +73,7 @@ function InfraHeroSlider() {
       ))}
       <div className="absolute inset-0"
         style={{ background: "linear-gradient(to top, rgba(15,32,19,0.7) 0%, rgba(15,32,19,0.1) 50%, transparent 100%)" }} />
-      <div className="absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
+      <div className="absolute top-4 right-4 product-badge gap-2"
         style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
         <span className="w-1.5 h-1.5 rounded-full bg-[#0C5402] inline-block" />
         {infraSlides[current].badge}
@@ -134,7 +134,7 @@ function ProcessSteps() {
               <Image src={s.img} alt={s.title} fill className="object-cover" sizes="40vw" />
               <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(15,32,19,0.5) 0%, transparent 50%)" }} />
               <div className="absolute bottom-6 left-6">
-                <span className="text-[13px] font-bold uppercase tracking-widest px-3 py-1 rounded-full"
+                <span className="product-badge"
                   style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
                   Step {s.num}
                 </span>
@@ -174,7 +174,7 @@ function ProcessSteps() {
             <div className="flex gap-6 items-start py-7 px-2 transition-all duration-300"
               style={{ backgroundColor: active === i ? "#F0F7E8" : "transparent" }}>
               <span
-                className="text-[13px] font-black tabular-nums shrink-0 mt-1 w-9 h-9 rounded-full flex items-center justify-center transition-colors duration-300"
+                className="text-[13px] font-semibold tabular-nums shrink-0 mt-1 w-9 h-9 rounded-full flex items-center justify-center transition-colors duration-300"
                 style={{
                   backgroundColor: active === i ? "#CFEF54" : "#E8F0E4",
                   color: "#0C5402",
@@ -252,7 +252,7 @@ export default function InfrastructurePage() {
               <span style={{ color: "#0F4D25" }}>Infrastructure</span>
             </div>
 
-            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full"
               style={{ backgroundColor: "rgba(15,77,37,0.08)", color: "#0F4D25", border: "1px solid rgba(15,77,37,0.2)" }}>
               <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#0F4D25" }} />
               Infrastructure
@@ -284,7 +284,7 @@ export default function InfrastructurePage() {
               <Link href="#units" className="btn-primary inline-flex items-center gap-2">
                 View Our Units <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/contact" className="btn-red-outline inline-flex items-center justify-center gap-2 !border-[#C5C4C4] !bg-white !px-6 !py-2.5 !text-[16px] sm:!text-[18px] xl:!text-[20px] !text-[#111] transition-colors hover:!bg-[#F7F7F7]">
+              <Link href="/contact" className="btn-red-outline justify-center !border-[#C5C4C4] !bg-white !text-[#111] transition-colors hover:!bg-[#F7F7F7]">
                 Enquire About Supply
               </Link>
             </div>
@@ -354,7 +354,7 @@ export default function InfrastructurePage() {
                           <path d="M5 12l4 4 8-8" stroke="#0C5402" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </div>
-                      <span className="font-medium">{item}</span>
+                      <span className="subpage-feature-label text-[#0F2013]">{item}</span>
                     </div>
                   ))}
                 </div>
@@ -403,17 +403,17 @@ export default function InfrastructurePage() {
                         style={{ fontSize: "clamp(48px, 7vw, 110px)", color: "rgba(207,239,84,0.1)", lineHeight: 0.85 }}>
                         {unit.num}
                       </span>
-                      <span className="inline-block xl:mt-4 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full"
+                      <span className="xl:mt-4 product-badge"
                         style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
                         {unit.badge}
                       </span>
                       <div className="flex xl:hidden flex-col gap-0.5 ml-auto">
-                        <span className="text-[11px] text-white/70 font-semibold uppercase tracking-widest">{unit.type}</span>
+                        <span className="text-[12px] text-white/70 font-semibold uppercase tracking-widest">{unit.type}</span>
                         <span className="text-[13px] text-white/80">{unit.location}</span>
                       </div>
                     </div>
                     <div className="hidden xl:flex flex-col gap-1 mt-5">
-                      <span className="text-[11px] text-white/70 font-semibold uppercase tracking-widest">{unit.type}</span>
+                      <span className="text-[12px] text-white/70 font-semibold uppercase tracking-widest">{unit.type}</span>
                       <span className="text-[14px] text-white/80">{unit.location}</span>
                     </div>
                   </div>
@@ -427,7 +427,7 @@ export default function InfrastructurePage() {
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {unit.features.map((f) => (
-                        <span key={f} className="text-[12px] font-medium px-3 py-1.5 rounded-full"
+                        <span key={f} className="text-[12px] font-semibold px-3 py-1.5 rounded-full"
                           style={{ background: "rgba(207,239,84,0.08)", color: "#CFEF54", border: "1px solid rgba(207,239,84,0.16)" }}>
                           {f}
                         </span>

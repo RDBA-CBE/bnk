@@ -206,7 +206,7 @@ function MilestonesTimeline() {
 function YearBadge({ year }: { year: string }) {
   return (
     <span
-      className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-widest px-3 py-1 rounded-full"
+      className="product-badge gap-1.5"
       style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}
     >
       <span className="w-1.5 h-1.5 rounded-full bg-[#0C5402] inline-block" />
@@ -249,7 +249,7 @@ export default function OurStoryPage() {
             </div>
 
             {/* Label pill */}
-            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+            <span className="hero-label inline-flex w-fit items-center gap-2 text-[12px] font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full"
               style={{ backgroundColor: "rgba(15,77,37,0.08)", color: "#0F4D25", border: "1px solid rgba(15,77,37,0.2)" }}>
               <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#0F4D25" }} />
               Our Story
@@ -290,7 +290,7 @@ export default function OurStoryPage() {
                 download
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-red-outline inline-flex items-center justify-center gap-2 !border-[#C5C4C4] !bg-white !px-6 !py-2.5 !text-[16px] sm:!text-[18px] xl:!text-[20px] !text-[#111] transition-colors hover:!bg-[#F7F7F7]"
+                className="btn-red-outline justify-center !border-[#C5C4C4] !bg-white !text-[#111] transition-colors hover:!bg-[#F7F7F7]"
               >
                 Download Brochure
               </a>
@@ -314,7 +314,7 @@ export default function OurStoryPage() {
               <div className="absolute inset-0"
                 style={{ background: "linear-gradient(to top, rgba(15,32,19,0.7) 0%, rgba(15,32,19,0.1) 50%, transparent 100%)" }} />
               {/* Corner badge */}
-              <div className="absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
+              <div className="absolute top-4 right-4 product-badge gap-2"
                 style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0C5402] inline-block" />
                 Est. 1984
@@ -353,11 +353,11 @@ export default function OurStoryPage() {
                 <p className="subpage-body leading-relaxed">
                   From paddy selection to processing, quality control and packaging, every step reflects our commitment to quality, consistency and customer satisfaction.
                 </p>
-                <div className="flex flex-wrap gap-4 mt-2">
+                <div className="flex flex-wrap items-center gap-6 mt-2">
                   <Link href="/our-products" className="btn-primary">
                     Explore Our Products <ArrowRight className="w-4 h-4" />
                   </Link>
-                  <Link href="/contact" className="btn-sec !text-black !font-[600] inline-flex items-center gap-2">
+                  <Link href="/contact" className="btn-sec !text-black">
                     Get in Touch <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -526,18 +526,18 @@ export default function OurStoryPage() {
               <AnimateIn key={card.tag} direction={i === 0 ? "left" : "right"}>
                 <div className="relative rounded-2xl p-8 xl:p-10 h-full overflow-hidden flex flex-col gap-5"
                   style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.15)" }}>
-                  <span className="inline-block text-[12px] font-bold uppercase tracking-widest px-3 py-1 rounded-full w-fit"
+                  <span className="product-badge w-fit"
                     style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
                     {card.tag}
                   </span>
                   <h3 className="subpage-h3 !text-white">{card.headline}</h3>
-                  {card.body && <p className="subpage-card-description subpage-body text-white/85 leading-relaxed flex-1">{card.body}</p>}
+                  {card.body && <p className="text-[17px] text-white/85 leading-relaxed flex-1">{card.body}</p>}
                   {card.bullets && (
                     <ul className="flex flex-col gap-3 flex-1">
                       {card.bullets.map((b) => (
                         <li key={b} className="flex gap-3 items-start">
-                          <span className="mt-[7px] w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: "#CFEF54" }} />
-                          <span className="subpage-card-description subpage-body text-white/85 leading-relaxed">{b}</span>
+                          <span className="mt-[9px] w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: "#CFEF54" }} />
+                          <span className="text-[17px] text-white/85 leading-relaxed">{b}</span>
                         </li>
                       ))}
                     </ul>
