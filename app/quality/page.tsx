@@ -57,65 +57,51 @@ const processStages = [
 ];
 
 function TestingTabs() {
-  const [active, setActive] = useState(0);
-  const cat = testingCategories[active];
-
   return (
-    <div className="flex flex-col gap-0">
-      {/* Tab bar */}
-      <div className="grid grid-cols-3 border-b border-[#E0E8D8] sm:flex sm:overflow-x-auto sm:no-scrollbar">
-        {testingCategories.map((c, i) => (
-          <button
-            key={c.id}
-            onClick={() => setActive(i)}
-            className="relative flex min-w-0 flex-col items-center justify-center gap-1 px-1 py-3 text-center text-[11px] font-semibold leading-tight transition-all duration-200 sm:flex-1 sm:flex-row sm:gap-2 sm:whitespace-nowrap sm:px-3 sm:py-4 sm:text-[15px] sm:min-w-[180px] xl:text-[17px]"
-            style={{ color: active === i ? "#0C5402" : "#555", backgroundColor: active === i ? "#F8FFF7" : "transparent" }}
-          >
-            <span className="shrink-0" style={{ color: active === i ? "#0C5402" : "#666" }}>{c.icon}</span>
-            <span className="min-w-0 break-words">{c.title}</span>
-            {active === i && <span className="absolute bottom-0 left-0 right-0 h-[3px] rounded-t-full" style={{ backgroundColor: "#CFEF54" }} />}
-          </button>
-        ))}
-      </div>
+    <div className="flex flex-col gap-5">
+      {testingCategories.map((cat) => (
+        <div
+          key={cat.id}
+          className="bg-white rounded-2xl border border-[#DCE5D0] p-6 md:p-8 flex flex-col lg:flex-row gap-6 lg:gap-10 items-start hover:border-[#0C5402]/40 hover:shadow-md transition-all duration-300"
+        >
+          {/* Left: Category Summary */}
+          <div className="lg:w-1/3 flex items-start gap-4">
+            <div className="w-11 h-11 rounded-xl bg-[#F0F7E8] text-[#0C5402] border border-[#C8DFC0] flex items-center justify-center shrink-0">
+              {cat.icon}
+            </div>
+            <div>
+              <h3 className="subpage-h4 !text-[#0F2013] mb-1.5">{cat.title}</h3>
+              <p className="subpage-card-description text-[#555] leading-relaxed">
+                {cat.desc}
+              </p>
+            </div>
+          </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-0 rounded-b-2xl overflow-hidden border border-t-0 border-[#E0E8D8]">
-        {/* Left: dark panel */}
-        <div className="flex flex-col justify-center p-8 sm:p-10 xl:p-12 gap-6"
-          style={{ background: "linear-gradient(135deg, #0F2013 0%, #0C5402 100%)" }}>
-          <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
-            {cat.icon}
-          </div>
-          <div>
-            <h3 className="subpage-h3 !text-white mb-2">{cat.title}</h3>
-            <p className="subpage-card-description leading-relaxed" style={{ color: "rgba(255,255,255,0.85)" }}>{cat.desc}</p>
-          </div>
-          <div className="grid grid-cols-2 gap-3 mt-2">
+          {/* Right: 2-Column Test Items */}
+          <div className="lg:w-2/3 w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
             {cat.items.map((item) => (
-              <div key={item.name} className="px-4 py-3 rounded-xl text-[13px] font-semibold"
-                style={{ backgroundColor: "rgba(207,239,84,0.1)", color: "#CFEF54", border: "1px solid rgba(207,239,84,0.18)" }}>
-                {item.name}
+              <div
+                key={item.name}
+                className="rounded-xl bg-[#FAFBF7] border border-[#EEF4E8] p-4 hover:border-[#0C5402]/30 hover:bg-white transition-all"
+              >
+                <div className="flex items-center gap-2.5 mb-1.5">
+                  <span className="w-5 h-5 rounded-full bg-[#CFEF54] text-[#0C5402] flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" fill="none" className="w-3 h-3">
+                      <path d="M5 12l4 4 8-8" stroke="#0C5402" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <p className="subpage-h5 text-[#0F2013]">
+                    {item.name}
+                  </p>
+                </div>
+                <p className="subpage-card-description text-[#555] leading-relaxed pl-7">
+                  {item.detail}
+                </p>
               </div>
             ))}
           </div>
         </div>
-
-        {/* Right: items list */}
-        <div className="flex flex-col justify-center p-6 sm:p-8 xl:p-10 gap-0 bg-[#F8FFF7]">
-          {cat.items.map((item) => (
-            <div key={item.name} className="flex gap-4 py-5 border-b border-[#E0E8D8] last:border-0 items-start">
-              <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5" style={{ backgroundColor: "#CFEF54" }}>
-                <svg viewBox="0 0 24 24" fill="none" className="w-3 h-3">
-                  <path d="M5 12l4 4 8-8" stroke="#0C5402" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-              <div>
-                <span className="block subpage-h5 font-semibold text-[#0F2013]">{item.name}</span>
-                <span className="block text-[16px] leading-relaxed text-[#555] mt-1">{item.detail}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+      ))}
     </div>
   );
 }

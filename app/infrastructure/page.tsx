@@ -346,7 +346,7 @@ export default function InfrastructurePage() {
                 <p className="leading-relaxed">
                   Our facilities use modern machinery and automated or semi-automated systems for rice processing, inspection and quality control. We also manage paddy sourcing, storage, and transportation from key procurement centres, including areas near the Cauvery Delta.
                 </p>
-                <div className="flex flex-col gap-3 mt-2">
+                <div className="flex flex-col gap-3 mt-2 hidden">
                   {["2 integrated processing units", "16 MT/hr combined capacity", "42 years of industry expertise"].map((item) => (
                     <div key={item} className="flex items-center gap-3">
                       <div className="w-5 h-5 rounded-full bg-[#CFEF54] flex items-center justify-center shrink-0">

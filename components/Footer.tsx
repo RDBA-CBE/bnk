@@ -98,8 +98,8 @@ export default function Footer() {
         <div className="site-footer__grid grid grid-cols-2 gap-8 md:grid-cols-[1fr_1fr_1fr] xl:grid-cols-[2fr_1fr_1fr_1.5fr] md:gap-10 max-[768px]:gap-x-5 max-[768px]:gap-y-8 max-[480px]:gap-6">
 
           {/* Brand */}
-          <div className="site-footer__brand flex flex-col justify-start gap-4 col-span-2 md:col-span-3 xl:col-span-1">
-            <img src="/bkn/logo-white.png" alt="BNK Logo" className="site-footer__logo h-16 w-auto object-contain" />
+          <div className="site-footer__brand flex flex-col items-start justify-start gap-4 col-span-2 md:col-span-3 xl:col-span-1">
+            <img src="/bkn/logo-white.png" alt="BNK Logo" className="site-footer__logo h-16 w-auto object-contain object-left self-start" />
             <h4 className="text-white !font-[400]  text-[22px] !mt-5">
               Premium Indian Rice Exporters
             </h4>

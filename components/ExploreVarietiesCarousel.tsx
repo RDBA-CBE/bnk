@@ -108,12 +108,9 @@ export default function ExploreVarietiesCarousel({
             <Link
               key={`${item.id}-${idx}`}
               href={`/our-products/${item.id}`}
-              className="group min-w-[360px] sm:min-w-[440px] max-w-[440px] bg-white rounded-2xl border border-[#E2EBD5] overflow-hidden hover:border-[#0C5402]/50 hover:shadow-lg transition-all duration-300 flex flex-row shrink-0"
+              className="group min-w-[260px] sm:min-w-[280px] max-w-[280px] bg-white rounded-xl border border-[#E2EBD5] overflow-hidden hover:border-[#0C5402]/50 hover:shadow-lg transition-all duration-300 flex flex-col shrink-0"
             >
-              <div className="w-40 sm:w-44 shrink-0 bg-[#F4F8EF] p-4 relative flex items-center justify-center border-r border-[#E2EBD5]">
-                <span className="absolute top-3 left-3 product-badge text-[#0C5402] bg-white border border-[#C8DFC0]">
-                  BNK-{item.code}
-                </span>
+              <div className="h-48 w-full bg-[#F6F8F2] p-3 flex items-center justify-center border-b border-[#EEF4E8]">
                 <Image
                   src={
                     packingOptionsById[item.id]?.[
@@ -121,32 +118,24 @@ export default function ExploreVarietiesCarousel({
                     ]?.src ?? item.image
                   }
                   alt={item.name}
-                  width={200}
-                  height={200}
-                  className="object-contain h-44 w-auto group-hover:scale-105 transition-transform duration-300"
+                  width={220}
+                  height={220}
+                  className="object-contain w-full h-full group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
 
-              <div className="p-5 flex flex-col flex-1">
-                <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                  <span
-                    className="product-badge"
-                    style={{ backgroundColor: item.tagBg, color: item.tagColor }}
-                  >
-                    {item.tag}
-                  </span>
-                  <span className="product-badge bg-[#F0F7E8] text-[#0C5402] border border-[#C8DFC0]">
-                    {item.category}
-                  </span>
-                </div>
-                <h3 className="subpage-h4 text-[#111] group-hover:text-[#0C5402] transition-colors leading-snug mb-1.5">
+              <div className="p-4 flex flex-col flex-1">
+                <span className="section-label-sec !mb-1">
+                  {item.category}
+                </span>
+                <h3 className="subpage-h4 text-[#111] group-hover:text-[#0C5402] transition-colors leading-snug mb-1">
                   {item.name}
                 </h3>
-                <p className="product-meta mb-4">
+                <p className="text-xs text-[#666] mb-4">
                   {item.origin} • {item.grain}
                 </p>
-                <div className="mt-auto pt-3 border-t border-[#F0F4EA] flex items-center justify-between text-[16px] font-semibold text-[#0C5402]">
-                  <span>View Details</span>
+                <div className="mt-auto pt-3 border-t border-[#F0F4EA] flex items-center justify-between text-[13px] font-semibold text-[#0C5402]">
+                  <span>Explore Variety</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>

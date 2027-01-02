@@ -21,13 +21,13 @@ export default function ProductPackingShowcase({
 
   if (options.length === 1) {
     return (
-      <div className="w-full max-w-xs mx-auto flex items-center justify-center py-2">
+      <div className="w-full max-w-sm mx-auto flex items-center justify-center py-2">
         <Image
           src={options[0].src}
           alt={productName}
-          width={280}
-          height={280}
-          className="object-contain w-full h-auto drop-shadow-md"
+          width={360}
+          height={360}
+          className="object-contain w-full h-auto drop-shadow-lg"
           priority
         />
       </div>
@@ -35,23 +35,23 @@ export default function ProductPackingShowcase({
   }
 
   return (
-    <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+    <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
       {options.map((opt) => (
         <div
           key={opt.label}
-          className="group rounded-xl bg-[#FAFBF7] border border-[#E6ECD8] p-3 flex flex-col items-center justify-between hover:border-[#0C5402]/40 hover:shadow-sm transition-all"
+          className="group rounded-2xl bg-[#F8FAF5] border border-[#E6ECD8] p-3 flex flex-col items-center justify-between hover:bg-white hover:border-[#0C5402]/40 hover:shadow-md transition-all"
         >
-          <div className="w-full h-28 flex items-center justify-center mb-2">
+          <div className="w-full h-64 sm:h-72 md:h-80 flex items-center justify-center mb-2">
             <Image
               src={opt.src}
               alt={`${productName} - ${opt.label}`}
-              width={140}
-              height={180}
-              className="object-contain h-full w-auto group-hover:scale-105 transition-transform duration-300"
+              width={320}
+              height={360}
+              className="object-contain h-full w-full drop-shadow-md group-hover:scale-105 transition-transform duration-300"
               priority
             />
           </div>
-          <span className="product-badge bg-white text-[#0C5402] border border-[#C8DFC0]">
+          <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-white text-[#0C5402] border border-[#C8DFC0]">
             {opt.label}
           </span>
         </div>

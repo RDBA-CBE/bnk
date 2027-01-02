@@ -127,56 +127,75 @@ function ProductExplorer() {
     () => filterProductsByMarket(market, products),
     [market],
   );
+  const [selectedCategory, setSelectedCategory] = useState<string>("All varieties");
+
+  const categories = useMemo(
+    () => ["All varieties", ...Array.from(new Set(marketProducts.map((p) => p.category)))],
+    [marketProducts],
+  );
+
+  const visibleProducts = useMemo(
+    () =>
+      selectedCategory === "All varieties"
+        ? marketProducts
+        : marketProducts.filter((p) => p.category === selectedCategory),
+    [marketProducts, selectedCategory],
+  );
 
   return (
-    <div className="flex flex-col gap-8">
-      {/* Product-Focused Horizontal Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {marketProducts.map((p) => (
+    <div className="flex flex-col gap-6">
+      {/* Category Filter Tabs */}
+      <div className="flex flex-wrap items-center gap-7 border-b border-[#E2EBD5]">
+        {categories.map((cat) => {
+          const isActive = selectedCategory === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`pb-3.5 text-base font-semibold transition-colors border-b-2 -mb-px ${
+                isActive
+                  ? "border-[#0C5402] text-[#0C5402]"
+                  : "border-transparent text-[#666] hover:text-[#111]"
+              }`}
+            >
+              {cat}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Product Showcase Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {visibleProducts.map((p) => (
           <Link
             key={p.id}
             href={`/our-products/${p.id}`}
-            className="group bg-white rounded-2xl border border-[#E2EBD5] overflow-hidden hover:border-[#0C5402]/50 hover:shadow-lg transition-all duration-300 flex flex-col sm:flex-row"
+            className="group bg-white rounded-xl border border-[#E2EBD5] overflow-hidden hover:border-[#0C5402]/50 hover:shadow-lg transition-all duration-300 flex flex-col"
           >
-            <div className="sm:w-48 md:w-52 shrink-0 bg-[#F4F8EF] p-5 relative flex items-center justify-center border-b sm:border-b-0 sm:border-r border-[#E2EBD5]">
-              <span className="absolute top-3 left-3 product-badge text-[#0C5402] bg-white border border-[#C8DFC0]">
-                BNK-{p.code}
-              </span>
+            <div className="h-60 sm:h-64 w-full bg-[#F6F8F2] p-2 flex items-center justify-center border-b border-[#EEF4E8]">
               <Image
                 src={p.image}
                 alt={p.name}
-                width={180}
-                height={180}
-                className="object-contain h-40 w-auto group-hover:scale-105 transition-transform duration-300"
+                width={340}
+                height={300}
+                className="object-contain w-full h-full group-hover:scale-105 transition-transform duration-300"
               />
             </div>
 
-            <div className="p-6 flex flex-col flex-1">
-              <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                <span
-                  className="product-badge"
-                  style={{ backgroundColor: p.tagBg, color: p.tagColor }}
-                >
-                  {p.tag}
-                </span>
-                <span className="product-badge bg-[#F0F7E8] text-[#0C5402] border border-[#C8DFC0]">
-                  {p.category}
-                </span>
-              </div>
-
+            <div className="p-4 flex flex-col flex-1">
+              <span className="section-label-sec !mb-1">
+                {p.category}
+              </span>
               <h3 className="subpage-h4 text-[#111] group-hover:text-[#0C5402] transition-colors mb-1">
                 {p.name}
               </h3>
-              <p className="product-meta mb-3">
+              <p className="text-xs text-[#666] mb-4">
                 {p.origin} • {p.grain}
               </p>
-              <p className="text-[16px] leading-relaxed text-[#444] line-clamp-2 mb-4">
-                {p.intro}
-              </p>
-
-              <div className="mt-auto pt-3 border-t border-[#F0F4EA] flex items-center justify-between text-[16px] font-semibold text-[#0C5402]">
-                <span>View Product Details</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <div className="mt-auto pt-3 border-t border-[#F0F4EA] flex items-center justify-between text-[13px] font-semibold text-[#0C5402]">
+                <span>Explore Variety</span>
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </div>
             </div>
           </Link>
@@ -642,7 +661,7 @@ export default function OurProductsPage() {
       <PackagingSection />
 
       {/* ── Private label CTA ── */}
-      <section className="relative w-full overflow-hidden section-pad" style={{ backgroundColor: "#F8FFF7" }}>
+      <section className="hidden relative w-full overflow-hidden section-pad" style={{ backgroundColor: "#F8FFF7" }}>
 
         {/* Background image with dark overlay */}
         {/* <div className="absolute inset-0">
@@ -658,89 +677,35 @@ export default function OurProductsPage() {
           style={{ background: "radial-gradient(circle, #CFEF54 0%, transparent 65%)" }} />
 
         <div className="section-wid relative z-10">
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 xl:gap-20 items-center">
+          <div className="relative overflow-hidden bg-gradient-to-r from-[#0A3D02] via-[#0C5402] to-[#146B06] text-white rounded-3xl p-6 md:p-7 shadow-xl flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#CFEF54]/15 blur-3xl"
+            />
 
             {/* Left: text */}
-            <AnimateIn direction="left">
-              <div className="flex flex-col gap-6">
-                <span className="product-badge gap-2 w-fit"
-                  style={{ backgroundColor: "#0C5402", color: "#CFEF54" }}>
-                  <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#CFEF54" }} />
-                  Private Label & Export
-                </span>
+            <div className="relative z-10 flex flex-col gap-3 max-w-2xl">
+              <span className="product-badge gap-2 w-fit"
+                style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
+                <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: "#0C5402" }} />
+                Private Label &amp; Export
+              </span>
 
-                <h2 className="section-ti text-[#0F2013]">
-                  Want These Varieties<br />
-                  <span className="text-green">Under Your Brand?</span>
-                </h2>
+              <h2 className="section-ti !text-white">
+                Want These Varieties <span className="text-[#CFEF54]">Under Your Brand?</span>
+              </h2>
 
-                <p className="text-black leading-relaxed max-w-lg subpage-body">
-                  All fifteen varieties are available for private label packing. Tell us your variety, pack size and target market — we’ll handle the rest.
-                </p>
+              <p className="text-white/85 leading-relaxed subpage-body">
+                All varieties are available for private label packing. Tell us your variety, pack size and target market — we’ll handle the rest.
+              </p>
+            </div>
 
-                {/* Trust points */}
-                <div className="flex flex-col gap-3">
-                  {[
-                    "Custom branding & label design support",
-                    "Custom pack sizes for retail & bulk",
-                    "Export-ready documentation & compliance",
-                    "Flexible MOQ for new market entry",
-                  ].map((pt) => (
-                    <div key={pt} className="flex items-center gap-3">
-                      <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: "#0C5402" }} />
-                      <span className="subpage-feature-label text-[#111]">{pt}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-6 mt-2">
-                  <Link href="/private-label" className="btn-primary inline-flex items-center gap-2">
-                    Explore Private Label <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <Link href="/contact" className="btn-sec inline-flex items-center gap-2">
-                    Get in Touch <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </div>
-            </AnimateIn>
-
-            {/* Right: two action cards */}
-            <AnimateIn direction="right">
-              <div className="flex flex-col gap-4">
-
-                {/* Card 1 — Private Label */}
-                <div className="relative rounded-2xl overflow-hidden bg-white"
-                  style={{ border: "1px solid #E4EDE0", boxShadow: "0 4px 24px rgba(15,32,19,0.07)" }}>
-                  <div className="p-7 flex flex-col gap-3">
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: "#CFEF54" }}>
-                      <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" stroke="#0C5402" strokeWidth="2" strokeLinecap="round" /><path d="M16 3H8L6 7h12l-2-4z" stroke="#0C5402" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    </div>
-                    <h4 className="subpage-h4">Private Label Packing</h4>
-                    <p className="subpage-card-description leading-relaxed text-[#555]">Your brand, our quality. We pack all fifteen varieties under your label with full export compliance.</p>
-                    <Link href="/private-label" className="inline-flex items-center gap-1.5 text-[16px] font-semibold mt-1 text-green">
-                      Learn more <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                  <div className="absolute bottom-0 left-0 right-0 h-[3px]" style={{ background: "linear-gradient(to right, #CFEF54, transparent)" }} />
-                </div>
-
-                {/* Card 2 — Request Sample */}
-                <div className="relative rounded-2xl overflow-hidden bg-white"
-                  style={{ border: "1px solid #E4EDE0", boxShadow: "0 4px 24px rgba(15,32,19,0.07)" }}>
-                  <div className="p-7 flex flex-col gap-3">
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: "#F0F7E8", border: "1px solid #C8DFC0" }}>
-                      <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z" stroke="#0C5402" strokeWidth="2" /><path d="M12 8v4l3 3" stroke="#0C5402" strokeWidth="2" strokeLinecap="round" /></svg>
-                    </div>
-                    <h4 className="subpage-h4">Request a Sample</h4>
-                    <p className="subpage-card-description leading-relaxed text-[#555]">Evaluate quality before you commit. We ship samples of any variety to qualified buyers worldwide.</p>
-                    <Link href="/contact" className="inline-flex items-center gap-1.5 text-[16px] font-semibold mt-1 text-[#0C5402] hover:text-green transition-colors">
-                      Contact us <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </div>
-
-              </div>
-            </AnimateIn>
+            {/* Right: CTA */}
+            <div className="relative z-10 shrink-0">
+              <Link href="/private-label" className="btn-primary !bg-[#CFEF54] !text-[#0C5402] hover:!bg-[#dbf573] inline-flex items-center gap-2 !py-3">
+                Explore Private Label <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

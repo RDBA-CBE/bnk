@@ -68,9 +68,6 @@ export default async function ProductDetailPage({
                 >
                   {product.tag}
                 </span>
-                <span className="product-badge bg-white text-[#0C5402] border border-[#C8DFC0]">
-                  BNK-{product.code}
-                </span>
                 <span className="product-badge bg-[#F0F7E8] text-[#0C5402] border border-[#C8DFC0]">
                   {product.category}
                 </span>
@@ -160,42 +157,113 @@ export default async function ProductDetailPage({
       </section>
 
       {/* Main Details Grid */}
-      <section className="py-14 bg-[#FAFBF7]">
-        <div className="section-wrap px-[5%] grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Left Column: Features, Pack Sizes, Packaging */}
-        <div className="lg:col-span-5 flex flex-col gap-6">
-          <div className="bg-white rounded-2xl border border-[#E2EBD5] p-6 md:p-7">
-            <h2 className="subpage-h4 !text-[#0C5402] !mb-4">Key Features</h2>
-            <ul className="flex flex-col gap-3">
-              {product.features.map((feature) => (
-                <li key={feature} className="flex items-start gap-3">
-                  <span className="mt-0.5 w-5 h-5 rounded-full bg-[#CFEF54] flex items-center justify-center shrink-0">
-                    <Check className="w-3 h-3 text-[#0C5402] stroke-[3]" />
+      <section className="py-12 bg-[#FAFBF7]">
+        <div className="section-wrap px-[5%] flex flex-col gap-6">
+          {/* Row 1: Key Features + Packaging (Left) | Nutritional Information (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-5 flex flex-col gap-6">
+              <div className="bg-white rounded-2xl border border-[#E2EBD5] p-6 flex-1">
+                <h2 className="subpage-h4 !text-[#0C5402] !mb-4">Key Features</h2>
+                <ul className="flex flex-col gap-3">
+                  {product.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-start gap-3"
+                    >
+                      <span className="mt-0.5 w-5 h-5 rounded-full bg-[#CFEF54] flex items-center justify-center shrink-0">
+                        <Check className="w-3 h-3 text-[#0C5402] stroke-[3]" />
+                      </span>
+                      <span className="subpage-card-description text-[#222] leading-relaxed">
+                        {feature}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="bg-white rounded-2xl border border-[#E2EBD5] p-6">
+                <h2 className="subpage-h4 !text-[#0C5402] !mb-3">Packaging</h2>
+                <p className="subpage-card-description text-[#333] leading-relaxed">
+                  {details.packaging}
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="bg-white rounded-2xl border border-[#E2EBD5] p-6 md:p-7 h-full">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <h2 className="subpage-h4 !text-[#0C5402]">
+                    Nutritional Information
+                  </h2>
+                  <span className="text-xs font-medium text-[#666] bg-[#F7FAF4] px-3 py-1 rounded-full border border-[#E2EBD5]">
+                    Per Serving
                   </span>
-                  <span className="subpage-card-description text-[#222] leading-relaxed">
-                    {feature}
-                  </span>
-                </li>
-              ))}
-            </ul>
+                </div>
+
+                {details.nutrition ? (
+                  <>
+                    <div className="grid grid-cols-3 gap-3 mb-4">
+                      {["Energy", "Protein", "Total Carbohydrate"].map((key) => {
+                        const item = details.nutrition?.find((r) => r.nutrient === key);
+                        if (!item) return null;
+                        return (
+                          <div
+                            key={key}
+                            className="rounded-xl bg-[#F4F8EF] border border-[#E2EBD5] p-3 text-center"
+                          >
+                            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0C5402]">
+                              {key === "Total Carbohydrate" ? "Carbs" : key}
+                            </p>
+                            <p className="text-base md:text-lg font-bold text-[#111] mt-0.5">
+                              {item.value}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 rounded-xl border border-[#E8EFE0] bg-[#FAFBF8] px-4 py-2">
+                      {details.nutrition.map((row) => (
+                        <div
+                          key={row.nutrient}
+                          className="flex items-center justify-between py-2 border-b border-[#EEF4E8] text-xs md:text-sm"
+                        >
+                          <span className="font-medium text-[#222]">{row.nutrient}</span>
+                          <span className="text-[#111] font-semibold">
+                            {row.value}{" "}
+                            <span className="text-[#666] font-normal">({row.percent})</span>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <div className="rounded-xl bg-[#F7FAF4] border border-[#E2EBD5] p-6 text-sm text-[#555]">
+                    Nutritional information for this variety will be updated soon.
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-[#E2EBD5] p-6 md:p-7">
-            <h2 className="subpage-h4 !text-[#0C5402] !mb-4">
-              Available Pack Sizes
-            </h2>
-            <div className="flex flex-wrap gap-2 mb-4">
-              {(packingOptionsById[product.id]
-                ? packingOptionsById[product.id].map((opt) => opt.label)
-                : details.packSizes
-              ).map((size) => (
-                <span
-                  key={size}
-                  className="product-badge bg-[#F7FAF4] border border-[#C8DFC0] text-[#0C5402]"
-                >
-                  {size}
-                </span>
-              ))}
+          {/* Row 2: Available Pack Sizes (Full Width) */}
+          <div className="bg-white rounded-2xl border border-[#E2EBD5] p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h2 className="subpage-h4 !text-[#0C5402]">
+                Available Pack Sizes
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {(packingOptionsById[product.id]
+                  ? packingOptionsById[product.id].map((opt) => opt.label)
+                  : details.packSizes
+                ).map((size) => (
+                  <span
+                    key={size}
+                    className="px-3 py-1 rounded-full bg-[#F7FAF4] border border-[#C8DFC0] text-xs font-semibold text-[#0C5402]"
+                  >
+                    {size}
+                  </span>
+                ))}
+              </div>
             </div>
             {packingOptionsById[product.id] && (
               <ProductPackingShowcase
@@ -206,105 +274,27 @@ export default async function ProductDetailPage({
             )}
           </div>
 
-          <div className="bg-white rounded-2xl border border-[#E2EBD5] p-6 md:p-7">
-            <h2 className="subpage-h4 !text-[#0C5402] !mb-4">Packaging</h2>
-            <p className="subpage-card-description text-[#333] leading-relaxed">
-              {details.packaging}
-            </p>
-          </div>
-
-          <div className="bg-[#0C5402] text-white rounded-2xl p-6 md:p-7 flex flex-col justify-between flex-1">
+          {/* Row 3: Bulk & Private Label CTA (Single Row) */}
+          <div className="bg-[#0C5402] text-white rounded-2xl p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-widest text-[#CFEF54] mb-2">
-                Bulk & Private Label
+              <p className="text-xs font-bold uppercase tracking-widest text-[#CFEF54] mb-1.5">
+                Bulk &amp; Private Label
               </p>
-              <h3 className="subpage-h4 !text-white mb-2">
+              <h3 className="subpage-h4 !text-white mb-1.5">
                 Custom Export Supply
               </h3>
-              <p className="subpage-card-description !text-white/85 leading-relaxed mb-5">
+              <p className="subpage-card-description !text-white/85">
                 Available for bulk container orders and custom private-label branding tailored to your target market.
               </p>
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 text-[16px] font-semibold text-[#CFEF54] hover:underline w-fit"
+              className="btn-primary !bg-[#CFEF54] !text-[#0C5402] hover:!bg-[#dbf573] inline-flex items-center gap-2 shrink-0"
             >
               Request Export Quote
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-        </div>
-
-        {/* Right Column: Nutritional Information */}
-        <div className="lg:col-span-7">
-          <div className="bg-white rounded-2xl border border-[#E2EBD5] p-6 md:p-8 h-full">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-              <h2 className="subpage-h4 !text-[#0C5402]">
-                Nutritional Information
-              </h2>
-              <span className="product-badge text-[#555] bg-[#F7FAF4] border border-[#E2EBD5]">
-                Per Serving
-              </span>
-            </div>
-
-            {details.nutrition ? (
-              <>
-                <div className="grid grid-cols-3 gap-3 mb-5">
-                  {["Energy", "Protein", "Total Carbohydrate"].map((key) => {
-                    const item = details.nutrition?.find((r) => r.nutrient === key);
-                    if (!item) return null;
-                    return (
-                      <div
-                        key={key}
-                        className="rounded-xl bg-[#F4F8EF] border border-[#E2EBD5] p-3 text-center"
-                      >
-                        <p className="text-[12px] font-semibold uppercase tracking-wider text-[#0C5402]">
-                          {key === "Total Carbohydrate" ? "Carbs" : key}
-                        </p>
-                        <p className="text-base md:text-lg font-bold text-[#111] mt-0.5">
-                          {item.value}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-                <div className="overflow-x-auto rounded-xl border border-[#E8EFE0]">
-                <table className="w-full text-left text-sm">
-                  <thead>
-                    <tr className="bg-[#F0F7E8] text-[#0C5402] border-b border-[#D8E8CC]">
-                      <th className="py-3 px-4 font-semibold">Nutrient</th>
-                      <th className="py-3 px-4 font-semibold">Value</th>
-                      <th className="py-3 px-4 font-semibold text-right">% Daily Value</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {details.nutrition.map((row, idx) => (
-                      <tr
-                        key={row.nutrient}
-                        className={`border-b border-[#EEF4E8] last:border-0 ${
-                          idx % 2 === 1 ? "bg-[#FAFBF8]" : "bg-white"
-                        }`}
-                      >
-                        <td className="py-2.5 px-4 font-medium text-[#222]">
-                          {row.nutrient}
-                        </td>
-                        <td className="py-2.5 px-4 text-[#222]">{row.value}</td>
-                        <td className="py-2.5 px-4 text-[#555] text-right">
-                          {row.percent}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              </>
-            ) : (
-              <div className="rounded-xl bg-[#F7FAF4] border border-[#E2EBD5] p-6 text-sm text-[#555]">
-                Nutritional information for this variety will be updated soon.
-              </div>
-            )}
-          </div>
-        </div>
         </div>
       </section>
 
