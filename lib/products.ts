@@ -53,10 +53,15 @@ export const packingOptionsById: Record<string, PackingOption[]> = {
     { label: "26 Kg", src: "/bkn/products/Packing/bnk-thanjavur-ponni-boiled-rice/26Kg.webp" },
   ],
   "long-grain-parboiled": [
-    { label: "5 Kg", src: "/bkn/products/Packing/bnk-thanjavur-ponni-boiled-rice/5Kg.webp" },
-    { label: "10 Kg", src: "/bkn/products/Packing/bnk-thanjavur-ponni-boiled-rice/10Kg.webp" },
-    { label: "18 Kg", src: "/bkn/products/Packing/bnk-thanjavur-ponni-boiled-rice/18Kg.webp" },
-    { label: "26 Kg", src: "/bkn/products/Packing/bnk-thanjavur-ponni-boiled-rice/26Kg.webp" },
+    { label: "4 Kg", src: "/bkn/products/Packing/long-grain-par-boiled-rice/4Kg.webp" },
+    { label: "10 Kg", src: "/bkn/products/Packing/long-grain-par-boiled-rice/10Kg.webp" },
+    { label: "18 Kg", src: "/bkn/products/Packing/long-grain-par-boiled-rice/18Kg.webp" },
+  ],
+  "vadi-matta": [
+    { label: "5 Kg", src: "/bkn/products/Packing/bnk-vadi-matta-rice/5Kg.webp" },
+    { label: "10 Kg", src: "/bkn/products/Packing/bnk-vadi-matta-rice/10Kg.webp" },
+    { label: "18 Kg", src: "/bkn/products/Packing/bnk-vadi-matta-rice/18Kg.webp" },
+    { label: "26 Kg", src: "/bkn/products/Packing/bnk-vadi-matta-rice/26Kg.webp" },
   ],
   "jeerakasala": [
     { label: "5 Kg", src: "/bkn/products/Packing/jeerakasala-rice/5Kg.webp" },
@@ -250,7 +255,7 @@ export const products: Product[] = [
       "Nutrient-retaining parboiled process",
       "Ideal for biryanis and everyday meals",
     ],
-    image: "/bkn/products/byclient/Thanjavur-Ponni-Boiled-Rice.webp",
+    image: "/bkn/products/byclient/long-grain-par-boiled-rice.webp",
   },
   {
     id: "indian-long-grain-basmati",
@@ -364,7 +369,7 @@ export const products: Product[] = [
       "Suitable for regional cuisines",
       "Complements curries and traditional meals",
     ],
-    image: "/bkn/products/Vadi-Matta-Rice.webp",
+    image: "/bkn/products/byclient/bnk-vadi-matta-rice.webp",
   },
   {
     id: "palakkadan-matta",

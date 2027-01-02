@@ -77,7 +77,7 @@ export default function PrivateLabelPage() {
           <div className="relative xl:flex-1 w-full xl:w-auto">
             <div className="absolute -inset-3 rounded-2xl opacity-20 pointer-events-none" style={{ border: "1px solid #CFEF54" }} />
             <div className="relative rounded-2xl overflow-hidden" style={{ height: "clamp(260px,38vw,520px)" }}>
-              <img src="/bkn/subpage/hero/product-hero-section1.webp" alt="BNK private label packaging" className="w-full h-full object-cover" />
+              <img src="/bkn/infrastructure/bnk-rice-packaging-conveyor-system.webp" alt="BNK private label packaging" className="w-full h-full object-cover" />
               <div className="absolute inset-0"
                 style={{ background: "linear-gradient(to top, rgba(15,32,19,0.7) 0%, rgba(15,32,19,0.1) 50%, transparent 100%)" }} />
               <div className="absolute top-4 right-4 product-badge gap-2"

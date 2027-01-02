@@ -300,7 +300,7 @@ export default function QualityPage() {
           <div className="relative xl:flex-1 w-full xl:w-auto">
             <div className="absolute -inset-3 rounded-2xl opacity-20 pointer-events-none" style={{ border: "1px solid #CFEF54" }} />
             <div className="relative rounded-2xl overflow-hidden" style={{ height: "clamp(260px,38vw,520px)" }}>
-              <img src="/bkn/subpage/qty.webp" alt="BNK quality inspection" className="w-full h-full object-cover" />
+              <img src="/bkn/infrastructure/bnk-rice-quality-testing-inspection.webp" alt="BNK quality inspection" className="w-full h-full object-cover" />
               <div className="absolute inset-0"
                 style={{ background: "linear-gradient(to top, rgba(15,32,19,0.7) 0%, rgba(15,32,19,0.1) 50%, transparent 100%)" }} />
               <div className="absolute top-4 right-4 product-badge gap-2"
@@ -343,7 +343,7 @@ export default function QualityPage() {
             </AnimateIn>
             <AnimateIn direction="right">
               <div className="relative rounded-xl overflow-hidden">
-                <img src="/bkn/subpage/sortex.webp" alt="BNK rice quality" className="w-full object-cover rounded-xl" />
+                <img src="/bkn/infrastructure/bnk-buhler-sortex-machine.webp" alt="BNK rice quality" className="w-full object-cover rounded-xl" />
               </div>
             </AnimateIn>
           </div>
@@ -359,13 +359,13 @@ export default function QualityPage() {
         />
         <div className="section-wid relative z-10">
           <AnimateIn direction="up">
-            <div className="flex flex-col gap-3 mb-10">
-              <h3 className="section-label">Testing & Inspection</h3>
+            <h3 className="section-label !mb-4">Testing &amp; Inspection</h3>
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-10">
               <h2 className="section-ti">
                 How We Test<br />
                 <span className="text-green">Every Batch</span>
               </h2>
-              <p className="leading-relaxed max-w-2xl text-black">
+              <p className="subpage-body leading-relaxed max-w-xl text-black">
                 Select a testing category to explore what we check and why it matters for product quality and consistency.
               </p>
             </div>
@@ -380,13 +380,13 @@ export default function QualityPage() {
       <section id="process" className="w-full bg-[#0F2013] section-pad darkbg-g">
         <div className="section-wid">
           <AnimateIn direction="up">
-            <div className="flex flex-col gap-3 mb-10">
-              <h3 className="section-label !text-[#CFEF54] !border-[#CFEF54]/20">Our Process</h3>
+            <h3 className="section-label !mb-4 !text-[#CFEF54] !border-[#CFEF54]/20">Our Process</h3>
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-10">
               <h2 className="section-ti !text-white">
                 From Paddy to<br />
                 <span style={{ color: "#CFEF54" }}>Final Pack</span>
               </h2>
-              <p className="leading-relaxed max-w-2xl" style={{ color: "rgba(255,255,255,0.85)" }}>
+              <p className="subpage-body leading-relaxed max-w-xl" style={{ color: "rgba(255,255,255,0.85)" }}>
                 Step through each stage of our rice processing journey — from paddy procurement to final dispatch.
               </p>
             </div>

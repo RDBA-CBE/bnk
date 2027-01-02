@@ -365,7 +365,7 @@ export default function OurStoryPage() {
             </AnimateIn>
             <AnimateIn direction="right">
               <div className="relative rounded-xl overflow-hidden">
-                <img src="/bkn/subpage/b2.webp" alt="BNK rice processing facility" className="w-full h-full object-cover rounded-xl" />
+                <img src="/bkn/infrastructure/bnk-rice-processing-facility.webp" alt="BNK rice processing facility" className="w-full h-full object-cover rounded-xl" />
               </div>
             </AnimateIn>
           </div>

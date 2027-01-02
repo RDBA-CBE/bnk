@@ -22,19 +22,19 @@ const units = [
     num: "01", name: "Unit 1", badge: "Fully Automated", location: "Puducherry", type: "Fully Automated",
     desc: "Our flagship export unit integrates automated rice milling, parboiling, processing and packaging. It uses Buhler technology from Germany and PLC systems to support efficient and consistent operations, along with captive power facilities for production continuity.",
     features: ["Automated rice milling", "Parboiling & processing", "Buhler (Germany) technology", "PLC systems", "Captive power facility", "White, parboiled & brown rice"],
-    img: "/bkn/subpage/mill.webp",
+    img: "/bkn/infrastructure/bnk-rice-mill-infrastructure.webp",
   },
   {
     num: "02", name: "Unit 2", badge: "Fully Integrated", location: "Puducherry", type: "Fully Automated",
     desc: "Located in Tamil Nadu, Unit 2 is a fully integrated manufacturing facility with automated systems for rice milling, parboiling, processing and packing operations. Supported by paddy storage, rice-feeder storage and drying infrastructure, the facility allows us to meet different customer requirements.",
     features: ["Automated milling & parboiling", "Processing & packing", "Paddy storage", "Rice-feeder storage", "Drying infrastructure"],
-    img: "/bkn/subpage/u2.webp",
+    img: "/bkn/infrastructure/bnk-rice-processing-facility.webp",
   },
   {
     num: "03", name: "Units 3 & 4", badge: "Semi-Automated", location: "Puducherry & Tamil Nadu", type: "Semi-Automated",
     desc: "Units 3 and 4 have semi-automated systems for rice milling, parboiling and processing operations. With supporting storage and drying facilities, these units contribute to our overall production capabilities and operational efficiency.",
     features: ["Semi-automated milling", "Parboiling & processing", "Storage facilities", "Drying infrastructure", "Operational efficiency"],
-    img: "/bkn/subpage/u3.webp",
+    img: "/bkn/infrastructure/bnk-rice-milling-machinery.webp",
   },
 ];
 
@@ -47,9 +47,12 @@ const certs = [
 ];
 
 const infraSlides = [
-  { img: "/bkn/subpage/u1.webp", label: "Unit 1 — Puducherry", badge: "Fully Automated" },
-  { img: "/bkn/subpage/u2.webp", label: "Unit 2 — Tamil Nadu", badge: "Fully Integrated" },
-  { img: "/bkn/subpage/u3.webp", label: "Units 3 & 4", badge: "Semi-Automated" },
+  { img: "/bkn/infrastructure/bnk-rice-mill-infrastructure.webp", label: "Unit 1 — Puducherry", badge: "Fully Automated" },
+  { img: "/bkn/infrastructure/bnk-rice-processing-facility.webp", label: "Unit 2 — Tamil Nadu", badge: "Fully Integrated" },
+  { img: "/bkn/infrastructure/bnk-buhler-sortex-machine.webp", label: "Buhler Sortex & Milling", badge: "Precision Tech" },
+  { img: "/bkn/infrastructure/bnk-grain-handling-system.webp", label: "Grain Handling System", badge: "Automated Flow" },
+  { img: "/bkn/infrastructure/bnk-grain-storage-hoppers.webp", label: "Grain Storage Hoppers", badge: "High Capacity" },
+  { img: "/bkn/infrastructure/bnk-water-treatment-unit.webp", label: "Water Treatment Unit", badge: "Hygienic Process" },
 ];
 
 function InfraHeroSlider() {
@@ -362,7 +365,7 @@ export default function InfrastructurePage() {
             </AnimateIn>
             <AnimateIn direction="right">
               <div className="relative rounded-xl overflow-hidden">
-                <img src="/bkn/subpage/u3.webp" alt="BNK rice processing facility" className="w-full h-full object-cover rounded-xl" />
+                <img src="/bkn/infrastructure/bnk-rice-milling-machinery.webp" alt="BNK rice processing facility" className="w-full h-full object-cover rounded-xl" />
               </div>
             </AnimateIn>
           </div>
@@ -393,28 +396,15 @@ export default function InfrastructurePage() {
           {units.map((unit, i) => (
             <AnimateIn key={unit.num} direction={i % 2 === 0 ? "left" : "right"}>
               <div className="border-t" style={{ borderColor: "rgba(255,255,255,0.07)" }}>
-                <div className="flex flex-col xl:flex-row xl:items-start gap-0 py-8 xl:py-10">
+                <div className="flex flex-col xl:flex-row xl:items-center gap-0 py-8 xl:py-10">
 
-                  {/* Col 1: number + badge + meta — fixed width */}
-                  <div className="xl:w-[160px] shrink-0 flex xl:flex-col justify-between xl:h-full pr-0 xl:pr-8 pb-5 xl:pb-0"
-                    style={{ borderBottom: "1px solid rgba(255,255,255,0.07)", borderRight: "none" }}>
+                  {/* Col 1: number — fixed width */}
+                  <div className="xl:w-[160px] shrink-0 flex xl:flex-col justify-center pr-0 xl:pr-8 pb-4 xl:pb-0">
                     <div className="flex xl:flex-col items-center xl:items-start gap-4 xl:gap-0">
                       <span className="block font-black select-none"
                         style={{ fontSize: "clamp(48px, 7vw, 110px)", color: "rgba(207,239,84,0.1)", lineHeight: 0.85 }}>
                         {unit.num}
                       </span>
-                      <span className="xl:mt-4 product-badge"
-                        style={{ backgroundColor: "#CFEF54", color: "#0C5402" }}>
-                        {unit.badge}
-                      </span>
-                      <div className="flex xl:hidden flex-col gap-0.5 ml-auto">
-                        <span className="text-[12px] text-white/70 font-semibold uppercase tracking-widest">{unit.type}</span>
-                        <span className="text-[13px] text-white/80">{unit.location}</span>
-                      </div>
-                    </div>
-                    <div className="hidden xl:flex flex-col gap-1 mt-5">
-                      <span className="text-[12px] text-white/70 font-semibold uppercase tracking-widest">{unit.type}</span>
-                      <span className="text-[14px] text-white/80">{unit.location}</span>
                     </div>
                   </div>
 
@@ -460,13 +450,13 @@ export default function InfrastructurePage() {
       <section className="w-full bg-[#F7F9F4] section-pad">
         <div className="section-wid">
           <AnimateIn direction="up">
-            <div className="flex flex-col gap-3 mb-10">
-              <h3 className="section-label">Our Process</h3>
+            <h3 className="section-label !mb-4">Our Process</h3>
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-10">
               <h2 className="section-ti">
                 Eight Steps to<br />
                 <span className="text-green">Export-Ready Rice</span>
               </h2>
-              <p className="leading-relaxed max-w-2xl text-black">
+              <p className="subpage-body leading-relaxed max-w-xl text-black">
                 Our world-class infrastructure, careful handling and stringent quality control at every stage help us ensure quality, appearance and consistency of our rice varieties.
               </p>
             </div>

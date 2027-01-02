@@ -89,27 +89,27 @@ const marketSlides: Record<MarketId, SlideConfig[]> = {
     },
     {
       id: "raw",
-      desktopBackground: "/bkn/slider/india/banner-2.webp",
+      desktopBackground: "/bkn/slider/banner/india/Thanjavur-Ponni-Boiled-Rice.webp",
       mobileBackground: "/bkn/slider/india/mob/banner-2.webp",
     },
     {
       id: "sona",
-      desktopBackground: "/bkn/slider/india/banner-3.webp",
+      desktopBackground: "/bkn/slider/banner/india/Sona-Masoori-Rice.webp",
       mobileBackground: "/bkn/slider/india/mob/banner-4.webp",
     },
     {
       id: "idly",
-      desktopBackground: "/bkn/slider/india/banner-4.webp",
+      desktopBackground: "/bkn/slider/banner/india/Idly-Dosa-Rice.webp",
       mobileBackground: "/bkn/slider/india/mob/banner-5.webp",
     },
     {
       id: "jeerakasala",
-      desktopBackground: "/bkn/slider/india/banner-5.webp",
+      desktopBackground: "/bkn/slider/banner/india/Jeerakasala-Rice.webp",
       mobileBackground: "/bkn/slider/india/mob/banner-6.webp",
     },
     {
       id: "matta",
-      desktopBackground: "/bkn/slider/india/banner-6.webp",
+      desktopBackground: "/bkn/slider/banner/india/Palakkadan-Matta -Rice.webp",
       mobileBackground: "/bkn/slider/india/mob/banner-7.webp",
     },
   ],
@@ -121,22 +121,22 @@ const marketSlides: Record<MarketId, SlideConfig[]> = {
     },
     {
       id: "matta",
-      desktopBackground: "/bkn/slider/asia/banner-2.webp",
+      desktopBackground: "/bkn/slider/banner/asia/Palakkadan-Matta -Rice.webp",
       mobileBackground: "/bkn/slider/asia/mob/banner-2.webp",
     },
     {
       id: "jeerakasala",
-      desktopBackground: "/bkn/slider/asia/banner-3.webp",
+      desktopBackground: "/bkn/slider/banner/asia/Jeerakasala-Rice.webp",
       mobileBackground: "/bkn/slider/asia/mob/banner-3.webp",
     },
     {
       id: "raw",
-      desktopBackground: "/bkn/slider/asia/banner-4.webp",
+      desktopBackground: "/bkn/slider/banner/asia/Thanjavur-Ponni-Boiled-Rice.webp",
       mobileBackground: "/bkn/slider/asia/mob/banner-4.webp",
     },
     {
       id: "idly",
-      desktopBackground: "/bkn/slider/asia/banner-5.webp",
+      desktopBackground: "/bkn/slider/banner/asia/Idly-Dosa-Rice.webp",
       mobileBackground: "/bkn/slider/asia/mob/banner-5.webp",
     },
   ],
@@ -148,22 +148,22 @@ const marketSlides: Record<MarketId, SlideConfig[]> = {
     },
     {
       id: "raw",
-      desktopBackground: "/bkn/slider/gcc/banner-2.webp",
+      desktopBackground: "/bkn/slider/banner/gcc/Thanjavur-Ponni-Boiled-Rice.webp",
       mobileBackground: "/bkn/slider/gcc/mob/banner-2.webp",
     },
     {
       id: "idly",
-      desktopBackground: "/bkn/slider/gcc/banner-5.webp",
+      desktopBackground: "/bkn/slider/banner/gcc/Idly-Dosa-Rice.webp",
       mobileBackground: "/bkn/slider/gcc/mob/banner-5.webp",
     },
     {
       id: "jeerakasala",
-      desktopBackground: "/bkn/slider/gcc/banner-6.webp",
+      desktopBackground: "/bkn/slider/banner/gcc/Jeerakasala-Rice.webp",
       mobileBackground: "/bkn/slider/gcc/mob/banner-6.webp",
     },
     {
       id: "matta",
-      desktopBackground: "/bkn/slider/gcc/banner-7.webp",
+      desktopBackground: "/bkn/slider/banner/gcc/Palakkadan-Matta -Rice.webp",
       mobileBackground: "/bkn/slider/gcc/mob/banner-7.webp",
     },
   ],
@@ -234,7 +234,7 @@ export default function HomeBanner() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-      
+
       />
 
       <picture className="pointer-events-none relative z-0 block aspect-[4/3] w-full overflow-hidden min-[769px]:absolute min-[769px]:inset-0 min-[769px]:aspect-auto min-[769px]:h-full">
@@ -257,22 +257,19 @@ export default function HomeBanner() {
             LEFT — text + CTAs + bags  (original structure)
         ══════════════════════════════════════ */}
         <div
-          className={`flex w-full flex-col items-start md:items-center xl:items-start gap-3 sm:gap-5 xl:w-1/2 min-[769px]:py-10 pt-6 pb-8 shrink-0 sm:pt-12 sm:pb-16 xl:py-14 xl:self-center ${
-            slideIndex === 0
-              ? ""
-              : "min-[769px]:!items-start min-[769px]:!py-4"
-          }`}
+          className={`flex w-full flex-col items-start md:items-center xl:items-start gap-3 sm:gap-5 xl:w-1/2 min-[769px]:py-10 pt-6 pb-8 shrink-0 sm:pt-12 sm:pb-16 xl:py-14 xl:self-center ${slideIndex === 0
+            ? ""
+            : "min-[769px]:!items-start min-[769px]:!py-4"
+            }`}
         >
 
           {/* Slide text — fades on change */}
           <div
-            className={`flex w-full flex-col items-start md:items-center xl:items-start ${
-              slideIndex === 0 ? "gap-3 sm:gap-5" : "gap-2 sm:gap-3"
-            } ${
-              slideIndex === 0
+            className={`flex w-full flex-col items-start md:items-center xl:items-start ${slideIndex === 0 ? "gap-3 sm:gap-5" : "gap-2 sm:gap-3"
+              } ${slideIndex === 0
                 ? ""
                 : "min-[769px]:max-w-[620px] min-[769px]:!items-start"
-            }`}
+              }`}
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? "translateY(0)" : "translateY(12px)",
@@ -298,11 +295,10 @@ export default function HomeBanner() {
                   ? "Bringing the best of Indian rice to the world."
                   : undefined
               }
-              className={`banner-title -mt-1 whitespace-pre-line text-[#111] max-[480px]:!text-[26px] max-[360px]:!text-[24px] sm:-mt-2 ${
-                slideIndex === 0
-                  ? ""
-                  : "w-full min-[769px]:!text-[40px] min-[769px]:!leading-[1.1] 2xl:!text-[48px]"
-              }`}
+              className={`banner-title -mt-1 whitespace-pre-line text-[#111] max-[480px]:!text-[26px] max-[360px]:!text-[24px] sm:-mt-2 ${slideIndex === 0
+                ? ""
+                : "w-full min-[769px]:!text-[40px] min-[769px]:!leading-[1.1] 2xl:!text-[48px]"
+                }`}
               style={{ wordSpacing: "-0.1em" }}
             >
               {slideIndex === 0 ? (
@@ -333,11 +329,10 @@ export default function HomeBanner() {
 
             {/* Body copy */}
             <p
-              className={`max-w-[660px] text-start text-[18px] leading-[1.5] text-[#111] xl:text-[22px] md:text-center xl:text-start ${
-                slideIndex === 0
-                  ? ""
-                  : "w-full min-[769px]:!leading-[1.4] min-[769px]:!text-start"
-              }`}
+              className={`max-w-[660px] text-start text-[18px] leading-[1.5] text-[#111] xl:text-[22px] md:text-center xl:text-start ${slideIndex === 0
+                ? ""
+                : "w-full min-[769px]:!leading-[1.4] min-[769px]:!text-start"
+                }`}
             >
               {slide.body}
             </p>
